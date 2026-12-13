@@ -1,5 +1,5 @@
 ---
-// Photo mosaic from past Android Makers editions. From 600px, the photos at BIG span two columns and two rows:
+// Photo mosaic from past Makers editions. From 600px, the photos at BIG span two columns and two rows:
 // with 11 photos, that order fills 2 columns (10 rows) and 4 columns (5 rows) with no holes.
 import SectionHead from './SectionHead.astro';
 import type { Model } from '../../i18n/model';
@@ -17,7 +17,7 @@ const BIG = new Set([0, 7, 8]);
             src={p.src}
             srcset={`${p.src600} 600w, ${p.src} 1200w`}
             sizes={BIG.has(i) ? '(min-width: 900px) 580px, calc(100vw - 48px)' : '(min-width: 900px) 290px, (min-width: 600px) 50vw, calc(100vw - 48px)'}
-            alt={`${p.caption}, Android Makers ${p.year}`}
+            alt={`${p.caption}, Makers ${p.year}`}
             width="1200" height="800" loading="lazy" decoding="async"
           />
           <figcaption><span class="mm-past-year">{p.year}</span></figcaption>

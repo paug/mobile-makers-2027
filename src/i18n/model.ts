@@ -51,8 +51,8 @@ export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '
       available: s === 'available', soon: s === 'soon', ended: s === 'ended',
       badge: soldOut ? t.soldOut : s === 'ended' ? t.ended : s === 'available' ? t.available : null,
       badgeTone: (s === 'ended' ? 'brand' : s === 'soon' ? 'neutral' : 'success') as 'brand' | 'neutral' | 'success',
-      nameColor: s === 'ended' ? 'var(--ink-3)' : 'var(--red)',
-      priceColor: s === 'ended' ? 'var(--ink-3)' : 'var(--ink-1)',
+      nameColor: s !== 'available' ? 'var(--ink-3)' : 'var(--red)',
+      priceColor: s !== 'available' ? 'var(--ink-3)' : 'var(--ink-1)',
     };
   });
 
