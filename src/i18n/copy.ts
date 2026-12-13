@@ -1,12 +1,12 @@
 // UI copy, ported from the Claude Design prototype.
 export const T = {
   fr: {
-    skip: 'Aller au contenu', menuNav: 'Menu mobile', website: 'Site web', profile: 'Profil', langSwitch: 'Langue', whyTitle: 'Pourquoi Mobile Makers',
+    skip: 'Aller au contenu', menuNav: 'Menu mobile', website: 'Site web', profile: 'Profil', langSwitch: 'Langue', highlightsTitle: 'Mobile Makers 2027 en chiffres',
     menu: 'Menu', navCta: 'Prendre mon billet', ctaTicket: 'Prendre mon billet', ctaTalk: 'Proposer un talk', ctaSponsor: 'Devenir sponsor', ctaVolunteer: 'Rejoindre les bénévoles', ctaAgenda: "Voir l'agenda",
     nav: ['Le lieu', 'Agenda', 'Speakers', 'Sponsors', 'Billetterie', 'Call for Papers', "L'équipe"],
-    heroLogoAlt: 'Mobile Makers, 30 avril, Paris', heroTitle: 'Android, Flutter. Le rendez-vous des développeurs mobiles',
-    heroSub: 'Une journée de talks, d’ateliers et de discussions pour les personnes qui développent des applications mobiles. Android, Flutter, et tout ce qui gravite autour.',
-    why: [['Une journée bien remplie', 'Des talks le matin et l’après-midi, avec du temps pour manger, prendre un café et discuter entre les deux.'], ['Android et Flutter', 'Deux communautés au même endroit, autour de Kotlin, Compose, Dart, du multiplateforme et des sujets qui nous occupent en ce moment.'], ["Un événement du PAUG", 'Le programme est préparé par des développeurs et l’événement est organisé par une équipe bénévole du PAUG.']],
+    heroLogoAlt: 'Mobile Makers, 30 avril, Paris',
+    highlights: [['2', 'communautés', 'Android et Flutter'], ['4', 'tracks', 'Lightning talks, deep dives, tables rondes, ateliers, retours d’expérience et plus encore !'], ['2', 'langues', 'Du contenu en français à tout moment, ou passez à l’anglais pour apprendre des experts internationaux'], ['100 %', 'non lucratif', 'Fait par et pour la communauté']],
+    heroSub: 'L’événement Android et Flutter de référence.',
     venueEyebrow: 'Le lieu', venueTitle: 'Un cinéma pour parler mobile.', venueLead: 'UGC Ciné Cité Bercy nous accueille avec ses salles, ses coursives et son foyer. Les grandes salles sont parfaites pour les démos, et le foyer pour le reste.',
     venueStats: [['450', 'places dans la grande salle'], ['4', 'tracks : 3 salles et des table-rondes'], ['600', "personnes dans l'espace cocktail"]],
     venueRows: [['map-pin', '2 Cour Saint-Émilion, 75012 Paris · Bercy Village'], ['train-front', "Métro 14 Cour Saint-Émilion, lignes 6 et 14 à Bercy · facile depuis les gares et Orly"], ['coffee', 'Restaurants, terrasses et parc à deux pas pour les pauses qui débordent']],
@@ -41,12 +41,12 @@ export const T = {
     copyright: '© ' + new Date().getFullYear() + ' Mobile Makers · Paris Android User Group (PAUG)'
   },
   en: {
-    skip: 'Skip to content', menuNav: 'Mobile menu', website: 'Website', profile: 'Profile', langSwitch: 'Language', whyTitle: 'Why Mobile Makers',
+    skip: 'Skip to content', menuNav: 'Mobile menu', website: 'Website', profile: 'Profile', langSwitch: 'Language', highlightsTitle: 'Mobile Makers 2027 in numbers',
     menu: 'Menu', navCta: 'Get my ticket', ctaTicket: 'Get my ticket', ctaTalk: 'Submit a talk', ctaSponsor: 'Become a sponsor', ctaVolunteer: 'Join the volunteers', ctaAgenda: 'See the schedule',
     nav: ['Venue', 'Schedule', 'Speakers', 'Sponsors', 'Tickets', 'Call for Papers', 'Team'],
-    heroLogoAlt: 'Mobile Makers, April 30, Paris', heroTitle: 'Android, Flutter. A day for people who build mobile',
-    heroSub: 'A day of talks, workshops and conversations for people who build mobile apps. Android, Flutter, and everything around them.',
-    why: [['One full day', 'Talks and workshops in the morning and afternoon, with time for lunch, coffee and conversations in between.'], ['Android and Flutter', 'Two communities in one place, covering Kotlin, Compose, Dart, cross-platform tools and the things we are working on right now.'], ['Organised by PAUG', 'The programme is put together by developers and the event is run by a volunteer team from PAUG.']],
+    heroLogoAlt: 'Mobile Makers, April 30, Paris',
+    highlights: [['2', 'communities', 'Android & Flutter'], ['4', 'tracks', 'Lightning talks, deep dives, round tables, workshops, case studies and more!'], ['2', 'languages', 'French content at any time, or switch to English to learn from international experts'], ['100%', 'non-profit', 'Made by and for the community']],
+    heroSub: 'A day for Android and Flutter developers to learn from each other, share what works, and have fun doing it.',
     venueEyebrow: 'The venue', venueTitle: 'A cinema for mobile conversations.', venueLead: 'UGC Ciné Cité Bercy gives us its rooms, walkways and lobby. The big screens are made for demos, and the lobby is there for everything else.',
     venueStats: [['450', 'seats in the largest room'], ['4', 'tracks: 2 large rooms, 1 small room and round tables'], ['600', 'people in the cocktail space']],
     venueRows: [['map-pin', '2 Cour Saint-Émilion, 75012 Paris · Bercy Village'], ['train-front', 'Metro 14 at Cour Saint-Émilion, lines 6 and 14 at Bercy · easy from the main stations and Orly'], ['coffee', 'Restaurants, terraces and a park right outside for breaks that run long']],

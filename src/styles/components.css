@@ -115,16 +115,44 @@
 /* Fold: decorative folded-paper facet */
 .mm-fold { flex: none; filter: drop-shadow(0 12px 24px rgba(40,40,40,.14)); }
 
-/* Hero: title, pitch and why cards share one column grid so their edges line up */
-.mm-hero-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; }
-@media (min-width: 640px) and (max-width: 1023px) {
-  .mm-hero-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .mm-hero-card:last-child { grid-column: span 2; }
+/* Hero pitch: centred intro and buttons above the stat cards */
+.mm-hero-pitch { display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; text-align: center; gap: 32px; }
+.mm-hero-aside { display: flex; flex-direction: column; align-items: center; gap: 32px; min-width: 0; }
+.mm-hero-sub { margin: 0; font: 400 clamp(21px,2.3vw,32px)/1.4 var(--font-body); color: var(--paper-3); max-width: 52ch; text-wrap: balance; }
+
+/* Hero "Wrapped" cards: solid colour, origami crease, oversized figure at the top, label and detail below it.
+   The tilt uses the rotate/translate properties so it composes with the mm-rise entrance (which animates transform). */
+.mm-stats { display: flex; flex-direction: column; gap: 24px; }
+.mm-stats__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.mm-stats__list:focus-visible { outline: 2px solid var(--cyan); outline-offset: 8px; }
+@media (min-width: 1024px) { .mm-stats__list { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; } }
+.mm-stat {
+  /* Explicit width: as a size container the card no longer stretches to its grid column on its own */
+  container-type: inline-size; box-sizing: border-box; width: 100%; position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 20px 24px 28px;
+  background: var(--w-bg); color: var(--w-fg);
+  rotate: var(--w-tilt); box-shadow: 0 28px 56px -20px rgba(0,0,0,.6);
+  transition: rotate var(--dur-spatial, .5s) var(--ease-spring), translate var(--dur-spatial, .5s) var(--ease-spring);
 }
-@media (min-width: 1024px) {
-  .mm-hero-grid { grid-template-columns: repeat(6, minmax(0,1fr)); }
-  .mm-hero-half { grid-column: span 3; }
-  .mm-hero-card { grid-column: span 2; }
+.mm-stat::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(128deg, rgba(255,255,255,.16) 0 58%, rgba(0,0,0,.1) 58% 100%); }
+.mm-stat:hover { rotate: 0deg; translate: 0 -8px; }
+.mm-stat--red { --w-bg: var(--red-dark); --w-fg: var(--paper-0); --w-n: var(--paper-0); }
+.mm-stat--cyan { --w-bg: var(--cyan); --w-fg: var(--ink-1); --w-n: var(--ink-1); }
+.mm-stat--paper { --w-bg: var(--paper-0); --w-fg: var(--ink-1); --w-n: var(--red); }
+.mm-stat--paper::before { background: linear-gradient(128deg, transparent 0 58%, rgba(40,40,40,.06) 58% 100%); }
+.mm-stat--green { --w-bg: var(--green); --w-fg: var(--ink-1); --w-n: var(--ink-1); }
+.mm-stat__label { font: 600 clamp(26px,2.4vw,34px)/1 var(--font-display); letter-spacing: -0.015em; text-transform: lowercase; }
+.mm-stat__detail { font: 500 16px/1.4 var(--font-body); text-wrap: pretty; }
+.mm-stat__n {
+  margin: 0 0 12px -0.04em; padding-top: .1em; font: 700 var(--n-size)/.78 var(--font-display-condensed); letter-spacing: -0.04em;
+  color: var(--w-n); white-space: nowrap;
+}
+/* Phones: a swipeable row of cards */
+@media (max-width: 639px) {
+  .mm-stats__list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -16px -24px 0; padding: 16px 24px 32px; scroll-padding: 0 24px; }
+  .mm-stats__list::-webkit-scrollbar { display: none; }
+  .mm-stat { flex: 0 0 78%; scroll-snap-align: start; }
 }
 
 /* Social links */
@@ -162,11 +190,6 @@
 .mm-prose hr { margin: 32px 0; border: 0; border-top: 1px solid var(--border-default); }
 .mm-prose .mm-callout { background: var(--surface-container-low); padding: 20px 24px; margin: 0 0 24px; }
 
-/* Marquee */
-@keyframes mm-marquee { from { transform:translate3d(0,0,0); } to { transform:translate3d(-50%,0,0); } }
-.mm-marquee-track { display:flex; width:max-content; animation:mm-marquee 26s linear infinite; }
-.mm-marquee:hover .mm-marquee-track { animation-play-state:paused; }
-
 /* Reveal on scroll (class added by src/scripts/reveal.ts, so content stays visible without JS) */
 .rv { opacity:0; transform:translateY(34px); transition:opacity .55s var(--ease-emphasized), transform .75s var(--ease-spring-soft); }
 .rv.is-in { opacity:1; transform:none; }
@@ -182,16 +205,6 @@
 }
 [data-unfold] > * { --uf-delay: calc(var(--uf-i, 0) * 80ms); }
 
-/* On-screen at load (hero): same unfold in pure CSS so the cards never flash before the script runs.
-   Fill is backwards only, so hover lift and the growing ear take over once the entrance is done. */
-@keyframes mm-unfold { from { transform: perspective(1200px) rotateX(calc(-1 * var(--fold-angle))); opacity: 0; } to { transform: perspective(1200px) rotateX(0); opacity: 1; } }
-@keyframes mm-ear { from { --mm-fold-now: 0px; } }
-.mm-unfold-load {
-  transform-origin: top center;
-  animation: mm-unfold 600ms var(--ease-spring-soft) calc(800ms + var(--uf-i, 0) * 90ms) backwards,
-    mm-ear 480ms var(--ease-spring) calc(1150ms + var(--uf-i, 0) * 90ms) backwards;
-}
-
 /* Hero copy rises in once the logo has landed */
 @keyframes mm-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .mm-rise { animation: mm-rise .8s var(--ease-spring-soft) var(--rise-delay, 0ms) both; }
@@ -200,12 +213,12 @@
 [data-count] { font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
-  .mm-marquee-track { animation:none; }
   .mm-folded, .mm-folded__media-inner { transition:none; }
-  .mm-rise, .mm-unfold-load { animation:none; }
+  .mm-rise { animation:none; }
+  .mm-stat { transition:none; }
   .rv { opacity:1; transform:none; transition:none; }
 }
 @media print {
   .rv { opacity:1; transform:none; transition:none; }
-  .mm-marquee, [data-header], .mm-skip { display:none; }
+  [data-header], .mm-skip { display:none; }
 }

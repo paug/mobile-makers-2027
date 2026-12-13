@@ -1,51 +1,40 @@
 ---
 import Button from '../ds/Button.astro';
-import Fold from '../ds/Fold.astro';
-import FoldedCard from '../ds/FoldedCard.astro';
-import FoldedCardInsetLabel from '../ds/FoldedCardInsetLabel.astro';
-import FoldedCardMedia from '../ds/FoldedCardMedia.astro';
-import ScrollTitle from '../ds/ScrollTitle.astro';
 import HeroLogo from './HeroLogo.astro';
 import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
+// "Wrapped" cards: one solid brand colour each and a slight tilt that straightens on hover
+const WRAP_STYLES = ['red', 'cyan', 'paper', 'green'];
+const WRAP_TILT = [-2.5, 1.5, -1.25, 2.25];
+// The figure fills the card width: one character gets huge, longer figures (100%) shrink to fit
+const figureSize = (n: string) => (n.length <= 1 ? 80 : Math.min(48, Math.round(180 / n.length))) + 'cqi';
 ---
 <section id="event" class="mm-section" style="position:relative;overflow:hidden;background:var(--graphite);color:var(--paper-1)">
-  <div style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,72px) 24px clamp(48px,5vw,72px);display:flex;flex-direction:column;gap:clamp(32px,4vw,56px);position:relative;z-index:1">
-    <HeroLogo alt={t.heroLogoAlt} />
-    <div class="mm-hero-grid" style="align-items:end;padding-top:clamp(24px,3vw,40px);border-top:1px solid rgba(255,255,255,.1)">
-      <ScrollTitle as="h1" class="mm-hero-half mm-rise" style="margin:0;--rise-delay:500ms"><span style="display:block;font-family:var(--font-display);font-size:clamp(30px,3.6vw,52px);line-height:1;letter-spacing:-0.015em;color:var(--paper-0);text-wrap:balance">{m.heroA}<br /><em style="font-style:italic;color:var(--cyan)">{m.heroB}</em></span></ScrollTitle>
-      <div class="mm-hero-half mm-rise" style="display:flex;flex-direction:column;gap:20px;min-width:0;--rise-delay:650ms">
-        <p style="margin:0;font:400 clamp(16px,1.3vw,18px)/1.5 var(--font-body);color:var(--paper-3);max-width:52ch;text-wrap:pretty">{t.heroSub}</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <Button href="#tickets" iconRight="arrow-right">{t.ctaTicket}</Button>
-          <Button href="#cfp" variant="accent">{t.ctaTalk}</Button>
+  <div style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,72px) 24px clamp(64px,7vw,112px);display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);position:relative;z-index:1">
+    {/* The logo is the page's main heading: its accessible name is the event name, date and city */}
+    <h1 style="margin:0"><HeroLogo alt={t.heroLogoAlt} /></h1>
+    <div class="mm-hero-pitch">
+      <div class="mm-hero-aside mm-rise" style="--rise-delay:500ms">
+        <p class="mm-hero-sub">{t.heroSub}</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
+          <Button href={m.L.billetwebUrl} target="_blank" size="lg" iconRight="external-link">{t.ctaTicket}</Button>
+          {m.cfpOpen && <Button href={m.L.conferenceHallUrl} target="_blank" size="lg" variant="accent" iconRight="external-link">{t.ctaTalk}</Button>}
         </div>
       </div>
     </div>
-    <div aria-labelledby="why-title" role="region" class="mm-hero-grid">
-      <h2 id="why-title" class="mm-sr-only">{t.whyTitle}</h2>
-      {m.why.map((w, i) => (
-        <FoldedCard foldSize={40} class="mm-hero-card mm-unfold-load" style={`--uf-i:${i}`}>
-          <FoldedCardMedia height="clamp(120px,11vw,140px)" style={`background:${w.bg};background-image:linear-gradient(115deg,rgba(255,255,255,.26) 0 46%,rgba(40,40,40,.18) 46% 100%)`}>
-            <Fold shape={w.shape} hue={w.foldHue} size={150} crease="diagonal" style="position:absolute;right:-24px;top:-32px" />
-            <FoldedCardInsetLabel style="padding-left:20px"><span style={`font:700 clamp(32px,3vw,42px)/.88 var(--font-display-condensed);letter-spacing:-0.02em;color:${w.ink}`}>{w.n}</span></FoldedCardInsetLabel>
-          </FoldedCardMedia>
-          <div style="padding:20px 20px 24px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0">
-            <h3 style="margin:0;font:600 clamp(20px,1.7vw,24px)/1.12 var(--font-display);letter-spacing:-0.01em;color:var(--ink-1);text-wrap:balance">{w.title}</h3>
-            <p style="margin:0;font:400 16px/1.5 var(--font-body);color:var(--ink-2);text-wrap:pretty">{w.body}</p>
-          </div>
-        </FoldedCard>
-      ))}
+    <div role="region" aria-labelledby="highlights-title" class="mm-stats">
+      <h2 id="highlights-title" class="mm-sr-only">{t.highlightsTitle}</h2>
+      <ul class="mm-stats__list" tabindex="0">
+        {m.highlights.map((h, i) => (
+          <li class={`mm-stat mm-stat--${WRAP_STYLES[i % 4]} mm-rise`} style={`--w-tilt:${WRAP_TILT[i % 4]}deg;--rise-delay:${850 + i * 110}ms`}>
+            <span class="mm-stat__n" style={`--n-size:${figureSize(h.n)}`}>{h.n}</span>
+            <span class="mm-stat__label">{h.label}</span>
+            <span class="mm-stat__detail">{h.detail}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
   <div aria-hidden="true" style="position:absolute;left:-10%;right:-10%;bottom:-40%;height:60%;background:radial-gradient(ellipse at 30% 100%, rgba(32,184,232,.22), transparent 60%), radial-gradient(ellipse at 75% 100%, rgba(232,64,44,.18), transparent 55%);pointer-events:none"></div>
 </section>
-
-<div class="mm-marquee" aria-hidden="true" style="background:var(--red);color:var(--ink-1);overflow:hidden;padding:14px 0;border-top:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.12)">
-  <div class="mm-marquee-track">
-    {m.marquee.map((text) => (
-      <span style="display:inline-flex;align-items:center;gap:26px;padding-right:26px;font:600 clamp(15px,1.5vw,19px)/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap">{text}<span style="width:7px;height:7px;background:var(--ink-1);flex:none;transform:rotate(45deg)"></span></span>
-    ))}
-  </div>
-</div>

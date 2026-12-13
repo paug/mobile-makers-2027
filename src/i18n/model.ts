@@ -11,13 +11,6 @@ export const LEGAL_PAGES = {
 } as const;
 export type LegalKey = keyof typeof LEGAL_PAGES.fr;
 
-const WHY_ART = [
-  { bg: 'var(--red)', ink: 'var(--red)', shape: 'kite', foldHue: 'graphite' },
-  { bg: 'var(--cyan)', ink: 'var(--cyan-dark)', shape: 'crane', foldHue: 'graphite' },
-  { bg: 'var(--graphite)', ink: 'var(--ink-1)', shape: 'hexafold', foldHue: 'cyan' },
-  { bg: 'var(--green)', ink: 'var(--green-dark)', shape: 'shard', foldHue: 'graphite' },
-] as const;
-
 const HUES: Record<Hue, [string, string]> = {
   red: ['var(--red)', 'var(--red-dark)'],
   cyan: ['var(--cyan)', 'var(--cyan-dark)'],
@@ -77,10 +70,7 @@ export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '
 
   return {
     lang, t, L, home, langHrefs, legal, socials, navItems, showAgenda, cfpOpen, speakersAnnounced, showSponsorTiers,
-    heroA: t.heroTitle.split('. ')[0] + '.',
-    heroB: t.heroTitle.split('. ').slice(1).join('. '),
-    marquee: Array.from({ length: 12 }, (_, i) => ['Android', 'Flutter', '30.04.2027', 'Paris', 'Kotlin', 'Dart'][i % 6]),
-    why: t.why.map(([title, body], i) => ({ n: '0' + (i + 1), title, body, ...WHY_ART[i % 4] })),
+    highlights: t.highlights.map(([n, label, detail]) => ({ n, label, detail })),
     venueStats: t.venueStats.map(([n, l]) => ({ n, l })),
     venueRows: t.venueRows.map(([icon, text]) => ({ icon, text })),
     venueSlides: t.venueSlides.map(([file, caption]) => ({ src: `/assets/venue/${file}.webp`, src600: `/assets/venue/${file}-600.webp`, caption })),

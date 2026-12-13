@@ -17,6 +17,9 @@ export const LINKS = {
   ticketUrl: 'https://mobilemakers.fr/tickets',
   cfpUrl: 'https://mobilemakers.fr/cfp',
   sponsorUrl: 'https://mobilemakers.fr/sponsor-deck',
+  // Direct links, for buttons that should skip the redirect
+  billetwebUrl: 'https://www.billetweb.fr/mobile-makers-2027',
+  conferenceHallUrl: 'https://conference-hall.io/mobile-makers-2027',
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=UGC+Cin%C3%A9+Cit%C3%A9+Bercy+Paris',
   linkedinUrl: 'https://www.linkedin.com/company/mobile-makers/about/',
   xUrl: 'https://x.com/AndroidMakersFR',
