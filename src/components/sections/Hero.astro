@@ -25,7 +25,7 @@ const figureSize = (n: string) => (n.length <= 1 ? 80 : Math.min(48, Math.round(
     </div>
     <div role="region" aria-labelledby="highlights-title" class="mm-stats">
       <h2 id="highlights-title" class="mm-sr-only">{t.highlightsTitle}</h2>
-      <ul class="mm-stats__list" tabindex="0">
+      <ul class="mm-stats__list">
         {m.highlights.map((h, i) => (
           <li class={`mm-stat mm-stat--${WRAP_STYLES[i % 4]} mm-rise`} style={`--w-tilt:${WRAP_TILT[i % 4]}deg;--rise-delay:${850 + i * 110}ms`}>
             <span class="mm-stat__n" style={`--n-size:${figureSize(h.n)}`}>{h.n}</span>

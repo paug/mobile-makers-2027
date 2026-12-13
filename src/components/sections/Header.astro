@@ -18,7 +18,7 @@ const { t } = m;
     </nav>
     <div class="mm-desk-flex" style="gap:12px;align-items:center;flex:none">
       <LangSwitch lang={m.lang} hrefs={m.langHrefs} />
-      <Button href={m.home + '#tickets'} size="sm" iconRight="arrow-right">{t.navCta}</Button>
+      <Button href={m.L.billetwebUrl} target="_blank" size="sm" iconRight="external-link">{t.navCta}</Button>
     </div>
     <div class="mm-mobile-flex" style="gap:8px;align-items:center">
       <LangSwitch lang={m.lang} hrefs={m.langHrefs} />
@@ -31,7 +31,7 @@ const { t } = m;
     {m.navItems.map((n) => <a href={n.href} data-menu-close class="mm-navlink-mobile">{n.label}</a>)}
     <a href={m.legal.faq} data-menu-close class="mm-navlink-mobile">FAQ</a>
     <a href={m.home + 'blog/'} data-menu-close class="mm-navlink-mobile">Blog</a>
-    <div style="margin-top:12px"><Button href={m.home + '#tickets'} fullWidth iconRight="arrow-right" data-menu-close>{t.navCta}</Button></div>
+    <div style="margin-top:12px"><Button href={m.L.billetwebUrl} target="_blank" fullWidth iconRight="external-link" data-menu-close>{t.navCta}</Button></div>
   </nav>
 </header>
 

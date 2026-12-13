@@ -124,7 +124,6 @@
    The tilt uses the rotate/translate properties so it composes with the mm-rise entrance (which animates transform). */
 .mm-stats { display: flex; flex-direction: column; gap: 24px; }
 .mm-stats__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(2, minmax(0,1fr)); }
-.mm-stats__list:focus-visible { outline: 2px solid var(--cyan); outline-offset: 8px; }
 @media (min-width: 1024px) { .mm-stats__list { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px; } }
 .mm-stat {
   /* Explicit width: as a size container the card no longer stretches to its grid column on its own */
@@ -148,11 +147,13 @@
   margin: 0 0 12px -0.04em; padding-top: .1em; font: 700 var(--n-size)/.78 var(--font-display-condensed); letter-spacing: -0.04em;
   color: var(--w-n); white-space: nowrap;
 }
-/* Phones: a swipeable row of cards */
+/* Phones: the cards wrap in a 2×2 grid, with tighter padding and type so the narrow columns fit */
 @media (max-width: 639px) {
-  .mm-stats__list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: -16px -24px 0; padding: 16px 24px 32px; scroll-padding: 0 24px; }
-  .mm-stats__list::-webkit-scrollbar { display: none; }
-  .mm-stat { flex: 0 0 78%; scroll-snap-align: start; }
+  .mm-stats__list { gap: 16px; }
+  .mm-stat { gap: 6px; padding: 14px 14px 18px; }
+  .mm-stat__n { margin-bottom: 8px; }
+  .mm-stat__label { font-size: 20px; overflow-wrap: anywhere; hyphens: auto; }
+  .mm-stat__detail { font-size: 13px; line-height: 1.35; }
 }
 
 /* Social links */
