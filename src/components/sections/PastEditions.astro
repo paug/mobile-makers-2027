@@ -1,0 +1,48 @@
+---
+// Photo mosaic from past Android Makers editions. From 600px, the photos at BIG span two columns and two rows:
+// with 11 photos, that order fills 2 columns (10 rows) and 4 columns (5 rows) with no holes.
+import SectionHead from './SectionHead.astro';
+import type { Model } from '../../i18n/model';
+const { m } = Astro.props as { m: Model };
+const { t } = m;
+const BIG = new Set([0, 7, 8]);
+---
+<section id="past-editions" class="mm-section" data-reveal style="padding-top:96px">
+  <div class="mm-wrap">
+    <SectionHead eyebrow={t.pastEyebrow} title={t.pastTitle} lead={t.pastLead} maxWidth={960} />
+    <div class="mm-past-grid" data-unfold>
+      {m.pastPhotos.map((p, i) => (
+        <figure class:list={['mm-past-photo', { 'mm-past-big': BIG.has(i) }]}>
+          <img
+            src={p.src}
+            srcset={`${p.src600} 600w, ${p.src} 1200w`}
+            sizes={BIG.has(i) ? '(min-width: 900px) 580px, calc(100vw - 48px)' : '(min-width: 900px) 290px, (min-width: 600px) 50vw, calc(100vw - 48px)'}
+            alt={`${p.caption}, Android Makers ${p.year}`}
+            width="1200" height="800" loading="lazy" decoding="async"
+          />
+          <figcaption><span class="mm-past-year">{p.year}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="mm-past-credits">{t.pastCredits}</p>
+  </div>
+</section>
+
+<style>
+  .mm-past-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 600px) {
+    .mm-past-grid { grid-template-columns: repeat(2, 1fr); }
+    .mm-past-photo.mm-past-big { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+  }
+  @media (min-width: 900px) { .mm-past-grid { grid-template-columns: repeat(4, 1fr); } }
+  .mm-past-photo { position: relative; margin: 0; aspect-ratio: 3/2; overflow: hidden; background: var(--paper-3); }
+  .mm-past-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur-effect) var(--ease-emphasized); }
+  .mm-past-photo:hover img { transform: scale(1.03); }
+  .mm-past-photo figcaption {
+    position: absolute; left: 0; bottom: 0; display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px; background: var(--paper-0); font: 500 14px/1.2 var(--font-display); color: var(--ink-1);
+  }
+  .mm-past-year { font: 600 12px/1 var(--font-mono); letter-spacing: .08em; color: var(--red); font-variant-numeric: tabular-nums; }
+  .mm-past-credits { margin: 16px 0 0; font: 400 13px/1.4 var(--font-body); color: var(--ink-3); }
+  @media (prefers-reduced-motion: reduce) { .mm-past-photo img { transition: none; } .mm-past-photo:hover img { transform: none; } }
+</style>

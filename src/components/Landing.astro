@@ -10,6 +10,7 @@ import Sponsors from './sections/Sponsors.astro';
 import Tickets from './sections/Tickets.astro';
 import Cfp from './sections/Cfp.astro';
 import Team from './sections/Team.astro';
+import PastEditions from './sections/PastEditions.astro';
 
 const { lang } = Astro.props as { lang: Lang };
 const m = buildModel(lang);
@@ -85,6 +86,7 @@ const jsonLd = {
   <WhyVenue m={m} />
   {m.showAgenda && <Agenda m={m} />}
   <Speakers m={m} />
+  <PastEditions m={m} />
   <Tickets m={m} />
   <Sponsors m={m} />
   <Cfp m={m} />

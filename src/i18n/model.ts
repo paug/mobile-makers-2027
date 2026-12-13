@@ -74,6 +74,7 @@ export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '
     venueStats: t.venueStats.map(([n, l]) => ({ n, l })),
     venueRows: t.venueRows.map(([icon, text]) => ({ icon, text })),
     venueSlides: t.venueSlides.map(([file, caption]) => ({ src: `/assets/venue/${file}.webp`, src600: `/assets/venue/${file}-600.webp`, caption })),
+    pastPhotos: t.pastPhotos.map(([file, caption, year]) => ({ src: `/assets/editions/${file}.webp`, src600: `/assets/editions/${file}-600.webp`, caption, year })),
     slots, speakers, tiers, tickets,
     ticketNotes: t.ticketNotes.map(([icon, text]) => ({ icon, text })),
     whySponsor: t.whySponsor.map(([title, body]) => ({ title, body })),
