@@ -13,15 +13,18 @@
 /* Button */
 .mm-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  height: var(--control-md); padding: 0 20px; font: var(--weight-semibold) var(--text-md)/1 var(--font-body);
-  border: 0; border-radius: 0; text-decoration: none; white-space: nowrap; cursor: pointer;
+  height: var(--control-md); padding: 0.3em 20px 0; font: var(--weight-semibold) var(--text-md)/1 var(--font-body);
+  box-sizing: border-box; border: 0; border-radius: 0; text-decoration: none; white-space: nowrap; cursor: pointer;
   background: var(--bg); color: var(--fg); box-shadow: var(--shadow-fold-sm);
   transition: transform var(--dur-spatial-fast) var(--ease-spring), box-shadow var(--dur-effect) var(--ease-emphasized), background var(--dur-effect) var(--ease-emphasized);
 }
+/* Gill Sans sets its capitals high in the line box. The 0.3em top padding moves the content down 0.15em so the
+   capitals sit in the middle of the button, and icons are lifted 0.2em back so they centre on the capitals. */
+.mm-btn > svg { position: relative; top: -0.2em; }
 .mm-btn:hover { color: var(--fg); background: var(--hover-bg); box-shadow: var(--glow, var(--shadow-fold-lg)); transform: translateY(-2px); }
 .mm-btn:active { box-shadow: var(--shadow-fold-sm); transform: scale(.97); }
-.mm-btn--sm { height: var(--control-sm); padding: 0 14px; font-size: var(--text-sm); }
-.mm-btn--lg { height: var(--control-lg); padding: 0 28px; font-size: var(--text-lg); }
+.mm-btn--sm { height: var(--control-sm); padding: 0.3em 14px 0; font-size: var(--text-sm); }
+.mm-btn--lg { height: var(--control-lg); padding: 0.3em 28px 0; font-size: var(--text-lg); }
 .mm-btn--full { width: 100%; }
 /* red-dark gives white text 6.4:1; the brand red (4.0:1) only shows on hover */
 .mm-btn--primary { --bg: var(--red-dark); --fg: #fff; --hover-bg: var(--red); --glow: var(--shadow-fold-brand); }
@@ -119,6 +122,9 @@
 .mm-hero-pitch { display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; text-align: center; gap: 32px; }
 .mm-hero-aside { display: flex; flex-direction: column; align-items: center; gap: 32px; min-width: 0; }
 .mm-hero-sub { margin: 0; font: 400 clamp(21px,2.3vw,32px)/1.4 var(--font-body); color: var(--paper-3); max-width: 52ch; text-wrap: balance; }
+/* Hero CTAs: equal-width buttons (the widest label sets both), side by side, stacked on narrow screens */
+.mm-hero-ctas { display: inline-grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 16px; }
+@media (max-width: 519px) { .mm-hero-ctas { grid-auto-flow: row; } }
 
 /* Hero "Wrapped" cards: solid colour, origami crease, oversized figure at the top, label and detail below it.
    The tilt uses the rotate/translate properties so it composes with the mm-rise entrance (which animates transform). */

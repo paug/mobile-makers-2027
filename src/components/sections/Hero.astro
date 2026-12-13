@@ -17,9 +17,9 @@ const figureSize = (n: string) => (n.length <= 1 ? 80 : Math.min(48, Math.round(
     <div class="mm-hero-pitch">
       <div class="mm-hero-aside mm-rise" style="--rise-delay:500ms">
         <p class="mm-hero-sub">{t.heroSub}</p>
-        <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
-          <Button href={m.L.billetwebUrl} target="_blank" size="lg" iconRight="external-link">{t.ctaTicket}</Button>
-          {m.cfpOpen && <Button href={m.L.conferenceHallUrl} target="_blank" size="lg" variant="accent" iconRight="external-link">{t.ctaTalk}</Button>}
+        <div class="mm-hero-ctas">
+          <Button href="#tickets" size="lg" iconRight="arrow-down">{t.ctaTicket}</Button>
+          {m.cfpOpen && <Button href="#cfp" size="lg" variant="accent" iconRight="arrow-down">{t.ctaTalk}</Button>}
         </div>
       </div>
     </div>

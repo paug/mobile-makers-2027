@@ -2,7 +2,7 @@
 import { T, type Lang } from './copy';
 import { CONTACT, LINKS, STATES, TEAM, type Hue } from '../config';
 
-const ANCHORS = ['#venue', '#agenda', '#speakers', '#sponsors', '#tickets', '#cfp', '#team'];
+const ANCHORS = ['#venue', '#agenda', '#speakers', '#tickets', '#sponsors', '#cfp', '#team'];
 
 // Legal pages, one slug per language. Keys match copy.ts footerLinks.
 export const LEGAL_PAGES = {
@@ -47,7 +47,7 @@ export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '
     const soldOut = i === 0 && earlyBirdSoldOut;
     const s = soldOut ? 'ended' : states[i];
     return {
-      name, price: t.price(t.prices[i]), window: t.windows[i], features: t.features,
+      name, price: t.price(t.prices[i]), window: t.windows[i],
       available: s === 'available', soon: s === 'soon', ended: s === 'ended',
       badge: soldOut ? t.soldOut : s === 'ended' ? t.ended : s === 'available' ? t.available : null,
       badgeTone: (s === 'ended' ? 'brand' : s === 'soon' ? 'neutral' : 'success') as 'brand' | 'neutral' | 'success',
