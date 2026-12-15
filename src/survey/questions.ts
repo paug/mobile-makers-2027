@@ -166,6 +166,7 @@ export const survey: Survey = {
           id: 'frameworks_used',
           title: 'Which framework have you used in the past 12 months?',
           type: 'multi',
+          guidance: 'Each framework you select adds a short framework-specific section after this one.',
           options: [
             'Native Android',
             'Native iOS',
