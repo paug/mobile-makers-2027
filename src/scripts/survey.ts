@@ -164,6 +164,11 @@ function init(form: HTMLFormElement) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     error.hidden = true;
+    // Submissions not open yet (see submissionsOpen in the page): explain, keep the draft.
+    if (form.dataset.open !== 'true') {
+      $<HTMLDialogElement>('sv-closed').showModal();
+      return;
+    }
     const email = form.querySelector<HTMLInputElement>('input[type=email]');
     if (email && !email.checkValidity()) {
       error.textContent = 'This email address does not look right. Please fix it or leave it empty.';

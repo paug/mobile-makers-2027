@@ -3,12 +3,15 @@
 // Answers are POSTed as JSON to PUBLIC_SURVEY_ENDPOINT; without it the page runs in preview mode and shows the payload.
 import Layout from '../components/Layout.astro';
 import Button from '../components/ds/Button.astro';
+import Icon from '../components/ds/Icon.astro';
 import { buildModel } from '../i18n/model';
 import { survey } from '../survey/questions';
 
 const path = '/state-of-mobile-dev-internal-preview/';
 const m = buildModel('en', { fr: path, en: path });
 const endpoint = import.meta.env.PUBLIC_SURVEY_ENDPOINT ?? '';
+// While false, the intro shows an "under development" banner and Submit opens a popup instead of sending.
+const submissionsOpen = false;
 const showIf = (s?: { id: string; anyOf: string[] }) => (s ? JSON.stringify(s) : undefined);
 const total = survey.sections.length;
 const mainCount = survey.sections.filter((s) => !s.showIf).length;
@@ -47,6 +50,15 @@ survey.sections.forEach((s, index) => {
     </header>
 
     <section class="sv-intro" id="sv-intro" aria-label="Introduction" tabindex="-1">
+      {!submissionsOpen && (
+        <div class="sv-wip" role="note">
+          <Icon name="info" size={28} />
+          <div>
+            <p class="sv-wip__title">This survey is still under development</p>
+            <p class="sv-wip__text">Questions may still change and submitting is disabled for now. Feel free to look around and try it out, then please come back later to submit your answers.</p>
+          </div>
+        </div>
+      )}
       <p class="sv-lede">The mobile industry is changing fast. This survey takes a snapshot of how mobile apps are built today, native and cross-platform alike: tooling, architecture, quality, AI and careers. The results will be shared with the whole community.</p>
       <ul class="sv-intro__list">
         <li><strong>{mainCount} short sections</strong>, plus one for each framework you use.</li>
@@ -57,7 +69,7 @@ survey.sections.forEach((s, index) => {
       <Button size="lg" iconRight="arrow-right" id="sv-start" type="button">Start the survey</Button>
     </section>
 
-    <form id="survey" class="sv-form" novalidate data-endpoint={endpoint} hidden>
+    <form id="survey" class="sv-form" novalidate data-endpoint={endpoint} data-open={String(submissionsOpen)} hidden>
       <div class="sv-progress" aria-live="polite">
         <div class="sv-progress__text"><span class="mm-label" id="sv-count">Section 1 of {total}</span><span id="sv-section">{survey.sections[0].title}</span></div>
         <div class="sv-progress__bar"><div id="sv-bar"></div></div>
@@ -108,6 +120,13 @@ survey.sections.forEach((s, index) => {
       </div>
     </form>
 
+    <dialog class="sv-dialog" id="sv-closed" aria-labelledby="sv-closed-title">
+      <p class="sv-dialog__title" id="sv-closed-title">Not open yet</p>
+      <p>This survey is still under development, please come back later to submit your answers :)</p>
+      <p class="sv-q__help">Your answers are saved in this browser in the meantime.</p>
+      <form method="dialog"><button class="mm-btn mm-btn--primary" autofocus>OK</button></form>
+    </dialog>
+
     <div class="sv-done" id="sv-done" hidden>
       <h2 class="sv-step__title" tabindex="-1">Thank you!</h2>
       <p>Your answers have been recorded. Results will be published in 2027.</p>
@@ -150,6 +169,16 @@ survey.sections.forEach((s, index) => {
   .sv-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
   .sv-title { margin: 0; color: var(--ink-1); font-size: clamp(36px, 5vw, 64px); font-weight: 600; }
   .sv-lede { margin: 0; font: var(--type-body-lg); color: var(--ink-2); }
+  .sv-wip { display: flex; gap: 16px; align-items: flex-start; align-self: stretch; padding: 24px; background: var(--red-dark); color: #fff; box-shadow: var(--shadow-fold-brand); }
+  .sv-wip > svg { flex: none; }
+  .sv-wip p { margin: 0; }
+  .sv-wip__title { font: var(--type-h3); margin-bottom: 6px !important; }
+  .sv-wip__text { font: var(--type-body); }
+  .sv-dialog { max-width: min(440px, calc(100vw - 48px)); padding: 32px; border: 0; border-radius: 0; background: var(--paper-0); color: var(--ink-1); box-shadow: var(--shadow-fold-lg); }
+  .sv-dialog::backdrop { background: rgba(22, 22, 22, .55); }
+  .sv-dialog p { margin: 0 0 12px; font: var(--type-body); }
+  .sv-dialog__title { font: var(--type-h3) !important; }
+  .sv-dialog form { display: flex; justify-content: flex-end; margin-top: 24px; }
   .sv-note { margin: 0; font: var(--type-body); color: var(--ink-3); }
   /* The intro says the same thing in its list. */
   .sv-main:has(> .sv-intro:not([hidden])) .sv-note { display: none; }
