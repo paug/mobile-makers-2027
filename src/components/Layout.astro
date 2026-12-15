@@ -5,8 +5,8 @@ import type { Model } from '../i18n/model';
 import Header from './sections/Header.astro';
 import Footer from './sections/Footer.astro';
 
-interface Props { m: Model; title: string; description: string }
-const { m, title, description } = Astro.props;
+interface Props { m: Model; title: string; description: string; noindex?: boolean }
+const { m, title, description, noindex } = Astro.props;
 const site = (Astro.site ?? new URL('https://mobilemakers.fr')).origin;
 const abs = (path: string) => site + path;
 const canonical = abs(Astro.url.pathname);
@@ -42,6 +42,7 @@ const altLocale = m.lang === 'fr' ? 'en_US' : 'fr_FR';
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="fr" href={abs(m.langHrefs.fr)} />
     <link rel="alternate" hreflang="en" href={abs(m.langHrefs.en)} />

@@ -1,0 +1,137 @@
+---
+// State of Mobile Development 2027 survey, internal preview. Questions live in src/survey/questions.ts.
+// Answers are POSTed as JSON to PUBLIC_SURVEY_ENDPOINT; without it the page runs in preview mode and shows the payload.
+import Layout from '../components/Layout.astro';
+import { buildModel } from '../i18n/model';
+import { survey } from '../survey/questions';
+
+const path = '/state-of-mobile-dev-internal-preview/';
+const m = buildModel('en', { fr: path, en: path });
+const endpoint = import.meta.env.PUBLIC_SURVEY_ENDPOINT ?? '';
+const showIf = (s?: { id: string; anyOf: string[] }) => (s ? JSON.stringify(s) : undefined);
+const total = survey.sections.length;
+---
+<Layout m={m} title={`${survey.title} · Mobile Makers`} description="Internal preview of the State of Mobile Development 2027 survey." noindex>
+  <div class="mm-wrap sv">
+    <header class="sv-head">
+      <div class="mm-eyebrow">Internal preview</div>
+      <h1 class="mm-h2 sv-title">{survey.title}</h1>
+      <p class="sv-lede">Every question is optional. No name or email required. Answers are saved in this browser until you submit.</p>
+    </header>
+
+    <form id="survey" class="sv-form" novalidate data-endpoint={endpoint}>
+      <div class="sv-progress" aria-live="polite">
+        <div class="sv-progress__text"><span class="mm-label" id="sv-count">Section 1 of {total}</span><span id="sv-section">{survey.sections[0].title}</span></div>
+        <div class="sv-progress__bar"><div id="sv-bar"></div></div>
+      </div>
+
+      {survey.sections.map((s, si) => (
+        <section class="sv-step" data-step data-show-if={showIf(s.showIf)} aria-labelledby={`sv-s${si}`}>
+          <h2 class="sv-step__title" id={`sv-s${si}`} tabindex="-1">{s.title}</h2>
+          {s.description && <p class="sv-step__desc">{s.description}</p>}
+
+          {s.questions.map((q) => {
+            const help = [q.guidance, q.max && !q.guidance?.includes('up to') ? `Choose up to ${q.max}.` : null].filter(Boolean).join(' ');
+            const helpId = help ? `${q.id}-help` : undefined;
+            return q.type === 'single' || q.type === 'multi' ? (
+              <fieldset class="sv-q" data-q={q.id} data-type={q.type} data-max={q.max} data-show-if={showIf(q.showIf)} aria-describedby={helpId}>
+                <legend class="sv-q__title">{q.title}</legend>
+                {help && <p class="sv-q__help" id={helpId}>{help}</p>}
+                <div class="sv-opts">
+                  {q.options!.map((o) => (
+                    <label class="sv-opt">
+                      <input type={q.type === 'single' ? 'radio' : 'checkbox'} name={q.id} value={o} />
+                      <span>{o}</span>
+                    </label>
+                  ))}
+                </div>
+                {q.options!.includes('Other') && (
+                  <input class="sv-input sv-other" type="text" name={`${q.id}__other`} placeholder="Please specify" aria-label={`${q.title}: other`} hidden />
+                )}
+              </fieldset>
+            ) : (
+              <div class="sv-q" data-q={q.id} data-type={q.type} data-show-if={showIf(q.showIf)}>
+                <label class="sv-q__title" for={q.id}>{q.title}</label>
+                {help && <p class="sv-q__help" id={helpId}>{help}</p>}
+                {q.type === 'short'
+                  ? <input class="sv-input" type="text" id={q.id} name={q.id} placeholder={q.prompt} aria-describedby={helpId} />
+                  : <textarea class="sv-input" id={q.id} name={q.id} rows="4" placeholder={q.prompt} aria-describedby={helpId}></textarea>}
+              </div>
+            );
+          })}
+        </section>
+      ))}
+
+      <p class="sv-error" id="sv-error" role="alert" hidden></p>
+      <div class="sv-nav">
+        <button type="button" class="mm-btn mm-btn--secondary" id="sv-back">Back</button>
+        <button type="button" class="mm-btn mm-btn--primary" id="sv-next">Next</button>
+        <button type="submit" class="mm-btn mm-btn--primary" id="sv-submit" hidden>Submit</button>
+      </div>
+    </form>
+
+    <div class="sv-done" id="sv-done" hidden>
+      <h2 class="sv-step__title" tabindex="-1">Thank you!</h2>
+      <p>Your answers have been recorded. Results will be published in 2027.</p>
+      <div id="sv-preview" hidden>
+        <p class="sv-q__help">Preview mode: no endpoint is configured, so nothing was sent. This is the payload that would be POSTed:</p>
+        <pre id="sv-payload"></pre>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script src="../scripts/survey.ts"></script>
+
+<style>
+  .sv { max-width: 760px; padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 96px); }
+  .sv-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+  .sv-title { margin: 0; color: var(--ink-1); font-size: clamp(36px, 5vw, 64px); font-weight: 600; }
+  .sv-lede { margin: 0; font: var(--type-body-lg); color: var(--ink-2); }
+
+  /* Sticks under the site header (72px + 1px border, 60px below the desk breakpoint). */
+  .sv-form, .sv-done { scroll-margin-top: 88px; }
+  .sv-progress { position: sticky; top: 73px; z-index: 5; padding: 12px 0; margin-bottom: 24px; background: var(--paper-1); }
+  @media (max-width: 1179.98px) { .sv-progress { top: 61px; } }
+  .sv-progress__text { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; color: var(--ink-3); }
+  .sv-progress__text > span:last-child { font: var(--type-label); color: var(--ink-1); }
+  .sv-progress__bar { height: 4px; background: var(--paper-3); }
+  #sv-bar { height: 100%; width: 0; background: var(--red); transition: width var(--dur-spatial) var(--ease-emphasized); }
+
+  .sv-step__title { margin: 0 0 8px; font: var(--type-h2); color: var(--ink-1); outline: none; }
+  .sv-step__desc { margin: 0 0 32px; color: var(--ink-2); font-style: italic; }
+
+  .sv-q { margin: 0 0 32px; padding: 24px; border: 1px solid var(--border-subtle); background: var(--paper-0); min-width: 0; }
+  .sv-q__title { display: block; padding: 0; margin: 0 0 4px; font: var(--type-h4); color: var(--ink-1); }
+  .sv-q__help { margin: 0 0 12px; font: var(--type-body-sm); color: var(--ink-3); }
+  /* A floated legend renders inside the fieldset box instead of on its border. */
+  legend.sv-q__title { float: left; width: 100%; }
+  legend.sv-q__title + * { clear: both; }
+  .sv-q__title + .sv-opts, .sv-q__title + .sv-input { margin-top: 12px; }
+
+  .sv-opts { display: flex; flex-direction: column; gap: 8px; }
+  .sv-opt {
+    display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; box-sizing: border-box; cursor: pointer;
+    background: var(--surface-container-low); border: 1px solid var(--border-default); font: var(--type-body-sm); color: var(--ink-1);
+    transition: background var(--dur-effect) var(--ease-emphasized), color var(--dur-effect) var(--ease-emphasized);
+  }
+  .sv-opt:hover { background: var(--paper-2); }
+  .sv-opt input { margin: 0; flex: none; accent-color: var(--red); }
+  .sv-opt:has(input:checked) { background: var(--ink-1); color: var(--paper-1); border-color: var(--ink-1); }
+  .sv-opt:has(input:focus-visible) { outline: var(--focus-outline); outline-offset: var(--focus-offset); }
+  .sv-opt:has(input:disabled) { opacity: .45; cursor: not-allowed; }
+
+  .sv-input {
+    display: block; width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 0;
+    border: 1px solid var(--border-default); background: var(--paper-0); color: var(--ink-1); font: var(--type-body);
+  }
+  .sv-input:focus { outline: var(--focus-outline); outline-offset: var(--focus-offset); }
+  .sv-other { margin-top: 8px; }
+  textarea.sv-input { resize: vertical; }
+
+  .sv-error { margin: 0 0 16px; color: var(--red-dark); font: var(--type-label); }
+  .sv-nav { display: flex; justify-content: space-between; gap: 12px; }
+  .sv-nav > :not(#sv-back) { margin-left: auto; }
+
+  .sv-done pre { overflow: auto; max-height: 480px; padding: 16px; background: var(--graphite); color: var(--paper-1); font: var(--type-mono); }
+</style>
