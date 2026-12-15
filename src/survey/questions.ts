@@ -2,7 +2,8 @@
 // Answers are keyed by question `id`, so changing an id after launch splits its results in two.
 // `validate` runs at build time and fails the build on a duplicate id or a condition that points nowhere.
 
-export type QuestionType = 'single' | 'multi' | 'short' | 'long';
+/** 'email' is sent outside the anonymous answers, see survey.ts. */
+export type QuestionType = 'single' | 'multi' | 'short' | 'long' | 'email';
 /** Show the section or question only if question `id` (asked earlier) has at least one of these answers. */
 export interface ShowIf { id: string; anyOf: string[] }
 
@@ -1043,6 +1044,13 @@ export const survey: Survey = {
           title: 'What important mobile topics did we miss?',
           type: 'long',
           prompt: 'Help shape the next edition.',
+        },
+        {
+          id: 'notify_email',
+          title: 'Want to know when the results are out?',
+          type: 'email',
+          guidance: 'Optional. Leave your email and we will only use it to send you the results. It is stored separately from your answers.',
+          prompt: 'you@example.com',
         },
       ],
     },

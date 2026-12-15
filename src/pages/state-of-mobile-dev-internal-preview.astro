@@ -2,6 +2,7 @@
 // State of Mobile Development 2027 survey, internal preview. Questions live in src/survey/questions.ts.
 // Answers are POSTed as JSON to PUBLIC_SURVEY_ENDPOINT; without it the page runs in preview mode and shows the payload.
 import Layout from '../components/Layout.astro';
+import Button from '../components/ds/Button.astro';
 import { buildModel } from '../i18n/model';
 import { survey } from '../survey/questions';
 
@@ -10,16 +11,53 @@ const m = buildModel('en', { fr: path, en: path });
 const endpoint = import.meta.env.PUBLIC_SURVEY_ENDPOINT ?? '';
 const showIf = (s?: { id: string; anyOf: string[] }) => (s ? JSON.stringify(s) : undefined);
 const total = survey.sections.length;
+const mainCount = survey.sections.filter((s) => !s.showIf).length;
+// Left bar: conditional sections (the framework ones) are listed as sub-sections of the section before them.
+const menu: { title: string; index: number; subs: { title: string; index: number }[] }[] = [];
+survey.sections.forEach((s, index) => {
+  if (s.showIf && menu.length) menu[menu.length - 1].subs.push({ title: s.title, index });
+  else menu.push({ title: s.title, index, subs: [] });
+});
 ---
 <Layout m={m} title={`${survey.title} · Mobile Makers`} description="Internal preview of the State of Mobile Development 2027 survey." noindex>
   <div class="mm-wrap sv">
+    <nav class="sv-menu" id="sv-menu" aria-label="Survey sections">
+      <ol>
+        <li><button type="button" class="sv-menu__item" id="sv-menu-intro" aria-current="step">Introduction</button></li>
+        {menu.map((item) => (
+          <li>
+            <button type="button" class="sv-menu__item" data-goto={item.index}><span class="sv-menu__label">{item.title}</span><span class="sv-menu__count" aria-hidden="true"></span><span class="mm-sr-only"></span></button>
+            {item.subs.length > 0 && (
+              <ol class="sv-menu__subs" hidden>
+                {item.subs.map((sub) => (
+                  <li hidden><button type="button" class="sv-menu__item sv-menu__item--sub" data-goto={sub.index}><span class="sv-menu__label">{sub.title}</span><span class="sv-menu__count" aria-hidden="true"></span><span class="mm-sr-only"></span></button></li>
+                ))}
+              </ol>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="sv-main">
     <header class="sv-head">
       <div class="mm-eyebrow">Internal preview</div>
       <h1 class="mm-h2 sv-title">{survey.title}</h1>
-      <p class="sv-lede">Every question is optional. No name or email required. Answers are saved in this browser until you submit.</p>
+      <p class="sv-note">Every question is optional. No name or email required. Answers are saved in this browser until you submit.</p>
     </header>
 
-    <form id="survey" class="sv-form" novalidate data-endpoint={endpoint}>
+    <section class="sv-intro" id="sv-intro" aria-label="Introduction" tabindex="-1">
+      <p class="sv-lede">The mobile industry is changing fast. This survey takes a snapshot of how mobile apps are built today, native and cross-platform alike: tooling, architecture, quality, AI and careers. The results will be shared with the whole community.</p>
+      <ul class="sv-intro__list">
+        <li><strong>{mainCount} short sections</strong>, plus one for each framework you use.</li>
+        <li><strong>Every question is optional.</strong> Skip anything you would rather not answer.</li>
+        <li><strong>Anonymous.</strong> No name or email required. Please keep personal details out of free-text answers. At the end, you can leave an email to get the results.</li>
+        <li><strong>Saved as you go</strong> in this browser, so you can stop and come back later.</li>
+      </ul>
+      <Button size="lg" iconRight="arrow-right" id="sv-start" type="button">Start the survey</Button>
+    </section>
+
+    <form id="survey" class="sv-form" novalidate data-endpoint={endpoint} hidden>
       <div class="sv-progress" aria-live="polite">
         <div class="sv-progress__text"><span class="mm-label" id="sv-count">Section 1 of {total}</span><span id="sv-section">{survey.sections[0].title}</span></div>
         <div class="sv-progress__bar"><div id="sv-bar"></div></div>
@@ -53,8 +91,8 @@ const total = survey.sections.length;
               <div class="sv-q" data-q={q.id} data-type={q.type} data-show-if={showIf(q.showIf)}>
                 <label class="sv-q__title" for={q.id}>{q.title}</label>
                 {help && <p class="sv-q__help" id={helpId}>{help}</p>}
-                {q.type === 'short'
-                  ? <input class="sv-input" type="text" id={q.id} name={q.id} placeholder={q.prompt} aria-describedby={helpId} />
+                {q.type === 'short' || q.type === 'email'
+                  ? <input class="sv-input" type={q.type === 'email' ? 'email' : 'text'} autocomplete={q.type === 'email' ? 'email' : 'off'} id={q.id} name={q.id} placeholder={q.prompt} aria-describedby={helpId} />
                   : <textarea class="sv-input" id={q.id} name={q.id} rows="4" placeholder={q.prompt} aria-describedby={helpId}></textarea>}
               </div>
             );
@@ -78,6 +116,7 @@ const total = survey.sections.length;
         <pre id="sv-payload"></pre>
       </div>
     </div>
+    </div>
   </div>
 </Layout>
 
@@ -85,9 +124,38 @@ const total = survey.sections.length;
 
 <style>
   .sv { max-width: 760px; padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 96px); }
+  .sv-main { min-width: 0; }
+
+  /* Left bar, wide screens only; below that the progress bar is enough. */
+  .sv-menu { display: none; }
+  @media (min-width: 1100px) {
+    .sv:not(:has(> .sv-menu[hidden])) { max-width: 1060px; display: grid; grid-template-columns: 220px minmax(0, 760px); gap: 56px; }
+    .sv-menu { display: block; position: sticky; top: 105px; align-self: start; max-height: calc(100vh - 125px); overflow-y: auto; }
+  }
+  .sv-menu ol { list-style: none; margin: 0; padding: 0; }
+  .sv-menu__subs { margin: 2px 0 6px 12px !important; border-left: 1px solid var(--border-default); }
+  .sv-menu__item {
+    display: block; width: 100%; padding: 8px 12px; text-align: left; cursor: pointer;
+    background: none; border: 0; border-left: 3px solid transparent; border-radius: 0;
+    font: var(--type-label); color: var(--ink-2);
+    transition: background var(--dur-effect) var(--ease-emphasized), color var(--dur-effect) var(--ease-emphasized);
+  }
+  .sv-menu__item[data-goto] { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .sv-menu__count { flex: none; font: var(--type-caps); color: var(--ink-4); font-variant-numeric: tabular-nums; }
+  .sv-menu__count.is-complete { color: var(--ink-1); }
+  .sv-menu__item--sub { padding: 6px 12px; font-weight: var(--weight-regular); }
+  .sv-menu__item:hover { background: var(--paper-2); color: var(--ink-1); }
+  .sv-menu__item[aria-current="step"] { color: var(--ink-1); border-left-color: var(--red); background: var(--paper-0); }
+  .sv-menu__item:focus-visible { outline: var(--focus-outline); outline-offset: -2px; }
   .sv-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
   .sv-title { margin: 0; color: var(--ink-1); font-size: clamp(36px, 5vw, 64px); font-weight: 600; }
   .sv-lede { margin: 0; font: var(--type-body-lg); color: var(--ink-2); }
+  .sv-note { margin: 0; font: var(--type-body); color: var(--ink-3); }
+  /* The intro says the same thing in its list. */
+  .sv-main:has(> .sv-intro:not([hidden])) .sv-note { display: none; }
+  .sv-intro { outline: none; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .sv-intro__list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 24px 24px 24px 44px; background: var(--paper-0); border: 1px solid var(--border-subtle); align-self: stretch; }
+  .sv-intro__list strong { font-weight: var(--weight-semibold); color: var(--ink-1); }
 
   /* Sticks under the site header (72px + 1px border, 60px below the desk breakpoint). */
   .sv-form, .sv-done { scroll-margin-top: 88px; }

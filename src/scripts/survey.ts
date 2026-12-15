@@ -15,7 +15,14 @@ function init(form: HTMLFormElement) {
   const next = $<HTMLButtonElement>('sv-next');
   const submit = $<HTMLButtonElement>('sv-submit');
   const error = $('sv-error');
+  const menu = $('sv-menu');
+  const menuItems = [...menu.querySelectorAll<HTMLButtonElement>('[data-goto]')];
+  const intro = $('sv-intro');
+  const introItem = $<HTMLButtonElement>('sv-menu-intro');
+  let onIntro = true;
   let current = 0;
+  // Nothing is saved until the respondent leaves the intro, so a visit that only reads it leaves no draft.
+  let started = false;
 
   const values = (name: string) =>
     [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`)]
@@ -48,15 +55,41 @@ function init(form: HTMLFormElement) {
     }
     const visible = visibleSteps();
     const pos = Math.max(0, visible.indexOf(steps[current]));
-    $('sv-count').textContent = `Section ${pos + 1} of ${visible.length}`;
+    // The progress bar counts main sections only: a framework sub-section keeps the position of the section before it.
+    const main = steps.filter((s) => !s.dataset.showIf);
+    const mainPos = main.indexOf(steps.slice(0, current + 1).filter((s) => !s.dataset.showIf).pop()!);
+    $('sv-count').textContent = `Section ${mainPos + 1} of ${main.length}`;
     $('sv-section').textContent = steps[current].querySelector('h2')!.textContent;
-    $('sv-bar').style.width = `${((pos + 1) / visible.length) * 100}%`;
+    $('sv-bar').style.width = `${((mainPos + 1) / main.length) * 100}%`;
     back.hidden = pos === 0;
     next.hidden = pos === visible.length - 1;
     submit.hidden = !next.hidden;
+    // Left bar: current section marked, sections that do not apply (framework not selected) left out.
+    for (const b of menuItems) {
+      const step = steps[+b.dataset.goto!];
+      b.parentElement!.hidden = !visible.includes(step);
+      if (!onIntro && step === steps[current]) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+      // Answered / total, counting only the questions currently shown in that section.
+      const qs = [...step.querySelectorAll<HTMLElement>('[data-q]')].filter((q) => !q.hidden);
+      const answered = qs.filter((q) => values(q.dataset.q!).length > 0).length;
+      const count = b.querySelector('.sv-menu__count')!;
+      count.textContent = `${answered}/${qs.length}`;
+      count.classList.toggle('is-complete', answered === qs.length);
+      b.querySelector('.mm-sr-only')!.textContent = `, ${answered} of ${qs.length} answered`;
+    }
+    if (onIntro) introItem.setAttribute('aria-current', 'step');
+    else introItem.removeAttribute('aria-current');
+    for (const subs of menu.querySelectorAll<HTMLElement>('.sv-menu__subs')) {
+      subs.hidden = ![...subs.children].some((li) => !(li as HTMLElement).hidden);
+    }
   }
 
   function go(index: number, focus = true) {
+    started = true;
+    onIntro = false;
+    intro.hidden = true;
+    form.hidden = false;
     current = index;
     steps.forEach((s, i) => (s.hidden = i !== index));
     refresh();
@@ -78,6 +111,8 @@ function init(form: HTMLFormElement) {
     for (const q of questions) {
       if (q.hidden || q.closest<HTMLElement>('[data-step]')!.dataset.showIf && !shown(q.closest('[data-step]')!)) continue;
       const id = q.dataset.q!;
+      // Emails are sent next to the answers, never inside them, so the answers stay anonymous.
+      if (q.dataset.type === 'email') continue;
       const v = values(id);
       if (!v.length) continue;
       answers[id] = q.dataset.type === 'multi' ? v : v[0];
@@ -88,6 +123,7 @@ function init(form: HTMLFormElement) {
   }
 
   function saveDraft() {
+    if (!started) return;
     const entries = [...new FormData(form).entries()].map(([k, v]) => [k, String(v)]);
     try { localStorage.setItem(DRAFT_KEY, JSON.stringify({ step: current, entries })); } catch { /* storage full or disabled */ }
   }
@@ -95,7 +131,7 @@ function init(form: HTMLFormElement) {
   function restoreDraft() {
     let draft: { step: number; entries: [string, string][] } | null = null;
     try { draft = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? 'null'); } catch { /* ignore a corrupt draft */ }
-    if (!draft) return 0;
+    if (!draft) return null;
     for (const [name, value] of draft.entries) {
       for (const el of form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(`[name="${name}"]`)) {
         if (el instanceof HTMLInputElement && (el.type === 'radio' || el.type === 'checkbox')) el.checked ||= el.value === value;
@@ -105,18 +141,38 @@ function init(form: HTMLFormElement) {
     return steps[draft.step] ? draft.step : 0;
   }
 
+  function showIntro() {
+    onIntro = true;
+    form.hidden = true;
+    intro.hidden = false;
+    refresh();
+    scrollTo({ top: 0 });
+    intro.focus({ preventScroll: true });
+  }
+
+  $('sv-start').addEventListener('click', () => go(0));
+  introItem.addEventListener('click', showIntro);
+  for (const b of menuItems) b.addEventListener('click', () => go(Number(b.dataset.goto)));
   back.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
   form.addEventListener('input', () => { refresh(); saveDraft(); });
   // Enter in a text field must not submit the whole survey from an early step.
   form.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && e.target instanceof HTMLInputElement && e.target.type === 'text') e.preventDefault();
+    if (e.key === 'Enter' && e.target instanceof HTMLInputElement && (e.target.type === 'text' || e.target.type === 'email')) e.preventDefault();
   });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     error.hidden = true;
-    const payload = { survey: 'state-of-mobile-2027', submittedAt: new Date().toISOString(), answers: collect() };
+    const email = form.querySelector<HTMLInputElement>('input[type=email]');
+    if (email && !email.checkValidity()) {
+      error.textContent = 'This email address does not look right. Please fix it or leave it empty.';
+      error.hidden = false;
+      email.focus();
+      return;
+    }
+    const notifyEmail = email?.value.trim() || undefined;
+    const payload = { survey: 'state-of-mobile-2027', submittedAt: new Date().toISOString(), answers: collect(), notifyEmail };
     const endpoint = form.dataset.endpoint;
     if (endpoint) {
       submit.disabled = true;
@@ -135,11 +191,15 @@ function init(form: HTMLFormElement) {
     }
     try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
     form.hidden = true;
+    menu.hidden = true;
     const done = $('sv-done');
     done.hidden = false;
     done.scrollIntoView({ block: 'start' });
     done.querySelector<HTMLElement>('h2')!.focus({ preventScroll: true });
   });
 
-  go(restoreDraft(), false);
+  // A saved draft skips the intro and returns to the section the respondent was on.
+  const saved = restoreDraft();
+  if (saved !== null) go(saved, false);
+  else refresh();
 }
