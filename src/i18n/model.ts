@@ -1,6 +1,6 @@
 // Builds the page view model for a language, ported from the prototype's renderVals().
 import { T, type Lang } from './copy';
-import { CONTACT, LINKS, STATES, TEAM, type Hue } from '../config';
+import { CONTACT, LINKS, SPONSORS, STATES, TEAM, type Hue } from '../config';
 
 const ANCHORS = ['#venue', '#agenda', '#speakers', '#tickets', '#sponsors', '#cfp', '#team'];
 
@@ -75,7 +75,7 @@ export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '
     venueRows: t.venueRows.map(([icon, text]) => ({ icon, text })),
     venueSlides: t.venueSlides.map(([file, caption]) => ({ src: `/assets/venue/${file}.webp`, src600: `/assets/venue/${file}-600.webp`, caption })),
     pastPhotos: t.pastPhotos.map(([file, caption, year]) => ({ src: `/assets/editions/${file}.webp`, src600: `/assets/editions/${file}-600.webp`, caption, year })),
-    slots, speakers, tiers, tickets,
+    slots, speakers, tiers, sponsors: SPONSORS, tickets,
     ticketNotes: t.ticketNotes.map(([icon, text]) => ({ icon, text })),
     whySponsor: t.whySponsor.map(([title, body]) => ({ title, body })),
     cfpClosedHref: showAgenda ? '#agenda' : '#tickets',

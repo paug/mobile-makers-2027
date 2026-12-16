@@ -38,4 +38,9 @@ export const TEAM: [string, Hue, string, string][] = [
   ['Renaud Mathieu', 'cyan', 'https://www.linkedin.com/in/renaudmathieu1/', '/assets/team/renaud.jpg'],
 ];
 
+// Confirmed sponsors, in display order. Logo: path under public/; empty shows a text tile.
+export const SPONSORS: { name: string; url: string; logo?: string }[] = [
+  { name: 'Koin', url: 'https://insert-koin.io/', logo: '/assets/sponsors/koin.png' },
+];
+
 export type Hue = 'red' | 'cyan' | 'green' | 'blue';
