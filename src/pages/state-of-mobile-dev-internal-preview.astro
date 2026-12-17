@@ -10,7 +10,7 @@ import { survey } from '../survey/questions';
 const path = '/state-of-mobile-dev-internal-preview/';
 const m = buildModel('en', { fr: path, en: path });
 const endpoint = import.meta.env.PUBLIC_SURVEY_ENDPOINT ?? '';
-// While false, the intro shows an "under development" banner and Submit opens a popup instead of sending.
+// While false, a sticky "under review" banner sits under the site header and Submit opens a popup instead of sending.
 const submissionsOpen = false;
 const showIf = (s?: { id: string; anyOf: string[] }) => (s ? JSON.stringify(s) : undefined);
 const total = survey.sections.length;
@@ -23,6 +23,17 @@ survey.sections.forEach((s, index) => {
 });
 ---
 <Layout m={m} title={`${survey.title} · Mobile Makers`} description="Internal preview of the State of Mobile Development 2027 survey." noindex>
+  {!submissionsOpen && (
+    <div class="sv-wip" id="sv-wip" role="note">
+      <div class="mm-wrap sv-wip__in">
+        <Icon name="info" size={28} />
+        <div>
+          <p class="sv-wip__title">This survey is still under review</p>
+          <p class="sv-wip__text">Questions may still change and submissions are not accepted yet.<span class="sv-wip__more"> Feel free to look around, then come back later to submit.</span></p>
+        </div>
+      </div>
+    </div>
+  )}
   <div class="mm-wrap sv">
     <nav class="sv-menu" id="sv-menu" aria-label="Survey sections">
       <ol>
@@ -50,15 +61,6 @@ survey.sections.forEach((s, index) => {
     </header>
 
     <section class="sv-intro" id="sv-intro" aria-label="Introduction" tabindex="-1">
-      {!submissionsOpen && (
-        <div class="sv-wip" role="note">
-          <Icon name="info" size={28} />
-          <div>
-            <p class="sv-wip__title">This survey is still under development</p>
-            <p class="sv-wip__text">Questions may still change and submitting is disabled for now. Feel free to look around and try it out, then please come back later to submit your answers.</p>
-          </div>
-        </div>
-      )}
       <p class="sv-lede">The mobile industry is changing fast. This survey takes a snapshot of how mobile apps are built today, native and cross-platform alike: tooling, architecture, quality, AI and careers. The results will be shared with the whole community.</p>
       <ul class="sv-intro__list">
         <li><strong>{mainCount} short sections</strong>, plus one for each framework you use.</li>
@@ -74,6 +76,7 @@ survey.sections.forEach((s, index) => {
         <div class="sv-progress__text"><span class="mm-label" id="sv-count">Section 1 of {total}</span><span id="sv-section">{survey.sections[0].title}</span></div>
         <div class="sv-progress__bar"><div id="sv-bar"></div></div>
       </div>
+
 
       {survey.sections.map((s, si) => (
         <section class="sv-step" data-step data-show-if={showIf(s.showIf)} aria-labelledby={`sv-s${si}`}>
@@ -122,7 +125,7 @@ survey.sections.forEach((s, index) => {
 
     <dialog class="sv-dialog" id="sv-closed" aria-labelledby="sv-closed-title">
       <p class="sv-dialog__title" id="sv-closed-title">Not open yet</p>
-      <p>This survey is still under development, please come back later to submit your answers :)</p>
+      <p>This survey is still under review and does not accept submissions yet, please come back later to submit your answers :)</p>
       <p class="sv-q__help">Your answers are saved in this browser in the meantime.</p>
       <form method="dialog"><button class="mm-btn mm-btn--primary" autofocus>OK</button></form>
     </dialog>
@@ -149,7 +152,7 @@ survey.sections.forEach((s, index) => {
   .sv-menu { display: none; }
   @media (min-width: 1100px) {
     .sv:not(:has(> .sv-menu[hidden])) { max-width: 1060px; display: grid; grid-template-columns: 220px minmax(0, 760px); gap: 56px; }
-    .sv-menu { display: block; position: sticky; top: 105px; align-self: start; max-height: calc(100vh - 125px); overflow-y: auto; }
+    .sv-menu { display: block; position: sticky; top: calc(var(--sv-top) + 32px); align-self: start; max-height: calc(100vh - var(--sv-top) - 52px); overflow-y: auto; }
   }
   .sv-menu ol { list-style: none; margin: 0; padding: 0; }
   .sv-menu__subs { margin: 2px 0 6px 12px !important; border-left: 1px solid var(--border-default); }
@@ -169,11 +172,16 @@ survey.sections.forEach((s, index) => {
   .sv-head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
   .sv-title { margin: 0; color: var(--ink-1); font-size: clamp(36px, 5vw, 64px); font-weight: 600; }
   .sv-lede { margin: 0; font: var(--type-body-lg); color: var(--ink-2); }
-  .sv-wip { display: flex; gap: 16px; align-items: flex-start; align-self: stretch; padding: 24px; background: var(--red-dark); color: #fff; box-shadow: var(--shadow-fold-brand); }
-  .sv-wip > svg { flex: none; }
+  /* Sticks under the site header on every step; survey.ts keeps --sv-wip-h in step with its height. */
+  .sv-wip { position: sticky; top: var(--sv-head); z-index: 40; padding: 16px 0; background: var(--red-dark); color: #fff; box-shadow: var(--shadow-fold-brand); --wip-fs: clamp(22px, 3vw, 28px); }
+  .sv-wip__in { display: flex; gap: 14px; align-items: flex-start; max-width: 760px; }
+  @media (min-width: 1100px) { .sv-wip__in { max-width: 1060px; } }
+  /* Centred on the title's cap height, which sits about 0.4em below the top of its line. */
+  .sv-wip__in > :global(svg) { margin-top: calc(var(--wip-fs) * .4 - 14px); }
   .sv-wip p { margin: 0; }
-  .sv-wip__title { font: var(--type-h3); margin-bottom: 6px !important; }
+  .sv-wip__title { font: var(--type-h2); font-size: var(--wip-fs); margin-bottom: 4px !important; }
   .sv-wip__text { font: var(--type-body); }
+  @media (max-width: 599.98px) { .sv-wip__more { display: none; } }
   .sv-dialog { max-width: min(440px, calc(100vw - 48px)); padding: 32px; border: 0; border-radius: 0; background: var(--paper-0); color: var(--ink-1); box-shadow: var(--shadow-fold-lg); }
   .sv-dialog::backdrop { background: rgba(22, 22, 22, .55); }
   .sv-dialog p { margin: 0 0 12px; font: var(--type-body); }
@@ -186,10 +194,11 @@ survey.sections.forEach((s, index) => {
   .sv-intro__list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 24px 24px 24px 44px; background: var(--paper-0); border: 1px solid var(--border-subtle); align-self: stretch; }
   .sv-intro__list strong { font-weight: var(--weight-semibold); color: var(--ink-1); }
 
-  /* Sticks under the site header (72px + 1px border, 60px below the desk breakpoint). */
-  .sv-form, .sv-done { scroll-margin-top: 88px; }
-  .sv-progress { position: sticky; top: 73px; z-index: 5; padding: 12px 0; margin-bottom: 24px; background: var(--paper-1); }
-  @media (max-width: 1179.98px) { .sv-progress { top: 61px; } }
+  /* Site header: 72px + 1px border, 60px below the desk breakpoint. --sv-top adds the banner under it. */
+  :global(:root) { --sv-head: 73px; --sv-top: calc(var(--sv-head) + var(--sv-wip-h, 0px)); }
+  @media (max-width: 1179.98px) { :global(:root) { --sv-head: 61px; } }
+  .sv-form, .sv-done { scroll-margin-top: calc(var(--sv-top) + 15px); }
+  .sv-progress { position: sticky; top: var(--sv-top); z-index: 5; padding: 12px 0; margin-bottom: 24px; background: var(--paper-1); }
   .sv-progress__text { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px; color: var(--ink-3); }
   .sv-progress__text > span:last-child { font: var(--type-label); color: var(--ink-1); }
   .sv-progress__bar { height: 4px; background: var(--paper-3); }

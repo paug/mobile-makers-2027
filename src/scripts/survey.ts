@@ -7,6 +7,10 @@ const form = document.getElementById('survey') as HTMLFormElement | null;
 
 if (form) init(form);
 
+// The sticky "under review" banner wraps to more lines on narrow screens; the progress bar and menu stick below it.
+const wip = document.getElementById('sv-wip');
+if (wip) new ResizeObserver(() => document.documentElement.style.setProperty('--sv-wip-h', `${wip.offsetHeight}px`)).observe(wip);
+
 function init(form: HTMLFormElement) {
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const steps = [...form.querySelectorAll<HTMLElement>('[data-step]')];
