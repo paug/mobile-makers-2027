@@ -49,7 +49,7 @@ export const SPONSORS: { name: string; url: string; tier: SponsorTier; logo?: st
 // Community partners, in display order. Logos are light-on-dark, for the dark partner cards.
 export const PARTNERS: { name: string; url: string; logo: string }[] = [
   { name: 'PAUG', url: 'https://paug.fr/', logo: '/assets/partners/paug.svg' },
-  { name: 'Flutter Meetup', url: 'https://www.meetup.com/flutter-paris/', logo: '/assets/partners/flutter-meetup.png' },
+  { name: 'Flutter Meetup', url: 'https://www.meetup.com/pro/flutter/', logo: '/assets/partners/flutter-meetup.png' },
 ];
 
 export type Hue = 'red' | 'cyan' | 'green' | 'blue';
