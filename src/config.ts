@@ -38,9 +38,18 @@ export const TEAM: [string, Hue, string, string][] = [
   ['Renaud Mathieu', 'cyan', 'https://www.linkedin.com/in/renaudmathieu1/', '/assets/team/renaud.jpg'],
 ];
 
-// Confirmed sponsors, in display order. Logo: path under public/; empty shows a text tile.
-export const SPONSORS: { name: string; url: string; logo?: string }[] = [
-  { name: 'Koin', url: 'https://insert-koin.io/', logo: '/assets/sponsors/koin.png' },
+// Confirmed sponsors, in display order within each tier. Logo: path under public/; empty shows a text tile. logoDark: light-on-dark variant, preferred since the tile is dark.
+export type SponsorTier = 'gold' | 'silver';
+export const SPONSOR_TIERS: SponsorTier[] = ['gold', 'silver'];
+export const SPONSORS: { name: string; url: string; tier: SponsorTier; logo?: string; logoDark?: string }[] = [
+  { name: 'Kotzilla', url: 'https://kotzilla.io/', tier: 'gold', logo: '/assets/sponsors/kotzilla.svg', logoDark: '/assets/sponsors/kotzilla-dark.svg' },
+  { name: 'Radio France', url: 'https://www.radiofrance.fr/', tier: 'silver', logo: '/assets/sponsors/radio-france.png', logoDark: '/assets/sponsors/radio-france-dark.png' },
+];
+
+// Community partners, in display order. Logos are light-on-dark, for the dark partner cards.
+export const PARTNERS: { name: string; url: string; logo: string }[] = [
+  { name: 'PAUG', url: 'https://paug.fr/', logo: '/assets/partners/paug.svg' },
+  { name: 'Flutter Meetup', url: 'https://www.meetup.com/flutter-paris/', logo: '/assets/partners/flutter-meetup.png' },
 ];
 
 export type Hue = 'red' | 'cyan' | 'green' | 'blue';
