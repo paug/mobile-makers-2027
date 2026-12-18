@@ -10,6 +10,18 @@ const { t } = m;
   <div class="mm-wrap" style="position:relative">
     <SectionHead eyebrow={t.sponsorsEyebrow} title={t.sponsorsTitle} lead={t.sponsorsLead} maxWidth={760} inverse />
     <div style="display:flex;flex-direction:column;gap:36px">
+      {m.sponsors.length > 0 && (
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:center;gap:12px"><span class="mm-label" style="color:var(--cyan-light)">{t.confirmedSponsorsLabel}</span><span style="flex:1;height:1px;background:rgba(255,255,255,.1)"></span></div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            {m.sponsors.map((s) => (
+              <a href={s.url} target="_blank" rel="noopener noreferrer" class="mm-sponsor-tile" aria-label={t.sponsorVisit(s.name)}>
+                {s.logo ? <img src={s.logo} alt={s.name} loading="lazy" /> : <span style="font:600 18px/1.3 var(--font-display);color:var(--ink-1)">{s.name}</span>}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
       {m.showSponsorTiers && m.tiers.map((tier) => (
         <div style="display:flex;flex-direction:column;gap:14px">
           <div style="display:flex;align-items:center;gap:12px"><span class="mm-label" style="color:var(--cyan-light)">{tier.name}</span><span style="flex:1;height:1px;background:rgba(255,255,255,.1)"></span></div>
@@ -47,4 +59,7 @@ const { t } = m;
   @media (min-width: 1180px) { .mm-logo-tile { height: var(--h); } }
   .mm-mail { font: 500 16px/1 var(--font-mono); color: var(--cyan-light); padding: 12px 4px; display: inline-flex; align-items: center; min-height: 44px; }
   .mm-mail:hover { color: var(--paper-0); }
+  .mm-sponsor-tile { height: 96px; min-width: 220px; padding: 18px 28px; background: var(--paper-0); display: flex; align-items: center; justify-content: center; box-sizing: border-box; transition: transform .15s ease, box-shadow .15s ease; }
+  .mm-sponsor-tile img { max-height: 48px; width: auto; height: auto; }
+  .mm-sponsor-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0, 0, 0, .35); }
 </style>
