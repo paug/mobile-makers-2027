@@ -28,8 +28,6 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
-      // Internal previews stay out of the sitemap (they are noindex too).
-      filter: (page) => !page.includes('-internal-preview'),
       // Same language codes as the hreflang tags in Layout.astro.
       i18n: { defaultLocale: 'fr', locales: { fr: 'fr', en: 'en' } },
       serialize: (item) => ({ ...item, lastmod, links: item.links ?? legalAlternates[item.url] }),
