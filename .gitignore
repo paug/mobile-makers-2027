@@ -3,6 +3,10 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+Downloads/
+
+# bun is the package manager (bun.lock is the only lockfile)
+package-lock.json
 .firebase/
 firebase-debug.log
 
