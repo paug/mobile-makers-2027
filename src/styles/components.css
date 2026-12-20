@@ -187,7 +187,8 @@
 /* ScrollTitle */
 .mm-scroll-title { font-weight: 600; }
 
-/* CFP formats and key dates: separators between rows only */
+/* CFP formats and key dates: name and value on one line, separators between rows only */
+.mm-cfp-row { display: flex; justify-content: space-between; gap: 12px; }
 .mm-cfp-row:not(:last-child) { padding-bottom: 10px; background: var(--crease-line) bottom / 100% 2px no-repeat; }
 
 /* Prose for text pages (legal notice, privacy, code of conduct) */

@@ -8,7 +8,6 @@ import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
 const box = 'background:var(--paper-0);padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-fold-sm)';
-const row = 'display:flex;justify-content:space-between;gap:12px';
 ---
 <section id="cfp" class="mm-section st-1" data-reveal>
   <div class="st-2">
@@ -29,11 +28,11 @@ const row = 'display:flex;justify-content:space-between;gap:12px';
         <div class="st-15">
           <div style={box}>
             <div class="mm-label st-16">{t.cfpFormatsLabel}</div>
-            {m.cfpFormats.map((f) => <div class="mm-cfp-row" style={row}><span class="st-17">{f.name}</span><span class="st-18">{f.dur}</span></div>)}
+            {m.cfpFormats.map((f) => <div class="mm-cfp-row"><span class="st-17">{f.name}</span><span class="st-18">{f.dur}</span></div>)}
           </div>
           <div style={box}>
             <div class="mm-label st-16">{t.cfpDatesLabel}</div>
-            {m.cfpDates.map((d) => <div class="mm-cfp-row" style={row}><span class="st-17">{d.name}</span><span class="st-18">{d.date}</span></div>)}
+            {m.cfpDates.map((d) => <div class="mm-cfp-row"><span class="st-17">{d.name}</span><span class="st-18">{d.date}</span></div>)}
           </div>
           <div style={box + ';grid-column:1 / -1'}>
             <div class="mm-label st-16">{t.cfpPerksLabel}</div>
