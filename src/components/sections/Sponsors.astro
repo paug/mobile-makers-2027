@@ -46,7 +46,7 @@ const { t } = m;
     </div>
     <div style="margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;align-items:stretch">
       {m.whySponsor.map((w) => (
-        <div style="border-top:2px solid var(--red);padding-top:18px;display:flex;flex-direction:column;gap:8px">
+        <div style="background:linear-gradient(to bottom,rgba(0,0,0,.6) 0 1px,rgba(255,255,255,.14) 1px) top / 100% 2px no-repeat;padding-top:20px;display:flex;flex-direction:column;gap:8px">
           <h3 style="margin:0;font:600 22px/1.2 var(--font-display);color:var(--paper-1)">{w.title}</h3>
           <p style="margin:0;font:400 16px/1.5 var(--font-body);color:var(--paper-3);text-wrap:pretty">{w.body}</p>
         </div>
@@ -64,7 +64,7 @@ const { t } = m;
   @media (min-width: 1180px) { .mm-logo-tile { height: var(--h); } }
   .mm-mail { font: 500 16px/1 var(--font-mono); color: var(--cyan-light); padding: 12px 4px; display: inline-flex; align-items: center; min-height: 44px; }
   .mm-mail:hover { color: var(--paper-0); }
-  .mm-sponsor-tile { width: 240px; max-width: 100%; height: 96px; padding: 18px 28px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); display: flex; align-items: center; justify-content: center; box-sizing: border-box; transition: transform .15s ease, box-shadow .15s ease; }
+  .mm-sponsor-tile { width: 240px; max-width: 100%; height: 96px; padding: 18px 28px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); display: flex; align-items: center; justify-content: center; box-sizing: border-box; transition: transform var(--dur-spatial-fast) var(--ease-spring), box-shadow var(--dur-effect) var(--ease-emphasized), background var(--dur-effect) var(--ease-emphasized); }
   .mm-sponsor-tile img { max-height: 48px; max-width: 100%; width: auto; height: auto; }
-  .mm-sponsor-tile:hover { transform: translateY(-2px); box-shadow: 0 6px 0 rgba(0, 0, 0, .35); background: rgba(255, 255, 255, .1); }
+  .mm-sponsor-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-fold-lg); background: rgba(255, 255, 255, .1); }
 </style>

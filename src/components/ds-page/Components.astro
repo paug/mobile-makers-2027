@@ -1,0 +1,40 @@
+---
+import type { Snapshot } from '../../lib/ds/snapshot';
+import Section from './Section.astro';
+import Leads from './Leads.astro';
+import Md from './Md.astro';
+import ComponentEntry from './ComponentEntry.astro';
+import SiteNote from './SiteNote.astro';
+import { LEADS } from './leads';
+interface Props { s: Snapshot; demos: Record<string, any> }
+const { s, demos } = Astro.props;
+const GROUPS: [string, string][] = [['core', 'Core'], ['forms', 'Forms'], ['navigation', 'Navigation'], ['feedback', 'Feedback'], ['conference', 'Conference']];
+const onSite = s.components.filter((c) => c.status === 'site').length;
+---
+<Section id="components" title="Components" intro={`${s.components.length} components in the design system, ${onSite} of them on the site. The others come with their API, ready to build.`}>
+  <Md md={s.sections['Components']} />
+  <Leads body={s.sections['VISUAL FOUNDATIONS']} keys={LEADS.components} />
+  <h3 class="ds-h3">Iconography</h3>
+  <Md md={s.sections['ICONOGRAPHY']} />
+  {GROUPS.map(([g, label]) => {
+    const list = s.components.filter((c) => c.group === g);
+    return list.length > 0 && (
+      <>
+        <h3 class="ds-h3">{label}</h3>
+        {list.map((c) => <ComponentEntry c={c} Demo={demos[c.name]} />)}
+      </>
+    );
+  })}
+  {s.additions.length > 0 && (
+    <>
+      <h3 class="ds-h3">Site additions</h3>
+      <p class="ds-add">Components the site has and the design system does not, in <code>src/components/ds/</code>: {s.additions.join(', ')}.</p>
+    </>
+  )}
+  <SiteNote section="components" />
+</Section>
+
+<style>
+  .ds-add { margin: 0; max-width: 720px; font: 400 16px/1.6 var(--font-body); color: var(--ink-1); }
+  .ds-add code { font: 500 14px/1.4 var(--font-mono); }
+</style>

@@ -1,0 +1,47 @@
+---
+import type { Snapshot } from '../../lib/ds/snapshot';
+import { leadBullets, noEmDash } from '../../lib/ds/readme';
+import Fold from '../ds/Fold.astro';
+import Section from './Section.astro';
+import Leads from './Leads.astro';
+import TokenTable from './TokenTable.astro';
+import SiteNote from './SiteNote.astro';
+import { LEADS, PLACED } from './leads';
+interface Props { s: Snapshot }
+const { s } = Astro.props;
+const body = s.sections['VISUAL FOUNDATIONS'];
+const by = (g: string) => s.tokenChecks.filter((c) => c.group === g);
+const more = Object.keys(leadBullets(body)).filter((k) => !PLACED.includes(k));
+---
+<Section id="shape" title="Shape and motion" intro="Folded paper: sharp corners, a dog-eared card, facets lit on one side and shaded on the other.">
+  <div class="ds-live">
+    <div class="ds-card"><strong>Workshop</strong><span>Paper card with its dog-ear, drawn with the site's tokens.</span></div>
+    <div class="ds-folds">
+      <Fold shape="crane" hue="red" size={64} />
+      <Fold shape="kite" hue="cyan" size={64} />
+      <Fold shape="shard" hue="green" size={64} crease="diagonal" />
+      <Fold shape="hexafold" hue="graphite" size={64} crease="horizontal" />
+    </div>
+  </div>
+  <Leads body={body} keys={LEADS.shape} />
+  <h3 class="ds-h3">Radius</h3>
+  {s.tokens.radius.note && <p class="ds-note">{noEmDash(s.tokens.radius.note)}</p>}
+  <TokenTable checks={by('radius')} sample="radius" />
+  <h3 class="ds-h3">Shadows</h3>
+  {s.tokens.shadow.note && <p class="ds-note">{noEmDash(s.tokens.shadow.note)}</p>}
+  <TokenTable checks={by('shadow')} sample="shadow" />
+  <h3 class="ds-h3">Borders</h3>
+  <TokenTable checks={by('borderWidth')} sample="border" />
+  {more.length > 0 && (<><h3 class="ds-h3">More foundations</h3><Leads body={body} keys={more} /></>)}
+  <SiteNote section="shape" />
+</Section>
+
+<style>
+  .ds-live { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; margin: 0 0 32px; }
+  .ds-card { position: relative; width: 260px; padding: 20px; background: var(--paper-0); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-fold); clip-path: var(--clip-fold-corner); display: grid; gap: 6px; }
+  .ds-card::after { content: ""; position: absolute; top: 0; right: 0; width: var(--fold-corner); height: var(--fold-corner); background: var(--fold-corner-face-paper); clip-path: var(--fold-corner-clip); }
+  .ds-card strong { font: var(--type-h4); color: var(--ink-1); }
+  .ds-card span { font: var(--type-body-sm); color: var(--ink-2); }
+  .ds-folds { display: flex; gap: 20px; align-items: center; }
+  .ds-note { margin: 0 0 12px; max-width: 720px; font: 400 15px/1.5 var(--font-body); color: var(--ink-2); }
+</style>

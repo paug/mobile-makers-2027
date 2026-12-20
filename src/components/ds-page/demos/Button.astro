@@ -1,0 +1,15 @@
+---
+import Button from '../../ds/Button.astro';
+import DemoFrame from '../DemoFrame.astro';
+const code = "<Button variant=\"primary\" iconRight=\"arrow-right\">Get tickets</Button>\n<Button variant=\"secondary\">See the schedule</Button>\n<Button variant=\"accent\" icon=\"ticket\">Early bird</Button>\n<Button variant=\"inverse\">Sponsor us</Button>\n<Button variant=\"ghost\">Code of conduct</Button>\n<Button size=\"sm\">Small</Button>  <Button size=\"lg\">Large</Button>\n<Button disabled>Sold out</Button>\n<Button href=\"/tickets\">Link button</Button>";
+---
+<DemoFrame code={code}>
+  <Button variant="primary" iconRight="arrow-right">Get tickets</Button>
+  <Button variant="secondary">See the schedule</Button>
+  <Button variant="accent" icon="ticket">Early bird</Button>
+  <Button variant="inverse">Sponsor us</Button>
+  <Button variant="ghost">Code of conduct</Button>
+  <Button size="sm">Small</Button>
+  <Button size="lg">Large</Button>
+  <Button disabled>Sold out</Button>
+</DemoFrame>

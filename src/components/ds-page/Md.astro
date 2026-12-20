@@ -1,0 +1,15 @@
+---
+// Markdown taken from the design system snapshot, rendered with raw HTML escaped and em dashes removed.
+import { renderMarkdown } from '../../lib/ds/readme';
+interface Props { md: string; class?: string }
+const { md, class: cls } = Astro.props;
+---
+<div class:list={['mm-prose', 'ds-md', cls]} set:html={renderMarkdown(md)} />
+
+<style>
+  .ds-md { max-width: 760px; }
+  .ds-md :global(code) { font: 500 0.88em/1.4 var(--font-mono); background: var(--surface-container-low); padding: 1px 5px; }
+  .ds-md :global(pre) { overflow-x: auto; padding: 16px; background: var(--surface-container-low); margin: 0 0 16px; }
+  .ds-md :global(pre code) { padding: 0; background: none; }
+  .ds-md :global(strong) { font-weight: 600; }
+</style>

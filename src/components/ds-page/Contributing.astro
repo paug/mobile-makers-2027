@@ -1,0 +1,47 @@
+---
+import type { Snapshot } from '../../lib/ds/snapshot';
+import { DEVIATIONS } from '../../data/ds-deviations';
+import { extraSections, noEmDash } from '../../lib/ds/readme';
+import Section from './Section.astro';
+import Md from './Md.astro';
+interface Props { s: Snapshot }
+const { s } = Astro.props;
+const tokenDiffs = s.tokenChecks.filter((c) => c.status !== 'same');
+// README sections no other part of the page shows, so a section added to the design system is never lost.
+const PLACED_SECTIONS = ['Concept', 'CONTENT FUNDAMENTALS', 'VISUAL FOUNDATIONS', 'ICONOGRAPHY', 'Components', 'Fonts'];
+const SKIPPED_SECTIONS = ['Index', 'Consuming this system'];
+const extras = extraSections(s.sections, PLACED_SECTIONS, SKIPPED_SECTIONS);
+---
+<Section id="contributing" title="Contributing" intro="How the site uses the design system, and what to do when you change it.">
+  <div class="mm-prose ds-contrib">
+    <h3>Where things live</h3>
+    <ul>
+      <li>Tokens: <code>src/styles/ds/tokens/</code> (colours, typography, spacing, effects), loaded by <code>src/styles/global.css</code>.</li>
+      <li>Components: <code>src/components/ds/</code>, one Astro file per component, named like the design system component.</li>
+      <li>This page: <code>src/pages/brand.astro</code> and <code>src/components/ds-page/</code>.</li>
+    </ul>
+    <h3>Adding a component</h3>
+    <ol>
+      <li>Read its entry above: the design system API is the spec.</li>
+      <li>Create <code>src/components/ds/Name.astro</code> using the tokens only, no raw colours or sizes.</li>
+      <li>Add a demo in <code>src/components/ds-page/demos/Name.astro</code>. Until then this page shows "Demo missing".</li>
+      <li>If the site has to differ from the design system, add an entry to <code>src/data/ds-deviations.ts</code> with the reason.</li>
+    </ol>
+    <h3>Every difference with the design system</h3>
+    <ul>
+      {DEVIATIONS.map((d) => <li><strong>{d.topic}.</strong> Design system: {d.ds} Site: {d.site}{d.reason && <> Why: {d.reason}</>}</li>)}
+      {tokenDiffs.map((c) => (
+        <li><code>--{c.name}</code>: design system <code>{noEmDash(c.dsValue)}</code>, site {c.siteValue === null ? 'not defined' : <code>{noEmDash(c.siteValue)}</code>}.</li>
+      ))}
+    </ul>
+    <h3>Keeping this page in sync</h3>
+    <p>This page is built from a copy of the design system in <code>design-system/</code>, never edited by hand. The source is a private claude.ai artifact, so only its owner can refresh the copy: ask Claude to run <code>ds-pull</code>. The pull request then shows exactly what changed in the design system.</p>
+  </div>
+  {extras.map((k) => (<><h3 class="ds-h3">{k}</h3><Md md={s.sections[k]} /></>))}
+</Section>
+
+<style>
+  .ds-contrib { max-width: 760px; }
+  .ds-contrib code { font: 500 0.88em/1.4 var(--font-mono); background: var(--surface-container-low); padding: 1px 5px; }
+  .ds-contrib strong { font-weight: 600; }
+</style>

@@ -37,7 +37,7 @@ const n = m.venueSlides.length;
     aspect-ratio: 4/3; background: var(--paper-3); scrollbar-width: none;
   }
   .mm-vc-track::-webkit-scrollbar { display: none; }
-  .mm-vc-track:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+  .mm-vc-track:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: var(--focus-offset); }
   .mm-vc-slide { position: relative; flex: 0 0 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
   .mm-vc-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .mm-vc-bar { display: flex; align-items: center; gap: 16px; }

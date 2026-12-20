@@ -40,7 +40,7 @@ export const T = {
     volTitle: 'Rejoindre les bénévoles.', volBody: "Accueil, régie, salles et coups de main le jour J : il y a plein de choses à faire. Écrivez-nous si vous voulez participer.",
     contactTitle: 'Nous écrire', coc: 'Code de conduite',
     footerBlurb: 'Une journée pour les personnes qui construisent des apps mobiles. Paris, 30 avril 2027, UGC Ciné Cité Bercy.', footerSections: 'Sections', footerAbout: 'À propos', footerLang: 'Langue',
-    footerLinks: [['Blog', 'blog'],  ['Brand', '/brand/'], ['FAQ', 'faq'], ['Billetterie', 'tickets'], ['Appel à talks', 'cfp'], ['Code de conduite', 'coc'], ['Devenir sponsor', '#sponsors'], ['Mentions légales', 'legal'], ['Confidentialité', 'privacy']],
+    footerLinks: [['Blog', 'blog'],  ['Design system', '/brand/'], ['FAQ', 'faq'], ['Billetterie', 'tickets'], ['Appel à talks', 'cfp'], ['Code de conduite', 'coc'], ['Devenir sponsor', '#sponsors'], ['Mentions légales', 'legal'], ['Confidentialité', 'privacy']],
     copyright: '© ' + new Date().getFullYear() + ' Mobile Makers · Paris Android User Group (PAUG)'
   },
   en: {
@@ -70,7 +70,7 @@ export const T = {
     featuresLabel: 'Every ticket includes', features: ['Access to all 4 content spaces', 'Video replay of the talks', 'Breakfast, lunch and coffee breaks', 'Meaningful connections'],
     soldOut: 'Sold out', ended: 'Ended', available: 'Available',
     ticketNotes: [['ticket', 'Buying for your company? An invoice is generated with your order.'], ['calendar', 'Tickets are transferable at any time.'], ['users', 'Seats are limited.']],
-    cfpEyebrow: 'Call for Papers', cfpOpenBadge: 'Open', cfpClosedBadge: 'Closed', cfpTitle: 'Submit a talk.', cfpPitch: 'A project, a migration, a difficult problem or a lesson from the field: tell us what you learned. Never spoken in public before? That is fine — we can help you prepare your session.',
+    cfpEyebrow: 'Call for Papers', cfpOpenBadge: 'Open', cfpClosedBadge: 'Closed', cfpTitle: 'Submit a talk.', cfpPitch: 'A project, a migration, a difficult problem or a lesson from the field: tell us what you learned. Never spoken in public before? That is fine, we can help you prepare your session.',
     cfpTopicsLabel: 'Welcome topics', cfpTopics: ['Mobile', 'Android', 'Flutter', 'Cross-platform', 'Kotlin', 'Dart', 'AI', 'Career', 'Community'],
     cfpFormatsLabel: 'Formats', cfpFormats: [['Talk', '40 min'], ['Lightning talk', '20 min']],
     cfpDatesLabel: 'Key dates', cfpDates: [['Opens', 'September 24, 2026'], ['Closes', 'January 18, 2027'], ['Notifications', 'End of January 2027']],
@@ -83,7 +83,7 @@ export const T = {
     volTitle: 'Join the volunteers.', volBody: 'Registration, stage, rooms and helping out on the day: there is plenty to do. Get in touch if you would like to help.',
     contactTitle: 'Write to us', coc: 'Code of conduct',
     footerBlurb: 'One day for people who build mobile apps. Paris, April 30, 2027, UGC Ciné Cité Bercy.', footerSections: 'Sections', footerAbout: 'About', footerLang: 'Language',
-    footerLinks: [['Blog', 'blog'], ['Brand', '/brand/'], ['FAQ', 'faq'], ['Tickets', 'tickets'], ['Call for Papers', 'cfp'], ['Code of conduct', 'coc'], ['Become a sponsor', '#sponsors'], ['Legal notice', 'legal'], ['Privacy', 'privacy']],
+    footerLinks: [['Blog', 'blog'], ['Design system', '/brand/'], ['FAQ', 'faq'], ['Tickets', 'tickets'], ['Call for Papers', 'cfp'], ['Code of conduct', 'coc'], ['Become a sponsor', '#sponsors'], ['Legal notice', 'legal'], ['Privacy', 'privacy']],
     copyright: '© ' + new Date().getFullYear() + ' Mobile Makers · Paris Android User Group (PAUG)'
   }
 };

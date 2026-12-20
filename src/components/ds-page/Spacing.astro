@@ -1,0 +1,20 @@
+---
+import type { Snapshot } from '../../lib/ds/snapshot';
+import { noEmDash } from '../../lib/ds/readme';
+import Section from './Section.astro';
+import Leads from './Leads.astro';
+import TokenTable from './TokenTable.astro';
+import SiteNote from './SiteNote.astro';
+import { LEADS } from './leads';
+interface Props { s: Snapshot }
+const { s } = Astro.props;
+const by = (g: string) => s.tokenChecks.filter((c) => c.group === g);
+---
+<Section id="spacing" title="Spacing and layout" intro={s.tokens.spacing.note && noEmDash(s.tokens.spacing.note)}>
+  <Leads body={s.sections['VISUAL FOUNDATIONS']} keys={LEADS.spacing} />
+  <h3 class="ds-h3">Spacing scale</h3>
+  <TokenTable checks={by('spacing')} sample="bar" />
+  <h3 class="ds-h3">Sizes</h3>
+  <TokenTable checks={by('size')} />
+  <SiteNote section="spacing" />
+</Section>

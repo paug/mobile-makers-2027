@@ -1,0 +1,14 @@
+---
+// Live demo of a site component above its Astro usage.
+interface Props { code: string }
+---
+<div class="ds-demo">
+  <div class="ds-demo-live"><slot /></div>
+  <pre class="ds-demo-code"><code>{Astro.props.code}</code></pre>
+</div>
+
+<style>
+  .ds-demo { margin: 16px 0 0; border: 1px solid var(--border-default); background: var(--paper-0); }
+  .ds-demo-live { padding: 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .ds-demo-code { margin: 0; padding: 14px 16px; overflow-x: auto; background: var(--surface-container-low); border-top: 1px solid var(--border-default); font: 500 13px/1.5 var(--font-mono); color: var(--ink-1); }
+</style>

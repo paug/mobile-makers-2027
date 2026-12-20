@@ -1,0 +1,92 @@
+---
+import type { Snapshot } from '../../lib/ds/snapshot';
+import { leadBullets } from '../../lib/ds/readme';
+import Section from './Section.astro';
+import Md from './Md.astro';
+import SiteNote from './SiteNote.astro';
+import { readFileSync } from 'node:fs';
+
+// Intrinsic size of each SVG, from its viewBox, so the previews reserve their space before loading.
+const size = (file: string) => {
+  const svg = readFileSync(`public/assets/brand/${file}.svg`, 'utf8');
+  const [, , w, h] = (svg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 0 0').split(/[\s,]+/).map(Number);
+  return w && h ? { width: Math.round(w), height: Math.round(h) } : {};
+};
+
+interface Props { s: Snapshot }
+const { s } = Astro.props;
+const logoRule = leadBullets(s.sections['ICONOGRAPHY'] ?? '')['Logo']?.replace(/^\p{Ll}/u, (c) => c.toUpperCase());
+
+const logos = [
+  { file: 'logo', name: 'Logo' },
+  { file: 'logo-with-friends', name: 'Logo with friends' },
+  { file: 'black-and-white', name: 'Black & white' },
+  { file: 'bugdroid', name: 'Bugdroid' },
+  { file: 'dash', name: 'Dash' },
+];
+const banners = [{ file: 'banner', name: 'Banner' }];
+const colors = [
+  { file: 'primary', name: 'Primary', hex: '#EA503F' },
+  { file: 'primary-dark', name: 'Primary dark', hex: '#E83F2E' },
+  { file: 'secondary', name: 'Secondary', hex: '#20B9E8' },
+  { file: 'ombre', name: 'Shadow' },
+];
+const ui = [{ file: 'text', name: 'Text' }, { file: 'button', name: 'Button' }];
+const lockups = [
+  { file: 'mark', name: 'Mark' },
+  { file: 'mark-tight', name: 'Mark, tight crop' },
+  { file: 'wordmark', name: 'Wordmark' },
+  { file: 'lockup', name: 'Lockup' },
+  { file: 'lockup-android-makers', name: 'Android Makers lockup' },
+  { file: 'lockup-flutter-makers', name: 'Flutter Makers lockup' },
+];
+---
+<Section id="identity" title="Identity">
+  <Md md={s.sections['Concept']} />
+  {logoRule && (<><h3 class="ds-h3">Logo rules</h3><Md md={logoRule} /></>)}
+
+  <h3 class="ds-h3">Logos and lockups (PNG)</h3>
+  <ul class="ds-grid">
+    {lockups.map((a) => (
+      <li><a href={`/assets/brand/ds/${a.file}.png`} download><img src={`/assets/brand/ds/${a.file}.png`} alt={a.name} loading="lazy" /></a><span>{a.name}</span></li>
+    ))}
+  </ul>
+
+  <h3 class="ds-h3">Logos and mascots (SVG)</h3>
+  <ul class="ds-grid">
+    {logos.map((a) => (
+      <li><a href={`/assets/brand/${a.file}.svg`} download><img src={`/assets/brand/${a.file}.svg`} alt={a.name} loading="lazy" {...size(a.file)} /></a><span>{a.name}</span></li>
+    ))}
+  </ul>
+
+  <h3 class="ds-h3">Banner</h3>
+  <ul class="ds-grid ds-grid--wide">
+    {banners.map((a) => (
+      <li><a href={`/assets/brand/${a.file}.svg`} download><img src={`/assets/brand/${a.file}.svg`} alt={a.name} loading="lazy" {...size(a.file)} /></a><span>{a.name}</span></li>
+    ))}
+  </ul>
+
+  <h3 class="ds-h3">Colour chips (SVG)</h3>
+  <ul class="ds-grid">
+    {colors.map((c) => (
+      <li><a href={`/assets/brand/${c.file}.svg`} download><img src={`/assets/brand/${c.file}.svg`} alt={c.hex ? `${c.name} ${c.hex}` : c.name} loading="lazy" {...size(c.file)} /></a><span>{c.name}{c.hex && <> · <code>{c.hex}</code></>}</span></li>
+    ))}
+  </ul>
+
+  <h3 class="ds-h3">UI elements (SVG)</h3>
+  <ul class="ds-grid">
+    {ui.map((a) => (
+      <li><a href={`/assets/brand/${a.file}.svg`} download><img src={`/assets/brand/${a.file}.svg`} alt={a.name} loading="lazy" {...size(a.file)} /></a><span>{a.name}</span></li>
+    ))}
+  </ul>
+  <SiteNote section="identity" />
+</Section>
+
+<style>
+  .ds-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .ds-grid--wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .ds-grid a { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; padding: 16px; background: var(--paper-0); border: 1px solid var(--border-default); }
+  .ds-grid--wide a { aspect-ratio: auto; }
+  .ds-grid img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
+  .ds-grid span { display: block; margin-top: 8px; font: 500 14px/1.4 var(--font-mono); color: var(--ink-3); }
+</style>

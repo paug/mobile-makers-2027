@@ -1,0 +1,108 @@
+{
+  "slug": "bfa202c3-c712-4226-b03b-4d1dad556a88",
+  "url": "https://claude.ai/artifact/QfVVVarKCTXxExHPhc98xf",
+  "version": "1797761319-2ef6",
+  "syncedAt": "2026-12-20",
+  "components": [
+    {
+      "name": "Badge",
+      "group": "core"
+    },
+    {
+      "name": "Button",
+      "group": "core"
+    },
+    {
+      "name": "Card",
+      "group": "core"
+    },
+    {
+      "name": "Crease",
+      "group": "core"
+    },
+    {
+      "name": "FoldedCard",
+      "group": "core"
+    },
+    {
+      "name": "Icon",
+      "group": "core"
+    },
+    {
+      "name": "IconButton",
+      "group": "core"
+    },
+    {
+      "name": "Logo",
+      "group": "core"
+    },
+    {
+      "name": "Tag",
+      "group": "core"
+    },
+    {
+      "name": "Unfold",
+      "group": "core"
+    },
+    {
+      "name": "Checkbox",
+      "group": "forms"
+    },
+    {
+      "name": "Input",
+      "group": "forms"
+    },
+    {
+      "name": "Radio",
+      "group": "forms"
+    },
+    {
+      "name": "Select",
+      "group": "forms"
+    },
+    {
+      "name": "Switch",
+      "group": "forms"
+    },
+    {
+      "name": "Tabs",
+      "group": "navigation"
+    },
+    {
+      "name": "Dialog",
+      "group": "feedback"
+    },
+    {
+      "name": "Toast",
+      "group": "feedback"
+    },
+    {
+      "name": "Tooltip",
+      "group": "feedback"
+    },
+    {
+      "name": "Countdown",
+      "group": "conference"
+    },
+    {
+      "name": "Fold",
+      "group": "conference"
+    },
+    {
+      "name": "ScheduleItem",
+      "group": "conference"
+    },
+    {
+      "name": "ScrollTitle",
+      "group": "conference"
+    },
+    {
+      "name": "SpeakerCard",
+      "group": "conference"
+    },
+    {
+      "name": "TicketCard",
+      "group": "conference"
+    }
+  ]
+}

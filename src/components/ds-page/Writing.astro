@@ -1,0 +1,12 @@
+---
+import type { Snapshot } from '../../lib/ds/snapshot';
+import Section from './Section.astro';
+import Md from './Md.astro';
+import SiteNote from './SiteNote.astro';
+interface Props { s: Snapshot }
+const { s } = Astro.props;
+---
+<Section id="writing" title="Writing" intro="How we write for Mobile Makers: on the site, in slides, in posts.">
+  <Md md={s.sections['CONTENT FUNDAMENTALS']} />
+  <SiteNote section="writing" />
+</Section>

@@ -1,0 +1,13 @@
+---
+import type { TokenCheck } from '../../lib/ds/tokens';
+import { noEmDash } from '../../lib/ds/readme';
+interface Props { check: TokenCheck }
+const { check } = Astro.props;
+---
+{check.status === 'different' && <span class="ds-tnote">On the site: <code>{noEmDash(check.siteValue ?? '')}</code></span>}
+{check.status === 'missing' && <span class="ds-tnote">Not defined on the site</span>}
+
+<style>
+  .ds-tnote { display: inline-block; margin-top: 4px; padding: 2px 8px; font: 500 12px/1.4 var(--font-mono); color: var(--ink-1); background: var(--surface-container); }
+  .ds-tnote code { font: inherit; }
+</style>

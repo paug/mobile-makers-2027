@@ -1,0 +1,18 @@
+---
+import type { SectionId } from '../../data/ds-deviations';
+interface Props { items: { id: SectionId; label: string }[] }
+---
+<nav class="ds-toc" aria-label="On this page">
+  <div class="mm-eyebrow">On this page</div>
+  <ol>{Astro.props.items.map((i) => <li><a href={`#${i.id}`}>{i.label}</a></li>)}</ol>
+</nav>
+
+<style>
+  .ds-toc ol { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .ds-toc a { font: 500 15px/1.4 var(--font-ui); color: var(--ink-2); }
+  .ds-toc a:hover { color: var(--link); }
+  @media (min-width: 1180px) {
+    .ds-toc { position: sticky; top: 96px; }
+    .ds-toc ol { flex-direction: column; gap: 8px; }
+  }
+</style>

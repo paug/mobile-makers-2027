@@ -1,0 +1,11 @@
+---
+import Fold from '../../ds/Fold.astro';
+import DemoFrame from '../DemoFrame.astro';
+const code = "<Fold shape=\"crane\" hue=\"red\" size={80} />\n<Fold shape=\"kite\" hue=\"cyan\" size={80} />\n<Fold shape=\"shard\" hue=\"green\" size={80} crease=\"diagonal\" />\n<Fold shape=\"hexafold\" hue=\"graphite\" size={80} crease=\"horizontal\" rotate={12} />";
+---
+<DemoFrame code={code}>
+  <Fold shape="crane" hue="red" size={80} />
+  <Fold shape="kite" hue="cyan" size={80} />
+  <Fold shape="shard" hue="green" size={80} crease="diagonal" />
+  <Fold shape="hexafold" hue="graphite" size={80} crease="horizontal" rotate={12} />
+</DemoFrame>

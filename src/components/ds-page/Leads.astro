@@ -1,0 +1,21 @@
+---
+// Bold lead-in bullets of the README VISUAL FOUNDATIONS section, each as a short titled paragraph.
+import { leadBullets } from '../../lib/ds/readme';
+import Md from './Md.astro';
+interface Props { body: string; keys: readonly string[] }
+const all = leadBullets(Astro.props.body);
+// README bullets continue the bold lead in lower case ("**Corners**: none."); shown under their own label, they start with a capital.
+const items = Astro.props.keys.filter((k) => all[k]).map((k) => ({ k, text: all[k].replace(/^\p{Ll}/u, (c) => c.toUpperCase()) }));
+---
+{items.length > 0 && (
+  <dl class="ds-leads">
+    {items.map((i) => (<div><dt>{i.k}</dt><dd><Md md={i.text} /></dd></div>))}
+  </dl>
+)}
+
+<style>
+  .ds-leads { margin: 0 0 8px; display: grid; gap: 18px; max-width: 760px; }
+  .ds-leads dt { font: 600 13px/1.4 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+  .ds-leads dd { margin: 0; }
+  .ds-leads dd :global(p) { margin: 0; }
+</style>

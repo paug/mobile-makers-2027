@@ -1,0 +1,12 @@
+---
+import Badge from '../../ds/Badge.astro';
+import DemoFrame from '../DemoFrame.astro';
+const code = "<Badge>Neutral</Badge>\n<Badge tone=\"brand\">Sold out</Badge>\n<Badge tone=\"accent\">Early bird</Badge>\n<Badge tone=\"success\">Open</Badge>\n<Badge tone=\"info\">New</Badge>";
+---
+<DemoFrame code={code}>
+  <Badge>Neutral</Badge>
+  <Badge tone="brand">Sold out</Badge>
+  <Badge tone="accent">Early bird</Badge>
+  <Badge tone="success">Open</Badge>
+  <Badge tone="info">New</Badge>
+</DemoFrame>

@@ -4,9 +4,11 @@
 /* Dog-ear (cards): the corner is cut away and the flap below the crease shows the back of the sheet. */
 --fold-corner:14px;
 --fold-corner-clip:polygon(0 0,100% 100%,0 100%);/* @kind other */
---fold-corner-face:linear-gradient(225deg,transparent 0 50%,rgba(40,40,40,.38) 50% calc(50% + 1.5px),rgba(255,255,255,.96) calc(50% + 1.5px),rgba(255,255,255,.6));/* @kind other */
---fold-corner-face-paper:linear-gradient(225deg,transparent 0 50%,rgba(40,40,40,.3) 50% calc(50% + 1.5px),var(--paper-1) calc(50% + 1.5px),var(--paper-3));/* @kind other */
---fold-corner-face-dark:linear-gradient(225deg,transparent 0 50%,rgba(0,0,0,.55) 50% calc(50% + 1.5px),rgba(255,255,255,.3) calc(50% + 1.5px),rgba(255,255,255,.1));/* @kind other */
+--fold-corner-face:linear-gradient(225deg,transparent 0 50%,rgba(40,40,40,.55) 50% calc(50% + 2px),rgba(255,255,255,.98) calc(50% + 2px),rgba(255,255,255,.7) 75%,rgba(255,255,255,.5));/* @kind other */
+--fold-corner-face-paper:linear-gradient(225deg,transparent 0 50%,rgba(40,40,40,.45) 50% calc(50% + 2px),var(--paper-2) calc(50% + 2px),var(--paper-3) 72%,#C4C4BE);/* @kind other */
+--fold-corner-face-dark:linear-gradient(225deg,transparent 0 50%,rgba(0,0,0,.7) 50% calc(50% + 2px),rgba(255,255,255,.38) calc(50% + 2px),rgba(255,255,255,.14));/* @kind other */
+/* Crease: a 2px fold seam (shadow face over lit face) that replaces hairlines between rows and sections. */
+--crease-line:linear-gradient(to bottom,rgba(40,40,40,.16) 0 1px,rgba(255,255,255,.9) 1px);/* @kind other */
 --border-w:1px;--border-w-strong:1.5px;
 --shadow-fold-sm:0 1px 1px rgba(40,40,40,.04),0 2px 4px -1px rgba(40,40,40,.06);
 --shadow-fold:0 1px 1px rgba(40,40,40,.04),0 4px 8px -2px rgba(40,40,40,.06),0 12px 24px -8px rgba(40,40,40,.1);

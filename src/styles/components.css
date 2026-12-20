@@ -13,10 +13,10 @@
 /* Button */
 .mm-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  height: var(--control-md); padding: 0.3em 20px 0; font: var(--weight-semibold) var(--text-md)/1 var(--font-body);
+  height: var(--control-md); padding: 0.3em 20px 0; font: var(--weight-semibold) var(--text-md)/1 var(--font-ui); letter-spacing: 0.01em;
   box-sizing: border-box; border: 0; border-radius: 0; text-decoration: none; white-space: nowrap; cursor: pointer;
   background: var(--bg); color: var(--fg); box-shadow: var(--shadow-fold-sm);
-  transition: transform var(--dur-spatial-fast) var(--ease-spring), box-shadow var(--dur-effect) var(--ease-emphasized), background var(--dur-effect) var(--ease-emphasized);
+  transition: transform var(--dur-spatial-fast) var(--ease-spring), box-shadow var(--dur-effect) var(--ease-emphasized), background var(--dur-effect) var(--ease-emphasized), border-color var(--dur-effect) var(--ease-emphasized);
 }
 /* Gill Sans sets its capitals high in the line box. The 0.3em top padding moves the content down 0.15em so the
    capitals sit in the middle of the button, and icons are lifted 0.2em back so they centre on the capitals. */
@@ -35,7 +35,7 @@
 .mm-btn--ghost { --bg: transparent; --fg: var(--ink-1); --hover-bg: var(--paper-2); }
 .mm-btn--ghost, .mm-btn--ghost:hover, .mm-btn--ghost:active { box-shadow: none; transform: none; }
 .mm-btn[disabled], .mm-btn[disabled]:hover {
-  background: var(--paper-3); color: var(--ink-3); border: var(--border-w-strong) solid var(--paper-3);
+  background: var(--paper-3); color: var(--ink-3); border: var(--border-w) solid var(--paper-3);
   box-shadow: none; transform: none; cursor: not-allowed; opacity: .7;
 }
 
@@ -63,7 +63,7 @@
 @media (pointer: coarse) { .mm-tab { height: 44px; } }
 .mm-tab[aria-selected="true"], .mm-tab[aria-current="page"] { background: var(--paper-0); color: var(--ink-1); box-shadow: var(--shadow-fold-sm); }
 
-/* FoldedCard: sheet cut on the diagonal, a flat paper-3 flap (the back of the page), fold grows on hover */
+/* FoldedCard: sheet cut on the diagonal, a blurred cast shadow under a lit-to-shade flap, fold grows on hover */
 @property --mm-fold-now { syntax: '<length>'; inherits: true; initial-value: 56px; }
 .mm-folded {
   --mm-fold-now: var(--mm-fold); --mm-folded-bg: var(--paper-0);
@@ -82,11 +82,16 @@
   clip-path: polygon(0 0, calc(100% - var(--mm-fold-now)) 0, 100% var(--mm-fold-now), 100% 100%, 0 100%);
 }
 .mm-folded--inverse .mm-folded__sheet { box-shadow: none; }
-.mm-folded__flap {
-  position: absolute; z-index: 2; top: 0; right: 0; width: var(--mm-fold-now); height: var(--mm-fold-now); pointer-events: none;
-  clip-path: polygon(0 0, 0 100%, 100% 100%); background: var(--paper-3);
+.mm-folded__cast, .mm-folded__flap {
+  position: absolute; top: 0; right: 0; width: var(--mm-fold-now); height: var(--mm-fold-now); pointer-events: none;
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
 }
-.mm-folded--inverse .mm-folded__flap { background: var(--graphite-light); }
+.mm-folded__cast { z-index: 1; background: rgba(40,40,40,.3); filter: blur(5px); transform: translate(-3px, 4px) scale(1.04); transform-origin: 0 0; opacity: .9; }
+.mm-folded__flap {
+  z-index: 2; border-bottom-left-radius: 2px; box-shadow: inset 1px -1px 0 rgba(255,255,255,.35);
+  background: linear-gradient(135deg, #fff 0%, var(--paper-0) 55%, #C4C4BE 100%);
+}
+.mm-folded--inverse .mm-folded__flap { background: linear-gradient(135deg, rgba(255,255,255,.34) 0%, var(--graphite) 55%, #0C0C0C 100%); }
 .mm-folded__media { position: relative; overflow: hidden; flex: none; background: var(--paper-2); }
 .mm-folded__media-inner { position: absolute; inset: 0; transition: transform var(--dur-spatial) var(--ease-spring-soft); }
 .mm-folded:hover .mm-folded__media-inner, .mm-folded:focus-within .mm-folded__media-inner { transform: scale(1.04); }
@@ -137,12 +142,12 @@
   container-type: inline-size; box-sizing: border-box; width: 100%; position: relative; overflow: hidden; isolation: isolate;
   display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 20px 24px 28px;
   background: var(--w-bg); color: var(--w-fg);
-  rotate: var(--w-tilt); box-shadow: 0 28px 56px -20px rgba(0,0,0,.6);
-  transition: rotate var(--dur-spatial, .5s) var(--ease-spring), translate var(--dur-spatial, .5s) var(--ease-spring);
+  rotate: var(--w-tilt); box-shadow: var(--shadow-fold-lg);
+  transition: rotate var(--dur-spatial-fast) var(--ease-spring-soft), translate var(--dur-spatial-fast) var(--ease-spring-soft);
 }
 .mm-stat::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(128deg, rgba(255,255,255,.16) 0 58%, rgba(0,0,0,.1) 58% 100%); }
-.mm-stat:hover { rotate: 0deg; translate: 0 -8px; }
+.mm-stat:hover { rotate: 0deg; translate: 0 -2px; }
 .mm-stat--red { --w-bg: var(--brand); --w-fg: var(--paper-0); --w-n: var(--paper-0); }
 .mm-stat--cyan { --w-bg: var(--cyan); --w-fg: var(--ink-1); --w-n: var(--ink-1); }
 .mm-stat--paper { --w-bg: var(--paper-0); --w-fg: var(--ink-1); --w-n: var(--red); }
@@ -181,7 +186,7 @@
 .mm-scroll-title { font-weight: 600; }
 
 /* CFP formats and key dates: separators between rows only */
-.mm-cfp-row:not(:last-child) { border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px; }
+.mm-cfp-row:not(:last-child) { padding-bottom: 10px; background: var(--crease-line) bottom / 100% 2px no-repeat; }
 
 /* Prose for text pages (legal notice, privacy, code of conduct) */
 .mm-prose { max-width: 720px; font: 400 17px/1.6 var(--font-body); color: var(--ink-1); }
@@ -195,7 +200,7 @@
 .mm-prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 .mm-prose a:hover { color: var(--ink-1); }
 .mm-prose address { font-style: normal; }
-.mm-prose hr { margin: 32px 0; border: 0; border-top: 1px solid var(--border-default); }
+.mm-prose hr { margin: 32px 0; height: 2px; border: 0; background: var(--crease-line); }
 .mm-prose .mm-callout { background: var(--surface-container-low); padding: 20px 24px; margin: 0 0 24px; }
 
 /* Reveal on scroll (class added by src/scripts/reveal.ts, so content stays visible without JS) */

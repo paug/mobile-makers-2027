@@ -1,0 +1,73 @@
+---
+import type { Snapshot } from '../../lib/ds/snapshot';
+import { noEmDash } from '../../lib/ds/readme';
+import Section from './Section.astro';
+import Md from './Md.astro';
+import Leads from './Leads.astro';
+import TokenTable from './TokenTable.astro';
+import SiteNote from './SiteNote.astro';
+import { LEADS } from './leads';
+interface Props { s: Snapshot }
+const { s } = Astro.props;
+const t = s.tokens.type;
+const by = (g: string) => s.tokenChecks.filter((c) => c.group === g);
+const fallback = (st: Record<string, string | number>, family: string) =>
+  `${st.fontWeight} ${st.fontSize}/${st.lineHeight} var(--font-${st.family ?? family})`;
+const sources: Record<string, string> = {
+  Newsreader: 'https://fonts.google.com/specimen/Newsreader',
+  'Geist Mono': 'https://vercel.com/font',
+};
+---
+<Section id="typography" title="Typography" intro="Three families: Gill Sans for headlines and UI, Newsreader for running text, Geist Mono for eyebrows, times and prices.">
+  <Leads body={s.sections['VISUAL FOUNDATIONS']} keys={LEADS.typography} />
+
+  <h3 class="ds-h3">Families</h3>
+  <table class="ds-fam">
+    <tbody>
+      {Object.entries(t.families).map(([role, stack]) => (<tr><td><code>--font-{role}</code></td><td><code>{noEmDash(stack)}</code></td></tr>))}
+    </tbody>
+  </table>
+  <ul class="ds-sources">
+    <li><strong>Gill Sans</strong>: licensed Monotype family, the files are not distributed here.</li>
+    {Object.entries(sources).map(([name, href]) => (<li><strong>{name}</strong>: <a href={href} rel="noopener noreferrer" target="_blank">official page</a></li>))}
+  </ul>
+
+  {t.groups.map((g) => (
+    <>
+      <h3 class="ds-h3">{noEmDash(g.name)}</h3>
+      {g.note && <p class="ds-note">{noEmDash(g.note)}</p>}
+      <ul class="ds-styles">
+        {g.styles.map((st) => (
+          <li>
+            <div class="ds-spec"><code>--{st.name}</code> <span>{st.fontSize} / {st.lineHeight} · {st.fontWeight}{st.letterSpacing && st.letterSpacing !== '0' ? ` · ${st.letterSpacing}` : ''}</span></div>
+            <div class="ds-specimen" style={`font:var(--${st.name}, ${fallback(st, g.family)});letter-spacing:${st.letterSpacing ?? 0}`}>{st.sample && noEmDash(st.sample)}</div>
+            {st.usage && <div class="ds-use">{noEmDash(st.usage)}</div>}
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+
+  {s.sections['Fonts'] && (<><h3 class="ds-h3">Font files</h3><Md md={s.sections['Fonts']} /></>)}
+
+  <h3 class="ds-h3">Scale</h3>
+  <TokenTable checks={by('fontSize')} />
+  <h3 class="ds-h3">Line height, tracking, weight</h3>
+  <TokenTable checks={[...by('lineHeight'), ...by('letterSpacing'), ...by('fontWeight')]} />
+  <SiteNote section="typography" />
+</Section>
+
+<style>
+  .ds-fam { border-collapse: collapse; margin: 0 0 12px; }
+  .ds-fam td { padding: 6px 16px 6px 0; vertical-align: top; }
+  .ds-fam code, .ds-spec code { font: 500 13px/1.4 var(--font-mono); word-break: break-word; }
+  .ds-sources { margin: 0; padding-left: 18px; font: 400 15px/1.5 var(--font-body); color: var(--ink-1); }
+  .ds-sources strong { font-weight: 600; }
+  .ds-sources a { color: var(--link); text-decoration: underline; }
+  .ds-note { margin: 0 0 12px; max-width: 720px; font: 400 15px/1.5 var(--font-body); color: var(--ink-2); }
+  .ds-styles { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+  .ds-styles li { padding-bottom: 16px; border-bottom: 1px solid var(--border-subtle); min-width: 0; }
+  .ds-spec { font: 500 13px/1.4 var(--font-mono); color: var(--ink-3); margin-bottom: 6px; }
+  .ds-specimen { color: var(--ink-1); overflow-wrap: anywhere; }
+  .ds-use { margin-top: 6px; font: 400 14px/1.45 var(--font-body); color: var(--ink-2); }
+</style>

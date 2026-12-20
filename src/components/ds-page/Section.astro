@@ -1,0 +1,19 @@
+---
+// One numbered section of the design system page.
+import type { SectionId } from '../../data/ds-deviations';
+interface Props { id: SectionId; title: string; intro?: string }
+const { id, title, intro } = Astro.props;
+---
+<section id={id} class="ds-section" aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`} class="ds-section-title">{title}</h2>
+  {intro && <p class="ds-section-intro">{intro}</p>}
+  <slot />
+</section>
+
+<style>
+  .ds-section { padding: 56px 0 8px; background: var(--crease-line) top / 100% 2px no-repeat; scroll-margin-top: 88px; }
+  .ds-section:first-of-type { background: none; padding-top: 0; }
+  .ds-section-title { margin: 0 0 12px; font: 600 clamp(30px, 4vw, 44px)/1.05 var(--font-display); letter-spacing: -0.01em; color: var(--ink-1); }
+  .ds-section-intro { margin: 0 0 24px; max-width: 720px; font: 400 17px/1.6 var(--font-body); color: var(--ink-2); }
+  .ds-section :global(.ds-h3) { margin: 40px 0 14px; font: 600 24px/1.15 var(--font-display); letter-spacing: -0.01em; color: var(--ink-1); }
+</style>

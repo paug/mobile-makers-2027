@@ -1,0 +1,8 @@
+---
+import SpeakerCard from '../../ds/SpeakerCard.astro';
+import DemoFrame from '../DemoFrame.astro';
+const code = "<SpeakerCard name=\"Camille Roux\" role=\"Staff Engineer\" company=\"Studio\" topics={['Compose', 'Performance']} hue=\"cyan\" />";
+---
+<DemoFrame code={code}>
+  <div style="width:260px"><SpeakerCard name="Camille Roux" role="Staff Engineer" company="Studio" topics={['Compose', 'Performance']} hue="cyan" /></div>
+</DemoFrame>

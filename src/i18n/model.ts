@@ -31,7 +31,7 @@ export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '
 
   const navItems = t.nav.map((label, i) => ({ label, anchor: ANCHORS[i], href: home + ANCHORS[i] })).filter((n) => showAgenda || n.anchor !== '#agenda');
 
-  const colors: Record<string, string> = { social: 'var(--cyan-dark)', keynote: 'var(--red)', parallel: 'var(--ink-1)', tbc: 'var(--ink-3)', party: 'var(--red)' };
+  const colors: Record<string, string> = { social: 'var(--cyan-ink)', keynote: 'var(--red-strong)', parallel: 'var(--ink-1)', tbc: 'var(--ink-3)', party: 'var(--red-strong)' };
   const tagBg: Record<string, string> = { social: 'var(--cyan-light)', keynote: 'var(--cyan-light)', parallel: 'var(--paper-2)', tbc: 'var(--cyan-light)', party: 'var(--cyan-light)' };
   const mkTalk = (track: string, lng: string) => ({ ...t.talk, track, lang: lng });
   const slots = t.slots.map(([time, title, kind, note]) => ({
@@ -51,7 +51,7 @@ export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '
       available: s === 'available', soon: s === 'soon', ended: s === 'ended',
       badge: soldOut ? t.soldOut : s === 'ended' ? t.ended : s === 'available' ? t.available : null,
       badgeTone: (s === 'ended' ? 'brand' : s === 'soon' ? 'neutral' : 'success') as 'brand' | 'neutral' | 'success',
-      nameColor: s !== 'available' ? 'var(--ink-3)' : 'var(--red)',
+      nameColor: s !== 'available' ? 'var(--ink-3)' : 'var(--red-strong)',
       priceColor: s !== 'available' ? 'var(--ink-3)' : 'var(--ink-1)',
     };
   });

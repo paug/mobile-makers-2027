@@ -1,0 +1,25 @@
+---
+// "On the site" aside listing the deliberate differences attached to one section.
+import { DEVIATIONS, type SectionId } from '../../data/ds-deviations';
+interface Props { section: SectionId }
+const notes = DEVIATIONS.filter((d) => d.section === Astro.props.section);
+---
+{notes.length > 0 && (
+  <aside class="ds-sitenote" aria-label="On the site">
+    <div class="mm-eyebrow">On the site</div>
+    <ul>
+      {notes.map((n) => (
+        <li>
+          <strong>{n.topic}.</strong> Design system: {n.ds} Site: {n.site}{n.reason && <> Why: {n.reason}</>}
+        </li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .ds-sitenote { margin: 24px 0 0; padding: 16px 20px; max-width: 760px; background: var(--surface-container-low); border-left: 3px solid var(--cyan-ink); }
+  .ds-sitenote ul { margin: 8px 0 0; padding-left: 18px; font: 400 15px/1.5 var(--font-body); color: var(--ink-1); }
+  .ds-sitenote li + li { margin-top: 6px; }
+  .ds-sitenote strong { font-weight: 600; }
+</style>

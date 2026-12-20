@@ -1,0 +1,10 @@
+---
+import IconButton from '../../ds/IconButton.astro';
+import DemoFrame from '../DemoFrame.astro';
+const code = "<IconButton icon=\"menu\" label=\"Open menu\" />\n<IconButton icon=\"x\" label=\"Close\" variant=\"ghost\" />\n<IconButton icon=\"linkedin\" label=\"LinkedIn\" size=\"sm\" href=\"https://www.linkedin.com/\" />";
+---
+<DemoFrame code={code}>
+  <IconButton icon="menu" label="Open menu" />
+  <IconButton icon="x" label="Close" variant="ghost" />
+  <IconButton icon="linkedin" label="LinkedIn" size="sm" />
+</DemoFrame>
