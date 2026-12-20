@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "node scripts/check-placeholders.mjs",
+    "postbuild": "node scripts/check-placeholders.mjs && node scripts/check-html-budget.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test": "bun test tests"

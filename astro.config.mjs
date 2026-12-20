@@ -21,6 +21,11 @@ const legalAlternates = Object.fromEntries(
 
 export default defineConfig({
   site,
+  // Scope component styles with a class instead of a data-astro-cid attribute: same specificity, shorter markup.
+  scopedStyleStrategy: 'class',
+  // Never inline scripts into the HTML: pages and languages share the same bundles, so as separate
+  // files they are cached once, while inline copies would weigh on every uncached HTML response.
+  vite: { build: { assetsInlineLimit: 0 } },
   i18n: {
     defaultLocale: 'fr',
     locales: ['fr', 'en'],
