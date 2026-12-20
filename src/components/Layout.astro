@@ -5,13 +5,26 @@ import type { Model } from '../i18n/model';
 import Header from './sections/Header.astro';
 import Footer from './sections/Footer.astro';
 
-// ogType: 'article' for blog posts, 'website' everywhere else.
-interface Props { m: Model; title: string; description: string; ogType?: 'website' | 'article' }
-const { m, title, description, ogType = 'website' } = Astro.props;
+// ogType: 'article' for blog posts (with publishedTime), 'website' everywhere else.
+// ogImage / ogImageAlt: path under public/ and its description; default to the site cover.
+// noindex: pages that must stay out of search results (404); they get no canonical and no hreflang.
+interface Props {
+  m: Model; title: string; description: string;
+  ogType?: 'website' | 'article'; publishedTime?: Date; ogImage?: string; ogImageAlt?: string; noindex?: boolean;
+}
+const { m, title, description, ogType = 'website', publishedTime, noindex = false } = Astro.props;
 const site = (Astro.site ?? new URL('https://mobilemakers.fr')).origin;
 const abs = (path: string) => site + path;
 const canonical = abs(Astro.url.pathname);
-const ogImage = abs('/assets/og/cover.png');
+const ogImage = abs(Astro.props.ogImage ?? '/assets/og/cover.png');
+const ogImageAlt = Astro.props.ogImageAlt ?? (m.lang === 'fr'
+  ? 'Mobile Makers 2027, la conférence Android et Flutter, le 30 avril 2027 à Paris'
+  : 'Mobile Makers 2027, the Android and Flutter conference, April 30, 2027 in Paris');
+// A page that exists in one language only (e.g. /brand/) passes the same URL for both: no alternates then.
+const bilingual = m.langHrefs.fr !== m.langHrefs.en;
+const rss = m.lang === 'fr'
+  ? { href: '/rss.xml', title: 'Blog Mobile Makers (français)' }
+  : { href: '/en/rss.xml', title: 'Mobile Makers blog (English)' };
 const locale = m.lang === 'fr' ? 'fr_FR' : 'en_US';
 const altLocale = m.lang === 'fr' ? 'en_US' : 'fr_FR';
 ---
@@ -43,26 +56,34 @@ const altLocale = m.lang === 'fr' ? 'en_US' : 'fr_FR';
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="max-image-preview:large" />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="fr" href={abs(m.langHrefs.fr)} />
-    <link rel="alternate" hreflang="en" href={abs(m.langHrefs.en)} />
-    <link rel="alternate" hreflang="x-default" href={abs(m.langHrefs.fr)} />
+    <meta name="robots" content={noindex ? 'noindex' : 'max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && bilingual && (
+      <>
+        <link rel="alternate" hreflang="fr" href={abs(m.langHrefs.fr)} />
+        <link rel="alternate" hreflang="en" href={abs(m.langHrefs.en)} />
+        <link rel="alternate" hreflang="x-default" href={abs(m.langHrefs.fr)} />
+      </>
+    )}
+    <link rel="alternate" type="application/rss+xml" title={rss.title} href={abs(rss.href)} />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Mobile Makers 2027" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={m.t.heroLogoAlt} />
+    {!Astro.props.ogImage && <meta property="og:image:width" content="1200" />}
+    {!Astro.props.ogImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:locale" content={locale} />
-    <meta property="og:locale:alternate" content={altLocale} />
+    {bilingual && <meta property="og:locale:alternate" content={altLocale} />}
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString().slice(0, 10)} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@AndroidMakersFR" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="preload" href="/fonts/GillSans-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/GillSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

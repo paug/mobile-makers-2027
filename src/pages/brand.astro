@@ -1,6 +1,14 @@
 ---
 import Layout from '../components/Layout.astro';
 import { buildModel } from '../i18n/model';
+import { readFileSync } from 'node:fs';
+
+// Intrinsic size of each SVG, from its viewBox, so the previews reserve their space before loading.
+const size = (file: string) => {
+  const svg = readFileSync(`public/assets/brand/${file}.svg`, 'utf8');
+  const [, , w, h] = (svg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 0 0').split(/[\s,]+/).map(Number);
+  return w && h ? { width: Math.round(w), height: Math.round(h) } : {};
+};
 
 const m = buildModel('en', { fr: '/brand/', en: '/brand/' });
 
@@ -38,7 +46,7 @@ const colors = [
       {logos.map((a) => (
         <li>
           <a href={`/assets/brand/${a.file}.svg`} download style={`background:${a.bg}`}>
-            <img src={`/assets/brand/${a.file}.svg`} alt={a.name} loading="lazy" />
+            <img src={`/assets/brand/${a.file}.svg`} alt={a.name} loading="lazy" {...size(a.file)} />
           </a>
           <span>{a.name}</span>
         </li>
@@ -50,7 +58,7 @@ const colors = [
       {banners.map((a) => (
         <li>
           <a href={`/assets/brand/${a.file}.svg`} download>
-            <img src={`/assets/brand/${a.file}.svg`} alt={a.name} loading="lazy" />
+            <img src={`/assets/brand/${a.file}.svg`} alt={a.name} loading="lazy" {...size(a.file)} />
           </a>
           <span>{a.name}</span>
         </li>
@@ -62,7 +70,7 @@ const colors = [
       {colors.map((c) => (
         <li>
           <a href={`/assets/brand/${c.file}.svg`} download>
-            <img src={`/assets/brand/${c.file}.svg`} alt={c.hex ? `${c.name} ${c.hex}` : c.name} loading="lazy" />
+            <img src={`/assets/brand/${c.file}.svg`} alt={c.hex ? `${c.name} ${c.hex}` : c.name} loading="lazy" {...size(c.file)} />
           </a>
           <span>{c.name}{c.hex && <> · <code>{c.hex}</code></>}</span>
         </li>
@@ -73,7 +81,7 @@ const colors = [
       {ui.map((a) => (
         <li>
           <a href={`/assets/brand/${a.file}.svg`} download>
-            <img src={`/assets/brand/${a.file}.svg`} alt={a.name} loading="lazy" />
+            <img src={`/assets/brand/${a.file}.svg`} alt={a.name} loading="lazy" {...size(a.file)} />
           </a>
           <span>{a.name}</span>
         </li>
@@ -88,6 +96,6 @@ const colors = [
   .mm-brand-grid--wide { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
   .mm-brand-grid a { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; padding: 16px; border: var(--border-w-strong, 1px) solid var(--border-default); }
   .mm-brand-grid--wide a { aspect-ratio: auto; }
-  .mm-brand-grid img { max-width: 100%; max-height: 100%; display: block; }
+  .mm-brand-grid img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
   .mm-brand-grid span { display: block; margin-top: 8px; font: 500 14px/1.4 var(--font-mono); color: var(--ink-3); }
 </style>

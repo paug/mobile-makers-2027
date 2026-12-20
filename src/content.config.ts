@@ -10,6 +10,9 @@ const blog = defineCollection({
     subtitle: z.string().optional(),
     description: z.string(),
     date: z.coerce.date(),
+    // Optional social preview image (path under public/, 1200x630) and its description; defaults to the site cover.
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
   }),
 });
 

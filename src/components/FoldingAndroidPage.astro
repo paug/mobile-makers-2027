@@ -13,17 +13,19 @@ const m = buildModel(lang, { fr: '/folding-android/', en: '/en/folding-android/'
 const C = {
   fr: {
     title: 'Bienvenue, ami·e Android !',
-    description: "Si vous êtes arrivé·e jusqu'ici, vous avez sûrement récupéré un de nos flyers !\n\nMobile Makers, c'est 1 journée et 4 tracks entièrement dédiés au dévelopement mobile Android et Flutter, créé par la communauté, pour la communauté!\n\nCliquez ci-dessous pour regarder le tutoriel origami.\nN'oubliez pas de prendre votre place et/ou de remplir le CFP !",
+    meta: "Vous avez trouvé notre flyer Android : pliez votre Bugdroid en origami et rejoignez Mobile Makers, la conférence Android et Flutter, le 30 avril 2027 à Paris.",
+    description: "Si vous êtes arrivé·e jusqu'ici, vous avez sûrement récupéré un de nos flyers !\n\nMobile Makers, c'est 1 journée et 4 tracks entièrement dédiés au développement mobile Android et Flutter, créé par la communauté, pour la communauté !\n\nCliquez ci-dessous pour regarder le tutoriel origami.\nN'oubliez pas de prendre votre place et/ou de remplir le CFP !",
     watch: 'Pliez votre Bugdroid !', tickets: 'Billetterie', cfp: 'CFP',
   },
   en: {
     title: 'Welcome here, Android friend!',
+    meta: "Found our Android flyer? Fold your own origami Bugdroid and join Mobile Makers, the Android and Flutter conference, on April 30, 2027 in Paris.",
     description: "If you made it that far, you probably got one of our flyers!\n\nMobile Makers is 1 day and 4 tracks entirely dedicated to Android and Flutter mobile development, made by the community, for the community!\n\nClick below to watch the origami tutorial.\nDon't forget to grab your ticket and/or submit to the CFP!",
     watch: 'Fold your Bugdroid!', tickets: 'Get your ticket', cfp: 'CFP',
   },
 }[lang];
 ---
-<Layout m={m} title={`${C.title} · Mobile Makers 2027`} description={C.description}>
+<Layout m={m} title={`${C.title} · Mobile Makers 2027`} description={C.meta}>
   <section class="mm-wrap" style="padding:clamp(64px,8vw,120px) 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:center">
     <div style="display:flex;flex-direction:column;gap:20px">
       <h1 class="mm-h2" style="margin:0;color:var(--ink-1);font-weight:600">{C.title}</h1>

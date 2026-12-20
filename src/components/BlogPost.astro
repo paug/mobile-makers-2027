@@ -28,12 +28,12 @@ const jsonLd = {
   inLanguage: lang,
   url: site + hrefs[lang],
   mainEntityOfPage: site + hrefs[lang],
-  image: site + '/assets/og/cover.png',
+  image: site + (post.data.image ?? '/assets/og/cover.png'),
   author: org,
   publisher: org,
 };
 ---
-<Layout m={m} title={`${post.data.title} · Mobile Makers 2027`} description={post.data.description} ogType="article">
+<Layout m={m} title={`${post.data.title} · Mobile Makers 2027`} description={post.data.description} ogType="article" publishedTime={post.data.date} ogImage={post.data.image} ogImageAlt={post.data.imageAlt}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <article class="mm-wrap" style="padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px)">
     <div style="display:flex;flex-direction:column;gap:12px;max-width:720px;margin-bottom:40px">

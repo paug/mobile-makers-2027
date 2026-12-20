@@ -80,7 +80,8 @@ const jsonLd = {
         // Prices on the site are shown excluding VAT.
         priceSpecification: { '@type': 'PriceSpecification', price: t.prices[i], priceCurrency: 'EUR', valueAddedTaxIncluded: false },
         availability: availability[tk.available ? 'available' : tk.soon ? 'soon' : 'ended'],
-        url: m.L.ticketUrl,
+        // The final ticketing URL: /tickets is a 302 short link meant for print.
+        url: m.L.billetwebUrl,
       })),
     },
   ],

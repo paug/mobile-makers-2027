@@ -12,8 +12,9 @@ const figureSize = (n: string) => (n.length <= 1 ? 80 : Math.min(48, Math.round(
 ---
 <section id="event" class="mm-section" style="position:relative;overflow:hidden;background:var(--graphite);color:var(--paper-1)">
   <div style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,72px) 24px clamp(64px,7vw,112px);display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);position:relative;z-index:1">
-    {/* The logo is the page's main heading: its accessible name is the event name, date and city */}
-    <h1 style="margin:0"><HeroLogo alt={t.heroLogoAlt} /></h1>
+    {/* The logo is the page's main heading. Its text (name, date, city) is repeated as hidden heading text with the
+       keywords people search for, and the SVG itself is decorative so screen readers do not read it twice. */}
+    <h1 style="margin:0"><HeroLogo alt="" /><span class="mm-sr-only">{t.heroH1}</span></h1>
     <div class="mm-hero-pitch">
       <div class="mm-hero-aside mm-rise" style="--rise-delay:500ms">
         <p class="mm-hero-sub">{t.heroSub}</p>
