@@ -37,7 +37,7 @@ const n = m.venueSlides.length;
     aspect-ratio: 4/3; background: var(--paper-3); scrollbar-width: none;
   }
   .mm-vc-track::-webkit-scrollbar { display: none; }
-  .mm-vc-track:focus-visible { outline: 2px solid var(--cyan-dark); outline-offset: 3px; }
+  .mm-vc-track:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
   .mm-vc-slide { position: relative; flex: 0 0 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; }
   .mm-vc-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .mm-vc-bar { display: flex; align-items: center; gap: 16px; }
@@ -49,7 +49,7 @@ const n = m.venueSlides.length;
   }
   .mm-vc-dot:hover::before { background: var(--ink-3); }
   .mm-vc-dot[aria-current='true']::before { background: var(--red); }
-  .mm-vc-dot:focus-visible { outline: 2px solid var(--cyan-dark); outline-offset: 2px; }
+  .mm-vc-dot:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   .mm-vc-count { font: 600 12px/1 var(--font-mono); letter-spacing: .08em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 </style>
 

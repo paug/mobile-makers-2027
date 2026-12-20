@@ -5,7 +5,7 @@ import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
 ---
-<footer style="background:var(--graphite);color:var(--paper-1);margin-top:96px">
+<footer data-tone="inverse" style="background:var(--graphite);color:var(--paper-1);margin-top:96px">
   <div style="max-width:1200px;margin:0 auto;padding:64px 24px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:40px">
     <div style="display:flex;flex-direction:column;gap:16px">
       <img src="/assets/logo/logo.svg" alt="Mobile Makers" height="44" width="177" style="height:44px;width:auto;display:block;align-self:flex-start" />

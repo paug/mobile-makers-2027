@@ -1,5 +1,5 @@
 /* Mobile Makers DS components, ported from the React bundle to static CSS. */
-.mm-eyebrow { font: 600 13px/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan-text); }
+.mm-eyebrow { font: 600 13px/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan-ink); }
 .mm-label { font: 600 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
 .mm-h2 { display: block; font-family: var(--font-display); font-size: clamp(38px, 6.2vw, 86px); line-height: .95; letter-spacing: -0.01em; text-wrap: balance; }
 .mm-section { scroll-margin-top: 88px; }
@@ -12,7 +12,7 @@
 
 /* Button */
 .mm-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: var(--control-md); padding: 0.3em 20px 0; font: var(--weight-semibold) var(--text-md)/1 var(--font-body);
   box-sizing: border-box; border: 0; border-radius: 0; text-decoration: none; white-space: nowrap; cursor: pointer;
   background: var(--bg); color: var(--fg); box-shadow: var(--shadow-fold-sm);
@@ -21,16 +21,17 @@
 /* Gill Sans sets its capitals high in the line box. The 0.3em top padding moves the content down 0.15em so the
    capitals sit in the middle of the button, and icons are lifted 0.2em back so they centre on the capitals. */
 .mm-btn > svg { position: relative; top: -0.2em; }
-.mm-btn:hover { color: var(--fg); background: var(--hover-bg); box-shadow: var(--glow, var(--shadow-fold-lg)); transform: translateY(-2px); }
-.mm-btn:active { box-shadow: var(--shadow-fold-sm); transform: scale(.97); }
+.mm-btn:hover { color: var(--fg); background: var(--hover-bg); box-shadow: var(--glow, var(--shadow-fold-lg)); transform: translateY(-1px); }
+.mm-btn:active { box-shadow: var(--shadow-fold-sm); transform: scale(.98); }
 .mm-btn--sm { height: var(--control-sm); padding: 0.3em 14px 0; font-size: var(--text-sm); }
 .mm-btn--lg { height: var(--control-lg); padding: 0.3em 28px 0; font-size: var(--text-lg); }
 .mm-btn--full { width: 100%; }
-/* red-dark gives white text 6.4:1; the brand red (4.0:1) only shows on hover */
-.mm-btn--primary { --bg: var(--red-dark); --fg: #fff; --hover-bg: var(--red); --glow: var(--shadow-fold-brand); }
-.mm-btn--accent { --bg: var(--cyan); --fg: var(--ink-1); --hover-bg: var(--cyan-light); --glow: var(--shadow-fold-cyan); }
-.mm-btn--secondary { --bg: var(--paper-0); --fg: var(--ink-1); --hover-bg: var(--paper-2); border: var(--border-w-strong) solid var(--border-default); }
-.mm-btn--inverse { --bg: var(--graphite); --fg: var(--paper-1); --hover-bg: var(--ink-2); }
+/* brand (red-strong) gives white text 4.7:1; hover deepens to red-dark (6.0:1). The logo red (4.0:1) never carries text. */
+.mm-btn--primary { --bg: var(--brand); --fg: var(--text-on-brand); --hover-bg: var(--red-dark); --glow: var(--shadow-fold-brand); }
+.mm-btn--accent { --bg: var(--cyan); --fg: var(--on-hue); --hover-bg: var(--cyan-light); --glow: var(--shadow-fold-cyan); }
+.mm-btn--secondary { --bg: var(--paper-0); --fg: var(--ink-1); --hover-bg: var(--paper-1); border: var(--border-w) solid var(--border-default); }
+.mm-btn--secondary:hover { border-color: var(--ink-1); }
+.mm-btn--inverse { --bg: var(--graphite); --fg: var(--paper-1); --hover-bg: var(--graphite-light); }
 .mm-btn--ghost { --bg: transparent; --fg: var(--ink-1); --hover-bg: var(--paper-2); }
 .mm-btn--ghost, .mm-btn--ghost:hover, .mm-btn--ghost:active { box-shadow: none; transform: none; }
 .mm-btn[disabled], .mm-btn[disabled]:hover {
@@ -95,7 +96,7 @@
 }
 .mm-folded__step { position: absolute; width: 10px; height: 10px; background: var(--mm-folded-bg); }
 .mm-folded__pin { position: absolute; z-index: 2; padding: 6px 10px; font: var(--type-caps); letter-spacing: var(--tracking-caps); text-transform: uppercase; box-shadow: var(--shadow-fold-sm); }
-.mm-folded__pin--brand { background: var(--red); color: #fff; }
+.mm-folded__pin--brand { background: var(--brand); color: var(--text-on-brand); }
 .mm-folded__pin--accent { background: var(--cyan); color: var(--ink-1); }
 .mm-folded__pin--success { background: var(--green); color: var(--ink-1); }
 .mm-folded__pin--paper { background: var(--paper-0); color: var(--ink-1); }
@@ -103,10 +104,10 @@
 
 /* Badge + Tag */
 .mm-badge {
-  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; font: var(--type-caps);
+  display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; font: var(--type-caps);
   letter-spacing: var(--tracking-caps); text-transform: uppercase; white-space: nowrap; background: var(--paper-2); color: var(--ink-1);
 }
-.mm-badge--brand { background: var(--red-dark); color: #fff; }
+.mm-badge--brand { background: var(--brand); color: var(--text-on-brand); }
 .mm-badge--accent { background: var(--cyan); }
 .mm-badge--success { background: var(--green); }
 .mm-badge--info { background: var(--cyan-light); }
@@ -142,7 +143,7 @@
 .mm-stat::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(128deg, rgba(255,255,255,.16) 0 58%, rgba(0,0,0,.1) 58% 100%); }
 .mm-stat:hover { rotate: 0deg; translate: 0 -8px; }
-.mm-stat--red { --w-bg: var(--red-dark); --w-fg: var(--paper-0); --w-n: var(--paper-0); }
+.mm-stat--red { --w-bg: var(--brand); --w-fg: var(--paper-0); --w-n: var(--paper-0); }
 .mm-stat--cyan { --w-bg: var(--cyan); --w-fg: var(--ink-1); --w-n: var(--ink-1); }
 .mm-stat--paper { --w-bg: var(--paper-0); --w-fg: var(--ink-1); --w-n: var(--red); }
 .mm-stat--paper::before { background: linear-gradient(128deg, transparent 0 58%, rgba(40,40,40,.06) 58% 100%); }
@@ -191,7 +192,7 @@
 .mm-prose ol { list-style: decimal; padding-left: 22px; }
 .mm-prose li { margin-bottom: 6px; }
 .mm-prose li::marker { color: var(--red); }
-.mm-prose a { color: var(--cyan-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.mm-prose a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 .mm-prose a:hover { color: var(--ink-1); }
 .mm-prose address { font-style: normal; }
 .mm-prose hr { margin: 32px 0; border: 0; border-top: 1px solid var(--border-default); }

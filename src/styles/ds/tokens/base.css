@@ -6,5 +6,9 @@ button,input,select,textarea{font-family:var(--font-ui)}
 body{font-variation-settings:"opsz" 16}
 a{color:var(--link);text-decoration-thickness:1.5px;text-underline-offset:3px}
 a:hover{color:var(--link-hover)}
-*:focus-visible{outline:var(--focus-outline);outline-offset:var(--focus-offset);border-radius:var(--radius-sm)}
+*:focus-visible{outline:var(--focus-outline);outline-offset:var(--focus-offset)}
+/* On graphite surfaces the ring switches to the lit cyan (6.4:1 on graphite) */
+[data-tone="inverse"] *:focus-visible,[data-tone="graphite"] *:focus-visible{outline-color:var(--cyan)}
+/* Reduce Motion: every transition and animation lands on its end state at once */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 ::selection{background:var(--cyan-light);color:var(--ink-1)}

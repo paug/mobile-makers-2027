@@ -6,7 +6,7 @@ import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
 ---
-<header data-header style="position:sticky;top:0;z-index:50;background:var(--graphite);border-bottom:1px solid rgba(255,255,255,.1);color:var(--paper-1)">
+<header data-header data-tone="inverse" style="position:sticky;top:0;z-index:50;background:var(--graphite);border-bottom:1px solid rgba(255,255,255,.1);color:var(--paper-1)">
   <div class="mm-header-bar" style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
     <a href={m.home} aria-label="Mobile Makers" style="display:flex;align-items:center;text-decoration:none;flex:none">
       <img src="/assets/logo/logo.svg" alt="Mobile Makers" height="40" width="161" style="height:40px;width:auto;display:block" />
