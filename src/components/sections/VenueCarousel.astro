@@ -2,6 +2,7 @@
 // Venue photo carousel: a scroll-snap track (swipe and keyboard scroll work without JS),
 // plus prev/next buttons and one progress segment per photo. Auto-advances every few seconds,
 // pausing while hovered, focused, touched, off-screen or in a hidden tab, and never under reduced motion.
+// A pause/play button (WCAG 2.2.2) stops it, and any manual interaction (arrow, dot, swipe, keys) stops it for good.
 import IconButton from '../ds/IconButton.astro';
 import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
@@ -22,8 +23,10 @@ const n = m.venueSlides.length;
         <button type="button" class="mm-vc-dot" aria-label={s.caption} aria-current={i === 0 ? 'true' : undefined} data-vc-dot={i}></button>
       ))}
     </div>
-    <span class="mm-vc-count" aria-hidden="true"><span data-vc-current>01</span> / {String(n).padStart(2, '0')}</span>
+    <span class="mm-vc-count" aria-live="off" data-vc-count><span data-vc-current>01</span> / {String(n).padStart(2, '0')}</span>
     <div style="display:flex;gap:8px">
+      <IconButton icon="pause" label={t.venuePause} size="sm" hidden data-vc-pause />
+      <IconButton icon="play" label={t.venuePlay} size="sm" hidden data-vc-play />
       <IconButton icon="chevron-left" label={t.venuePrev} size="sm" data-vc-step="-1" />
       <IconButton icon="chevron-right" label={t.venueNext} size="sm" data-vc-step="1" />
     </div>
@@ -50,6 +53,7 @@ const n = m.venueSlides.length;
   .mm-vc-dot:hover::before { background: var(--ink-3); }
   .mm-vc-dot[aria-current='true']::before { background: var(--red); }
   .mm-vc-dot:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .mm-vc-bar [hidden] { display: none; }
   .mm-vc-count { font: 600 12px/1 var(--font-mono); letter-spacing: .08em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 </style>
 
@@ -59,7 +63,13 @@ const n = m.venueSlides.length;
     const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-vc-dot]')];
     const current = root.querySelector<HTMLElement>('[data-vc-current]')!;
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const count = root.querySelector<HTMLElement>('[data-vc-count]')!;
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-vc-pause]')!;
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-vc-play]')!;
     const DELAY = 5000;
+    let onManual = () => {};
+    // The counter is announced only after a manual change, never during auto-advance.
+    const manual = () => { count.setAttribute('aria-live', 'polite'); onManual(); };
     const index = () => Math.round(track.scrollLeft / track.clientWidth);
     const go = (i: number) => {
       const next = (i + dots.length) % dots.length; // wrap around at both ends
@@ -71,19 +81,28 @@ const n = m.venueSlides.length;
       current.textContent = String(i + 1).padStart(2, '0');
     };
     track.addEventListener('scroll', sync, { passive: true });
-    dots.forEach((d, j) => d.addEventListener('click', () => go(j)));
+    dots.forEach((d, j) => d.addEventListener('click', () => { manual(); go(j); }));
     root.querySelectorAll<HTMLButtonElement>('[data-vc-step]').forEach((b) =>
-      b.addEventListener('click', () => go(index() + Number(b.dataset.vcStep))),
+      b.addEventListener('click', () => { manual(); go(index() + Number(b.dataset.vcStep)); }),
     );
+    track.addEventListener('touchstart', manual, { passive: true });
+    track.addEventListener('keydown', (e) => { if (e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End') manual(); });
 
     // Auto-advance. Any manual interaction restarts the countdown.
     if (!smooth) return;
     let timer: number | undefined;
-    let visible = false, hovered = false, focused = false, touched = false;
+    let visible = false, hovered = false, focused = false, touched = false, stopped = false;
+    const setStopped = (v: boolean) => {
+      stopped = v;
+      pauseBtn.hidden = v;
+      playBtn.hidden = !v;
+      count.setAttribute('aria-live', v ? 'polite' : 'off');
+      schedule();
+    };
     const stop = () => { clearTimeout(timer); timer = undefined; };
     const schedule = () => {
       stop();
-      if (visible && !hovered && !focused && !touched && !document.hidden) timer = window.setTimeout(() => { go(index() + 1); schedule(); }, DELAY);
+      if (!stopped && visible && !hovered && !focused && !touched && !document.hidden) timer = window.setTimeout(() => { go(index() + 1); schedule(); }, DELAY);
     };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; schedule(); }, { threshold: 0.5 }).observe(root);
     root.addEventListener('pointerenter', () => { hovered = true; schedule(); });
@@ -93,6 +112,10 @@ const n = m.venueSlides.length;
     track.addEventListener('touchstart', () => { touched = true; schedule(); }, { passive: true });
     track.addEventListener('touchend', () => { touched = false; schedule(); }, { passive: true });
     root.addEventListener('click', schedule);
+    pauseBtn.hidden = false;
+    onManual = () => { if (!stopped) setStopped(true); };
+    pauseBtn.addEventListener('click', () => { setStopped(true); playBtn.focus(); });
+    playBtn.addEventListener('click', () => { setStopped(false); pauseBtn.focus(); });
     document.addEventListener('visibilitychange', schedule);
   });
 </script>
