@@ -60,28 +60,29 @@ export const LINKS = {
 };
 
 // [name, hue, LinkedIn URL, photo]; leave the URL empty to hide the link.
-// Photo: path under public/ (e.g. '/assets/team/renaud.jpg'); empty shows a plain colour block.
+// Photo: path under public/ (e.g. '/assets/team/renaud.webp'); empty shows a plain colour block.
 export const TEAM: [string, Hue, string, string][] = [
-  ['Alex Bruneau', 'green', 'https://www.linkedin.com/in/alexandre-bruneau-03380654/', '/assets/team/alex.jpg'],
-  ['Benjamin Gonin', 'blue', 'https://www.linkedin.com/in/benjamingonin/', '/assets/team/benjamin.jpg'],
-  ['Edouard Marquez', 'red', 'https://www.linkedin.com/in/edouard-marquez-32431514/', '/assets/team/edouard.jpg'],
-  ['Martin Bonnin', 'cyan', 'https://www.linkedin.com/in/martinbonnin/', '/assets/team/martin.jpg'],
-  ['Nicolas Guillot', 'red', 'https://www.linkedin.com/in/guillotnico/', '/assets/team/nicolas.jpg'],
-  ['Renaud Mathieu', 'cyan', 'https://www.linkedin.com/in/renaudmathieu1/', '/assets/team/renaud.jpg'],
+  ['Alex Bruneau', 'green', 'https://www.linkedin.com/in/alexandre-bruneau-03380654/', '/assets/team/alex.webp'],
+  ['Benjamin Gonin', 'blue', 'https://www.linkedin.com/in/benjamingonin/', '/assets/team/benjamin.webp'],
+  ['Edouard Marquez', 'red', 'https://www.linkedin.com/in/edouard-marquez-32431514/', '/assets/team/edouard.webp'],
+  ['Martin Bonnin', 'cyan', 'https://www.linkedin.com/in/martinbonnin/', '/assets/team/martin.webp'],
+  ['Nicolas Guillot', 'red', 'https://www.linkedin.com/in/guillotnico/', '/assets/team/nicolas.webp'],
+  ['Renaud Mathieu', 'cyan', 'https://www.linkedin.com/in/renaudmathieu1/', '/assets/team/renaud.webp'],
 ];
 
 // Confirmed sponsors, in display order within each tier. Logo: path under public/; empty shows a text tile. logoDark: light-on-dark variant, preferred since the tile is dark.
 export type SponsorTier = 'gold' | 'silver';
 export const SPONSOR_TIERS: SponsorTier[] = ['gold', 'silver'];
-export const SPONSORS: { name: string; url: string; tier: SponsorTier; logo?: string; logoDark?: string }[] = [
-  { name: 'Kotzilla', url: 'https://kotzilla.io/', tier: 'gold', logo: '/assets/sponsors/kotzilla.svg', logoDark: '/assets/sponsors/kotzilla-dark.svg' },
-  { name: 'Radio France', url: 'https://www.radiofrance.fr/', tier: 'silver', logo: '/assets/sponsors/radio-france.png', logoDark: '/assets/sponsors/radio-france-dark.png' },
+// width/height are the intrinsic pixel size of the file actually shown (logoDark ?? logo), used to reserve space and avoid layout shift.
+export const SPONSORS: { name: string; url: string; tier: SponsorTier; logo?: string; logoDark?: string; width?: number; height?: number }[] = [
+  { name: 'Kotzilla', url: 'https://kotzilla.io/', tier: 'gold', logo: '/assets/sponsors/kotzilla.svg', logoDark: '/assets/sponsors/kotzilla-dark.svg', width: 128, height: 32 },
+  { name: 'Radio France', url: 'https://www.radiofrance.fr/', tier: 'silver', logo: '/assets/sponsors/radio-france.webp', logoDark: '/assets/sponsors/radio-france-dark.webp', width: 521, height: 100 },
 ];
 
 // Community partners, in display order. Logos are light-on-dark, for the dark partner cards.
-export const PARTNERS: { name: string; url: string; logo: string }[] = [
-  { name: 'PAUG', url: 'https://paug.fr/', logo: '/assets/partners/paug.svg' },
-  { name: 'Flutter Meetup', url: 'https://www.meetup.com/pro/flutter/', logo: '/assets/partners/flutter-meetup.png' },
+export const PARTNERS: { name: string; url: string; logo: string; width: number; height: number }[] = [
+  { name: 'PAUG', url: 'https://paug.fr/', logo: '/assets/partners/paug.svg', width: 118, height: 86 },
+  { name: 'Flutter Meetup', url: 'https://www.meetup.com/pro/flutter/', logo: '/assets/partners/flutter-meetup.webp', width: 207, height: 100 },
 ];
 
 export type Hue = 'red' | 'cyan' | 'green' | 'blue';

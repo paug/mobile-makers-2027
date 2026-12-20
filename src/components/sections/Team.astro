@@ -16,7 +16,7 @@ const panel = 'background:var(--paper-0);border:1px solid var(--border-subtle);p
       {m.team.map((p) => (
         <div class="st-3">
           <div style={`position:relative;aspect-ratio:1;background:${p.hue};width:100%;overflow:hidden`}>
-            {p.photo && <img src={p.photo} alt={p.name} loading="lazy" width="320" height="320" class="st-4" />}
+            {p.photo && <img src={p.photo} alt={p.name} loading="lazy" decoding="async" width="400" height="400" class="st-4" />}
             <div aria-hidden="true" style={`position:absolute;right:0;bottom:0;width:34%;height:34%;background:linear-gradient(225deg,var(--paper-1) 50%,${p.hueDark} 50%);pointer-events:none`}></div>
           </div>
           <div class="st-5">

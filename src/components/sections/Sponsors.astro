@@ -17,7 +17,7 @@ const { t } = m;
           <div class="st-9">
             {g.sponsors.map((s) => (
               <a href={s.url} target="_blank" rel="noopener noreferrer" class="mm-sponsor-tile" aria-label={t.sponsorVisit(s.name)}>
-                {s.logo ? <img src={s.logoDark ?? s.logo} alt={s.name} loading="lazy" /> : <span class="st-10">{s.name}</span>}
+                {s.logo ? <img src={s.logoDark ?? s.logo} alt={s.name} width={s.width} height={s.height} loading="lazy" decoding="async" /> : <span class="st-10">{s.name}</span>}
               </a>
             ))}
           </div>
@@ -38,7 +38,7 @@ const { t } = m;
         <div class="st-9">
           {m.partners.map((p) => (
             <a href={p.url} target="_blank" rel="noopener noreferrer" class="mm-sponsor-tile" aria-label={t.sponsorVisit(p.name)}>
-              <img src={p.logo} alt={p.name} loading="lazy" />
+              <img src={p.logo} alt={p.name} width={p.width} height={p.height} loading="lazy" decoding="async" />
             </a>
           ))}
         </div>
