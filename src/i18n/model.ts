@@ -1,6 +1,6 @@
 // Builds the page view model for a language, ported from the prototype's renderVals().
 import { T, type Lang } from './copy';
-import { CONTACT, LINKS, PARTNERS, SPONSOR_TIERS, SPONSORS, STATES, TEAM, type Hue } from '../config';
+import { CONTACT, LINKS, PARTNERS, SPONSOR_TIERS, SPONSORS, STATES, TEAM, TICKET_TIERS, type Hue } from '../config';
 
 const ANCHORS = ['#venue', '#agenda', '#speakers', '#tickets', '#sponsors', '#cfp', '#team'];
 
@@ -47,7 +47,7 @@ export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '
     const soldOut = i === 0 && earlyBirdSoldOut;
     const s = soldOut ? 'ended' : states[i];
     return {
-      name, price: t.price(t.prices[i]), window: t.windows[i],
+      name, opensAt: TICKET_TIERS[i]?.opensAt, price: t.price(t.prices[i]), window: t.windows[i],
       available: s === 'available', soon: s === 'soon', ended: s === 'ended',
       badge: soldOut ? t.soldOut : s === 'ended' ? t.ended : s === 'available' ? t.available : null,
       badgeTone: (s === 'ended' ? 'brand' : s === 'soon' ? 'neutral' : 'success') as 'brand' | 'neutral' | 'success',

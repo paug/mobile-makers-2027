@@ -67,6 +67,7 @@ const jsonLd = {
         availability: availability[tk.available ? 'available' : tk.soon ? 'soon' : 'ended'],
         // The final ticketing URL: /tickets is a 302 short link meant for print.
         url: m.L.billetwebUrl,
+        ...(tk.opensAt && { validFrom: tk.opensAt }),
       })),
     },
   ],

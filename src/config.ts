@@ -4,13 +4,42 @@ export const SITE_URL = 'https://mobilemakers.fr';
 export const CONTACT_EMAIL = 'contact@mobilemakers.fr';
 export const CONTACT = 'mailto:' + CONTACT_EMAIL;
 
+// "Now" for date-driven states. BUILD_DATE (ISO date or datetime) fakes it, e.g. BUILD_DATE=2027-01-20 bun run build.
+// The site is rebuilt daily by the scheduled deploy workflow, so these states follow the calendar.
+const buildDate = process.env.BUILD_DATE;
+export const NOW = buildDate ? new Date(buildDate) : new Date();
+if (Number.isNaN(NOW.getTime())) throw new Error(`Invalid BUILD_DATE: ${buildDate}`);
+
+// The CFP closes at the end of this day, Paris time.
+export const CFP_CLOSES_AT = '2027-01-18T23:59:59+01:00';
+
+// Ticket tiers in sale order: Early bird, Regular, Late bird. ISO dates with offset; leave one out when unknown.
+// A tier with neither date keeps the manual ticketPhase below. TODO: fill in once the ticketing calendar is confirmed.
+export const TICKET_TIERS: { opensAt?: string; closesAt?: string }[] = [{}, {}, {}];
+
+export type TicketPhase = 'soon' | 'early' | 'regular' | 'late';
+// Phase from the tier dates, or undefined when no tier has dates (manual fallback).
+export function ticketPhaseAt(now: Date): TicketPhase | undefined {
+  if (!TICKET_TIERS.some((tier) => tier.opensAt || tier.closesAt)) return undefined;
+  const phases: TicketPhase[] = ['early', 'regular', 'late'];
+  // A tier is on sale from its opensAt (or the previous tier's closesAt) until its own closesAt.
+  let current: TicketPhase = 'soon';
+  TICKET_TIERS.forEach((tier, i) => {
+    const opened = tier.opensAt ? now >= new Date(tier.opensAt) : i > 0 && TICKET_TIERS[i - 1].closesAt ? now >= new Date(TICKET_TIERS[i - 1].closesAt!) : false;
+    if (opened) current = phases[i];
+  });
+  return current;
+}
+
 export const STATES = {
   showAgenda: false,
-  cfpOpen: true,
+  // Open until CFP_CLOSES_AT, computed from the build date
+  cfpOpen: NOW <= new Date(CFP_CLOSES_AT),
   speakersAnnounced: false,
   showSponsorTiers: false,
+  // Manual fallback, used while TICKET_TIERS has no dates.
   // 'regular': Early bird has ended, Regular is on sale, Late bird is not open yet.
-  ticketPhase: 'regular' as 'soon' | 'early' | 'regular' | 'late',
+  ticketPhase: (ticketPhaseAt(NOW) ?? 'regular') as TicketPhase,
   // Overrides the Early bird tier with a "Sold out" badge, whatever the phase
   earlyBirdSoldOut: true,
 };

@@ -3,6 +3,12 @@ name: Deploy to production on merge
 on:
   push:
     branches: [main]
+  # Daily rebuild so date-driven states (CFP closing, ticket tiers) flip without a commit.
+  # 23:05 UTC is 00:05 in Paris in winter (UTC+1) and 01:05 in summer (UTC+2): always just after midnight Paris.
+  # GitHub cron is UTC only, so this cannot track DST exactly; the CFP deadline falls in winter.
+  schedule:
+    - cron: '5 23 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
