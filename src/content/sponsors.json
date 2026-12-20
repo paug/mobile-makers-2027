@@ -1,0 +1,24 @@
+[
+  {
+    "id": "kotzilla",
+    "order": 0,
+    "name": "Kotzilla",
+    "url": "https://kotzilla.io/",
+    "tier": "gold",
+    "logo": "/assets/sponsors/kotzilla.svg",
+    "logoDark": "/assets/sponsors/kotzilla-dark.svg",
+    "width": 128,
+    "height": 32
+  },
+  {
+    "id": "radio-france",
+    "order": 1,
+    "name": "Radio France",
+    "url": "https://www.radiofrance.fr/",
+    "tier": "silver",
+    "logo": "/assets/sponsors/radio-france.webp",
+    "logoDark": "/assets/sponsors/radio-france-dark.webp",
+    "width": 521,
+    "height": 100
+  }
+]

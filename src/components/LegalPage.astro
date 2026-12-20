@@ -7,7 +7,7 @@ import Layout from './Layout.astro';
 // metaTitle: the <title> when the visible H1 is too short to stand alone in search results (defaults to "<title> · Mobile Makers 2027").
 interface Props { lang: Lang; page: LegalKey; eyebrow: string; title: string; metaTitle?: string; description: string; updated: string }
 const { lang, page, eyebrow, title, metaTitle, description, updated } = Astro.props;
-const m = buildModel(lang, { fr: LEGAL_PAGES.fr[page], en: LEGAL_PAGES.en[page] });
+const m = await buildModel(lang, { fr: LEGAL_PAGES.fr[page], en: LEGAL_PAGES.en[page] });
 const updatedLabel = lang === 'fr' ? 'Dernière mise à jour : ' : 'Last updated: ';
 ---
 <Layout m={m} title={metaTitle ?? `${title} · Mobile Makers 2027`} description={description}>

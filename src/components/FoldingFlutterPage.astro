@@ -8,7 +8,7 @@ import Hummingbird from './ds/Hummingbird.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const m = buildModel(lang, { fr: '/folding-flutter/', en: '/en/folding-flutter/' });
+const m = await buildModel(lang, { fr: '/folding-flutter/', en: '/en/folding-flutter/' });
 
 const C = {
   fr: {

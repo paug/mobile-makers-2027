@@ -1,0 +1,82 @@
+[
+  {
+    "id": "slot-1",
+    "time": "08:30",
+    "kind": "social",
+    "title": {
+      "fr": "Accueil, petit-déjeuner et expo",
+      "en": "Registration, breakfast & expo"
+    }
+  },
+  {
+    "id": "slot-2",
+    "time": "09:20",
+    "kind": "keynote",
+    "title": {
+      "fr": "Keynote d'ouverture",
+      "en": "Opening keynote"
+    },
+    "note": {
+      "fr": "Speaker à confirmer · 40 min · FR ou EN",
+      "en": "Speaker to be announced · 40 min · FR or EN"
+    }
+  },
+  {
+    "id": "slot-3",
+    "time": "10:00",
+    "kind": "parallel",
+    "title": {
+      "fr": "Talks et ateliers",
+      "en": "Talks & workshops"
+    }
+  },
+  {
+    "id": "slot-4",
+    "time": "12:30",
+    "kind": "social",
+    "title": {
+      "fr": "Déjeuner et expo",
+      "en": "Lunch & expo"
+    }
+  },
+  {
+    "id": "slot-5",
+    "time": "14:00",
+    "kind": "parallel",
+    "title": {
+      "fr": "Talks et tables rondes",
+      "en": "Talks & roundtables"
+    }
+  },
+  {
+    "id": "slot-6",
+    "time": "16:00",
+    "kind": "social",
+    "title": {
+      "fr": "Pause café et expo",
+      "en": "Coffee & expo"
+    }
+  },
+  {
+    "id": "slot-7",
+    "time": "17:00",
+    "kind": "tbc",
+    "title": {
+      "fr": "Lightning talks",
+      "en": "Lightning talks"
+    },
+    "note": {
+      "fr": "20 min chacun, les deux écosystèmes réunis.",
+      "en": "20 minutes each, both ecosystems together."
+    }
+  },
+  {
+    "id": "slot-8",
+    "time": "18:00",
+    "kind": "party",
+    "title": {
+      "fr": "Clôture",
+      "en": "Closing"
+    }
+  }
+]

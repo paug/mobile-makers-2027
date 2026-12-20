@@ -7,7 +7,7 @@ import { blogHome, formatDate, getPosts, postHref, postSlug } from './blog';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const m = buildModel(lang, { fr: blogHome('fr'), en: blogHome('en') });
+const m = await buildModel(lang, { fr: blogHome('fr'), en: blogHome('en') });
 const posts = await getPosts(lang);
 const C = {
   fr: { title: 'Blog', description: "Les actualités de Mobile Makers 2027 : annonces, programme, coulisses de l'organisation.", eyebrow: 'Actualités', read: "Lire l'article" },

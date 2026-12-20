@@ -1,6 +1,6 @@
 // Builds the page view model for a language, ported from the prototype's renderVals().
 import { T, type Lang } from './copy';
-import { CONTACT, LINKS, PARTNERS, SPONSOR_TIERS, SPONSORS, STATES, TEAM, TICKET_TIERS, type Hue } from '../config';
+import { CONTACT, LINKS, SPONSOR_TIERS, STATES, TICKET_TIERS, type Hue } from '../config';
 
 const ANCHORS = ['#venue', '#agenda', '#speakers', '#tickets', '#sponsors', '#cfp', '#team'];
 
@@ -19,11 +19,16 @@ const HUES: Record<Hue, [string, string]> = {
 };
 
 // `langHrefs` is where the language switch should go; defaults to the two home pages.
-export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '/', en: '/en/' }) {
+export async function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '/', en: '/en/' }) {
   const t = T[lang];
   const L = LINKS;
   const home = lang === 'fr' ? '/' : '/en/';
-  const { showAgenda, cfpOpen, speakersAnnounced, showSponsorTiers, ticketPhase: phase, earlyBirdSoldOut } = STATES;
+  // Imported lazily: astro.config.mjs imports this file outside of Astro, where astro:content does not exist.
+  const { loadContent } = await import('./load-content');
+  const content = await loadContent();
+  // The speakers section switches on as soon as the first speaker file is added.
+  const speakersAnnounced = content.speakers.length > 0;
+  const { showAgenda, cfpOpen, showSponsorTiers, ticketPhase: phase, earlyBirdSoldOut } = STATES;
 
   const socials = ([['linkedin', 'LinkedIn', L.linkedinUrl], ['x-social', 'X', L.xUrl], ['bluesky', 'Bluesky', L.bskyUrl], ['youtube', 'YouTube', L.youtubeUrl], ['mail', 'Email', CONTACT]] as [string | null, string, string][])
     .filter(([, , href]) => href)
@@ -33,13 +38,19 @@ export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '
 
   const colors: Record<string, string> = { social: 'var(--cyan-ink)', keynote: 'var(--red-strong)', parallel: 'var(--ink-1)', tbc: 'var(--ink-3)', party: 'var(--red-strong)' };
   const tagBg: Record<string, string> = { social: 'var(--cyan-light)', keynote: 'var(--cyan-light)', parallel: 'var(--paper-2)', tbc: 'var(--cyan-light)', party: 'var(--cyan-light)' };
-  const mkTalk = (track: string, lng: string) => ({ ...t.talk, track, lang: lng });
-  const slots = t.slots.map(([time, title, kind, note]) => ({
+  const placeholderTalk = (track: string, lng: string) => ({ ...t.talk, track, lang: lng });
+  const slots = content.agenda.map(({ time, title: titles, kind, note: notes, talks }) => {
+    const title = titles[lang];
+    const note = notes?.[lang];
+    const talksOf = (track: 'Android' | 'Flutter', fallback: [string, string][]) =>
+      talks.length ? talks.filter((tk) => tk.track === track).map((tk) => ({ title: tk.title[lang], speaker: tk.speaker, dur: tk.duration, track, lang: tk.language })) : fallback.map(([tr, lng]) => placeholderTalk(tr, lng));
+    return {
     time, title, kind, note, color: colors[kind], tagBg: tagBg[kind], tbc: kind === 'tbc', parallel: kind === 'parallel',
     tag: kind === 'parallel' ? t.trackAndroid + ' + ' + t.trackFlutter : t.trackShared,
-    android: [mkTalk('Android', 'FR'), mkTalk('Android', 'EN')],
-    flutter: [mkTalk('Flutter', 'EN'), mkTalk('Flutter', 'FR')],
-  }));
+    android: talksOf('Android', [['Android', 'FR'], ['Android', 'EN']]),
+    flutter: talksOf('Flutter', [['Flutter', 'EN'], ['Flutter', 'FR']]),
+    };
+  });
 
   // Soon: nothing on sale yet. Then Early bird, Regular and Late bird open one after the other.
   const states = { soon: ['soon', 'soon', 'soon'], early: ['available', 'soon', 'soon'], regular: ['ended', 'available', 'soon'], late: ['ended', 'ended', 'available'] }[phase];
@@ -59,10 +70,11 @@ export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '
   const tiers = ([['Platinum', 2, 320, '2.3', 140], ['Gold', 3, 240, '2.15', 112], ['Silver', 4, 180, '2.05', 88], ['Digital', 6, 140, '1.95', 72]] as const)
     .map(([name, n, minw, ratio, h]) => ({ name, minw, ratio, h, tiles: Array.from({ length: n }, (_, i) => i) }));
 
-  const team = TEAM.map(([name, k, linkedin, photo], i) => ({ name, id: 'team-' + i, hue: HUES[k][0], hueDark: HUES[k][1], linkedin, photo }));
+  const team = content.team.map(({ name, hue, linkedin, photo }, i) => ({ name, id: 'team-' + i, hue: HUES[hue][0], hueDark: HUES[hue][1], linkedin, photo }));
 
-  const speakers = ([['cyan', 'Android'], ['green', 'Android'], ['graphite', 'Flutter'], ['red', 'Flutter']] as const).map(([hue, tr], i) => ({
-    name: t.phName, role: '[' + (lang === 'fr' ? 'Rôle' : 'Role') + ']', company: lang === 'fr' ? '[Entreprise]' : '[Company]', topics: [tr, i % 2 ? 'EN' : 'FR'], hue,
+  const speakers = content.speakers.map((sp) => ({
+    name: sp.name, role: sp.role[lang], company: sp.company, topics: [sp.track, sp.language], hue: sp.hue,
+    bio: sp.bio?.[lang], photo: sp.photo, keynote: sp.keynote, linkedin: sp.linkedin, website: sp.website,
   }));
 
   const legal = LEGAL_PAGES[lang];
@@ -75,7 +87,7 @@ export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '
     venueRows: t.venueRows.map(([icon, text]) => ({ icon, text })),
     venueSlides: t.venueSlides.map(([file, caption]) => ({ src: `/assets/venue/${file}.webp`, src600: `/assets/venue/${file}-600.webp`, caption })),
     pastPhotos: t.pastPhotos.map(([file, caption, year]) => ({ src: `/assets/editions/${file}.webp`, src600: `/assets/editions/${file}-600.webp`, caption, year })),
-    slots, speakers, tiers, sponsorGroups: SPONSOR_TIERS.map((tier) => ({ tier, sponsors: SPONSORS.filter((s) => s.tier === tier) })).filter((g) => g.sponsors.length > 0), partners: PARTNERS, tickets,
+    slots, speakers, tiers, sponsorGroups: SPONSOR_TIERS.map((tier) => ({ tier, sponsors: content.sponsors.filter((s) => s.tier === tier) })).filter((g) => g.sponsors.length > 0), partners: content.partners, tickets,
     ticketNotes: t.ticketNotes.map(([icon, text]) => ({ icon, text })),
     whySponsor: t.whySponsor.map(([title, body]) => ({ title, body })),
     cfpClosedHref: showAgenda ? '#agenda' : '#tickets',
@@ -87,4 +99,4 @@ export function buildModel(lang: Lang, langHrefs: Record<Lang, string> = { fr: '
   };
 }
 
-export type Model = ReturnType<typeof buildModel>;
+export type Model = Awaited<ReturnType<typeof buildModel>>;

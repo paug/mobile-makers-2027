@@ -11,6 +11,9 @@ import SectionHead from './SectionHead.astro';
 import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
+const keynote = m.speakers.find((s) => s.keynote);
+const others = m.speakers.filter((s) => !s.keynote);
+const roleLine = (s: { role: string; company: string }) => `${s.role}, ${s.company}`;
 ---
 <section id="speakers" class="mm-section st-1" data-reveal>
   <div class="mm-wrap">
@@ -34,29 +37,29 @@ const { t } = m;
         <FoldedCard tone="inverse" foldSize={72} style="margin-bottom:24px">
           <div class="st-8">
           <FoldedCardMedia ratio="1 / 1" style="background:var(--red);width:100%;min-height:220px;max-height:420px;min-width:0">
-            <Slot placeholder={t.portrait} />
+            <Slot placeholder={t.portrait} src={keynote?.photo} alt={keynote?.name} />
             <FoldedCardPin>{t.keynoteBadge}</FoldedCardPin>
           </FoldedCardMedia>
           <div class="st-9">
             <div class="st-10"><span class="st-11">{t.trackShared}</span></div>
-            <h3 class="st-12">{t.phName}</h3>
-            <div class="st-13">{t.phRole}</div>
-            <p class="st-14">{t.phBio}</p>
+            <h3 class="st-12">{keynote?.name ?? t.phName}</h3>
+            <div class="st-13">{keynote ? roleLine(keynote) : t.phRole}</div>
+            <p class="st-14">{keynote?.bio ?? t.phBio}</p>
             <div class="st-15">
-              <IconButton icon="linkedin" label="LinkedIn" size="sm" />
-              <IconButton icon="external-link" label={t.website} size="sm" />
+              {(!keynote || keynote.linkedin) && <IconButton icon="linkedin" label="LinkedIn" size="sm" href={keynote?.linkedin} />}
+              {(!keynote || keynote.website) && <IconButton icon="external-link" label={t.website} size="sm" href={keynote?.website} />}
               <IconButton icon="user" label={t.profile} size="sm" />
             </div>
           </div>
           </div>
         </FoldedCard>
         <div data-unfold class="st-16">
-          {m.speakers.map((sp) => (
+          {others.map((sp) => (
             <div class="st-17">
               <SpeakerCard name={sp.name} role={sp.role} company={sp.company} topics={sp.topics} hue={sp.hue} />
               <div class="st-18">
-                <IconButton icon="linkedin" label="LinkedIn" variant="ghost" size="sm" />
-                <IconButton icon="external-link" label={t.website} variant="ghost" size="sm" />
+                {sp.linkedin && <IconButton icon="linkedin" label="LinkedIn" variant="ghost" size="sm" href={sp.linkedin} />}
+                {sp.website && <IconButton icon="external-link" label={t.website} variant="ghost" size="sm" href={sp.website} />}
               </div>
             </div>
           ))}

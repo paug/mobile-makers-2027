@@ -14,7 +14,7 @@ import Shape from '../components/ds-page/Shape.astro';
 import Components from '../components/ds-page/Components.astro';
 import Contributing from '../components/ds-page/Contributing.astro';
 
-const m = buildModel('en', { fr: '/brand/', en: '/brand/' });
+const m = await buildModel('en', { fr: '/brand/', en: '/brand/' });
 // Each file in demos/ is the live demo of the site component with the same name.
 const demoModules = import.meta.glob<{ default: unknown }>('../components/ds-page/demos/*.astro', { eager: true });
 const demos = Object.fromEntries(Object.entries(demoModules).map(([p, mod]) => [p.split('/').pop()!.replace(/\.astro$/, ''), mod.default]));

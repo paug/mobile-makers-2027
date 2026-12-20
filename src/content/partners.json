@@ -1,0 +1,20 @@
+[
+  {
+    "id": "paug",
+    "order": 0,
+    "name": "PAUG",
+    "url": "https://paug.fr/",
+    "logo": "/assets/partners/paug.svg",
+    "width": 118,
+    "height": 86
+  },
+  {
+    "id": "flutter-meetup",
+    "order": 1,
+    "name": "Flutter Meetup",
+    "url": "https://www.meetup.com/pro/flutter/",
+    "logo": "/assets/partners/flutter-meetup.webp",
+    "width": 207,
+    "height": 100
+  }
+]

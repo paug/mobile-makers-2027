@@ -14,7 +14,7 @@ import Team from './sections/Team.astro';
 import PastEditions from './sections/PastEditions.astro';
 
 const { lang } = Astro.props as { lang: Lang };
-const m = buildModel(lang);
+const m = await buildModel(lang);
 const { t } = m;
 // Title under 70 characters and description under 160, so search results show them in full.
 const meta = {

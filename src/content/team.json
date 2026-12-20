@@ -1,0 +1,50 @@
+[
+  {
+    "id": "alex-bruneau",
+    "order": 0,
+    "name": "Alex Bruneau",
+    "hue": "green",
+    "linkedin": "https://www.linkedin.com/in/alexandre-bruneau-03380654/",
+    "photo": "/assets/team/alex.webp"
+  },
+  {
+    "id": "benjamin-gonin",
+    "order": 1,
+    "name": "Benjamin Gonin",
+    "hue": "blue",
+    "linkedin": "https://www.linkedin.com/in/benjamingonin/",
+    "photo": "/assets/team/benjamin.webp"
+  },
+  {
+    "id": "edouard-marquez",
+    "order": 2,
+    "name": "Edouard Marquez",
+    "hue": "red",
+    "linkedin": "https://www.linkedin.com/in/edouard-marquez-32431514/",
+    "photo": "/assets/team/edouard.webp"
+  },
+  {
+    "id": "martin-bonnin",
+    "order": 3,
+    "name": "Martin Bonnin",
+    "hue": "cyan",
+    "linkedin": "https://www.linkedin.com/in/martinbonnin/",
+    "photo": "/assets/team/martin.webp"
+  },
+  {
+    "id": "nicolas-guillot",
+    "order": 4,
+    "name": "Nicolas Guillot",
+    "hue": "red",
+    "linkedin": "https://www.linkedin.com/in/guillotnico/",
+    "photo": "/assets/team/nicolas.webp"
+  },
+  {
+    "id": "renaud-mathieu",
+    "order": 5,
+    "name": "Renaud Mathieu",
+    "hue": "cyan",
+    "linkedin": "https://www.linkedin.com/in/renaudmathieu1/",
+    "photo": "/assets/team/renaud.webp"
+  }
+]

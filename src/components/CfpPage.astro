@@ -7,7 +7,7 @@ import Cfp from './sections/Cfp.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const m = buildModel(lang, { fr: LEGAL_PAGES.fr.cfp, en: LEGAL_PAGES.en.cfp });
+const m = await buildModel(lang, { fr: LEGAL_PAGES.fr.cfp, en: LEGAL_PAGES.en.cfp });
 
 const C = {
   fr: {

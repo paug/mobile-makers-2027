@@ -13,7 +13,7 @@ const slug = postSlug(post);
 const other: Lang = lang === 'fr' ? 'en' : 'fr';
 const translated = await getEntry('blog', `${other}/${slug}`);
 const hrefs = { [lang]: postHref(lang, slug), [other]: translated ? postHref(other, slug) : blogHome(other) } as Record<Lang, string>;
-const m = buildModel(lang, hrefs);
+const m = await buildModel(lang, hrefs);
 const { Content } = await render(post);
 const back = lang === 'fr' ? '← Tous les articles' : '← All posts';
 
