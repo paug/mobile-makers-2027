@@ -10,13 +10,13 @@ const WRAP_TILT = [-2.5, 1.5, -1.25, 2.25];
 // The figure fills the card width: one character gets huge, longer figures (100%) shrink to fit
 const figureSize = (n: string) => (n.length <= 1 ? 80 : Math.min(48, Math.round(180 / n.length))) + 'cqi';
 ---
-<section id="event" class="mm-section" data-tone="inverse" style="position:relative;overflow:hidden;background:var(--graphite);color:var(--paper-1)">
-  <div style="max-width:1200px;margin:0 auto;padding:clamp(40px,5vw,72px) 24px clamp(64px,7vw,112px);display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);position:relative;z-index:1">
+<section id="event" class="mm-section st-1" data-tone="inverse">
+  <div class="st-2">
     {/* The logo is the page's main heading. Its text (name, date, city) is repeated as hidden heading text with the
        keywords people search for, and the SVG itself is decorative so screen readers do not read it twice. */}
-    <h1 style="margin:0"><HeroLogo alt="" lang={m.lang} /><span class="mm-sr-only">{t.heroH1}</span></h1>
+    <h1 class="st-3"><HeroLogo alt="" lang={m.lang} /><span class="mm-sr-only">{t.heroH1}</span></h1>
     <div class="mm-hero-pitch">
-      <div class="mm-hero-aside mm-rise" style="--rise-delay:500ms">
+      <div class="mm-hero-aside mm-rise st-4">
         <p class="mm-hero-sub">{t.heroSub}</p>
         <div class="mm-hero-ctas">
           <Button href="#tickets" size="lg" iconRight="arrow-down">{t.ctaTicket}</Button>
@@ -37,5 +37,13 @@ const figureSize = (n: string) => (n.length <= 1 ? 80 : Math.min(48, Math.round(
       </ul>
     </div>
   </div>
-  <div aria-hidden="true" style="position:absolute;left:-10%;right:-10%;bottom:-40%;height:60%;background:radial-gradient(ellipse at 30% 100%, rgba(32,184,232,.22), transparent 60%), radial-gradient(ellipse at 75% 100%, rgba(232,64,44,.18), transparent 55%);pointer-events:none"></div>
+  <div aria-hidden="true" class="st-5"></div>
 </section>
+
+<style>
+  .st-1 { position:relative; overflow:hidden; background:var(--graphite); color:var(--paper-1); }
+  .st-2 { max-width:1200px; margin:0 auto; padding:clamp(40px,5vw,72px) 24px clamp(64px,7vw,112px); display:flex; flex-direction:column; gap:clamp(40px,5vw,72px); position:relative; z-index:1; }
+  .st-3 { margin:0; }
+  .st-4 { --rise-delay:500ms; }
+  .st-5 { position:absolute; left:-10%; right:-10%; bottom:-40%; height:60%; background:radial-gradient(ellipse at 30% 100%, rgba(32,184,232,.22), transparent 60%), radial-gradient(ellipse at 75% 100%, rgba(232,64,44,.18), transparent 55%); pointer-events:none; }
+</style>

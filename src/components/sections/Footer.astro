@@ -5,32 +5,43 @@ import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
 ---
-<footer data-tone="inverse" style="background:var(--graphite);color:var(--paper-1);margin-top:96px">
-  <div style="max-width:1200px;margin:0 auto;padding:64px 24px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:40px">
-    <div style="display:flex;flex-direction:column;gap:16px">
-      <img src="/assets/logo/logo.svg" alt="Mobile Makers" height="44" width="177" style="height:44px;width:auto;display:block;align-self:flex-start" />
-      <p style="margin:0;font:400 15px/1.5 var(--font-body);color:var(--paper-3);max-width:34ch;text-wrap:pretty">{t.footerBlurb}</p>
+<footer data-tone="inverse" class="st-1">
+  <div class="st-2">
+    <div class="st-3">
+      <img src="/assets/logo/logo.svg" alt="Mobile Makers" height="44" width="177" class="st-4" />
+      <p class="st-5">{t.footerBlurb}</p>
       <Socials socials={m.socials} />
     </div>
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <div class="mm-label" style="color:var(--cyan-light)">{t.footerSections}</div>
-      <nav aria-label={t.footerSections} style="display:grid;gap:4px">{m.navItems.map((n) => <a href={n.href} class="mm-footlink">{n.label}</a>)}</nav>
+    <div class="st-6">
+      <div class="mm-label st-7">{t.footerSections}</div>
+      <nav aria-label={t.footerSections} class="st-8">{m.navItems.map((n) => <a href={n.href} class="mm-footlink">{n.label}</a>)}</nav>
     </div>
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <div class="mm-label" style="color:var(--cyan-light)">{t.footerAbout}</div>
-      <nav aria-label={t.footerAbout} style="display:grid;gap:4px">{m.footerLinks.map((l) => <a href={l.href} class="mm-footlink">{l.label}</a>)}</nav>
+    <div class="st-6">
+      <div class="mm-label st-7">{t.footerAbout}</div>
+      <nav aria-label={t.footerAbout} class="st-8">{m.footerLinks.map((l) => <a href={l.href} class="mm-footlink">{l.label}</a>)}</nav>
     </div>
-    <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
-      <div class="mm-label" style="color:var(--cyan-light)">{t.footerLang}</div>
+    <div class="st-9">
+      <div class="mm-label st-7">{t.footerLang}</div>
       <LangSwitch lang={m.lang} hrefs={m.langHrefs} long />
     </div>
   </div>
-  <div style="border-top:1px solid rgba(255,255,255,.1)">
-    <div style="max-width:1200px;margin:0 auto;padding:18px 24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font:600 12px/1.4 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper-3)"><span>{t.copyright}</span><span>MADE IN PARIS · FOLDED BY HAND</span>{/* Brand line, deliberately kept in English on both languages */}</div>
+  <div class="st-10">
+    <div class="st-11"><span>{t.copyright}</span><span>MADE IN PARIS · FOLDED BY HAND</span>{/* Brand line, deliberately kept in English on both languages */}</div>
   </div>
 </footer>
 
 <style>
   .mm-footlink { color: var(--paper-1); text-decoration: none; font: 400 15px/1.4 var(--font-body); opacity: .85; min-height: 32px; display: inline-flex; align-items: center; }
   .mm-footlink:hover { opacity: 1; color: var(--cyan-light); }
+  .st-1 { background:var(--graphite); color:var(--paper-1); margin-top:96px; }
+  .st-2 { max-width:1200px; margin:0 auto; padding:64px 24px 40px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:40px; }
+  .st-3 { display:flex; flex-direction:column; gap:16px; }
+  .st-4 { height:44px; width:auto; display:block; align-self:flex-start; }
+  .st-5 { margin:0; font:400 15px/1.5 var(--font-body); color:var(--paper-3); max-width:34ch; text-wrap:pretty; }
+  .st-6 { display:flex; flex-direction:column; gap:14px; }
+  .st-7 { color:var(--cyan-light); }
+  .st-8 { display:grid; gap:4px; }
+  .st-9 { display:flex; flex-direction:column; gap:14px; align-items:flex-start; }
+  .st-10 { border-top:1px solid rgba(255,255,255,.1); }
+  .st-11 { max-width:1200px; margin:0 auto; padding:18px 24px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; font:600 12px/1.4 var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--paper-3); }
 </style>

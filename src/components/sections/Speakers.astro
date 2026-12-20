@@ -12,17 +12,17 @@ import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
 ---
-<section id="speakers" class="mm-section" data-reveal style="padding-top:96px">
+<section id="speakers" class="mm-section st-1" data-reveal>
   <div class="mm-wrap">
     <SectionHead eyebrow={t.speakersEyebrow} title={t.speakersTitle} />
     {!m.speakersAnnounced && (
-      <div style="background:var(--paper-0);border:1px solid var(--border-subtle);padding:clamp(32px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:center;box-shadow:var(--shadow-fold-sm)">
-        <div style="display:flex;flex-direction:column;gap:16px">
-          <h3 style="margin:0;font:600 clamp(26px,3vw,36px)/1.1 var(--font-display);letter-spacing:-0.01em;color:var(--ink-1)">{t.speakersEmptyTitle}</h3>
-          <p style="margin:0;font:400 18px/1.5 var(--font-body);color:var(--ink-2);text-wrap:pretty">{t.speakersEmptyBody}</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;padding-top:4px"><Button href="#cfp" iconRight="arrow-right">{t.ctaTalk}</Button></div>
+      <div class="st-2">
+        <div class="st-3">
+          <h3 class="st-4">{t.speakersEmptyTitle}</h3>
+          <p class="st-5">{t.speakersEmptyBody}</p>
+          <div class="st-6"><Button href="#cfp" iconRight="arrow-right">{t.ctaTalk}</Button></div>
         </div>
-        <div aria-hidden="true" style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+        <div aria-hidden="true" class="st-7">
           <Fold shape="crane" hue="green" size={110} />
           <Fold shape="kite" hue="var(--blue)" size={110} crease="diagonal" />
           <Fold shape="hexafold" hue="red" size={110} />
@@ -32,17 +32,17 @@ const { t } = m;
     {m.speakersAnnounced && (
       <>
         <FoldedCard tone="inverse" foldSize={72} style="margin-bottom:24px">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));color:var(--paper-1)">
+          <div class="st-8">
           <FoldedCardMedia ratio="1 / 1" style="background:var(--red);width:100%;min-height:220px;max-height:420px;min-width:0">
             <Slot placeholder={t.portrait} />
             <FoldedCardPin>{t.keynoteBadge}</FoldedCardPin>
           </FoldedCardMedia>
-          <div style="padding:clamp(24px,3vw,40px);padding-right:clamp(64px,7vw,96px);display:flex;flex-direction:column;gap:14px;justify-content:center">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span style="font:600 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;background:var(--cyan-light);color:var(--ink-1)">{t.trackShared}</span></div>
-            <h3 style="margin:0;font:600 clamp(28px,3.4vw,40px)/1.05 var(--font-display);letter-spacing:-0.01em;color:var(--paper-1)">{t.phName}</h3>
-            <div style="font:400 17px/1.4 var(--font-body);color:var(--paper-3)">{t.phRole}</div>
-            <p style="margin:0;font:400 17px/1.5 var(--font-body);color:var(--paper-3);text-wrap:pretty">{t.phBio}</p>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;padding-top:4px">
+          <div class="st-9">
+            <div class="st-10"><span class="st-11">{t.trackShared}</span></div>
+            <h3 class="st-12">{t.phName}</h3>
+            <div class="st-13">{t.phRole}</div>
+            <p class="st-14">{t.phBio}</p>
+            <div class="st-15">
               <IconButton icon="linkedin" label="LinkedIn" size="sm" />
               <IconButton icon="external-link" label={t.website} size="sm" />
               <IconButton icon="user" label={t.profile} size="sm" />
@@ -50,11 +50,11 @@ const { t } = m;
           </div>
           </div>
         </FoldedCard>
-        <div data-unfold style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;padding-right:4px">
+        <div data-unfold class="st-16">
           {m.speakers.map((sp) => (
-            <div style="display:flex;flex-direction:column;gap:8px">
+            <div class="st-17">
               <SpeakerCard name={sp.name} role={sp.role} company={sp.company} topics={sp.topics} hue={sp.hue} />
-              <div style="display:flex;gap:4px">
+              <div class="st-18">
                 <IconButton icon="linkedin" label="LinkedIn" variant="ghost" size="sm" />
                 <IconButton icon="external-link" label={t.website} variant="ghost" size="sm" />
               </div>
@@ -65,3 +65,24 @@ const { t } = m;
     )}
   </div>
 </section>
+
+<style>
+  .st-1 { padding-top:96px; }
+  .st-2 { background:var(--paper-0); border:1px solid var(--border-subtle); padding:clamp(32px,5vw,64px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:32px; align-items:center; box-shadow:var(--shadow-fold-sm); }
+  .st-3 { display:flex; flex-direction:column; gap:16px; }
+  .st-4 { margin:0; font:600 clamp(26px,3vw,36px)/1.1 var(--font-display); letter-spacing:-0.01em; color:var(--ink-1); }
+  .st-5 { margin:0; font:400 18px/1.5 var(--font-body); color:var(--ink-2); text-wrap:pretty; }
+  .st-6 { display:flex; gap:12px; flex-wrap:wrap; padding-top:4px; }
+  .st-7 { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .st-8 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); color:var(--paper-1); }
+  .st-9 { padding:clamp(24px,3vw,40px); padding-right:clamp(64px,7vw,96px); display:flex; flex-direction:column; gap:14px; justify-content:center; }
+  .st-10 { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .st-11 { font:600 11px/1 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; padding:5px 7px; background:var(--cyan-light); color:var(--ink-1); }
+  .st-12 { margin:0; font:600 clamp(28px,3.4vw,40px)/1.05 var(--font-display); letter-spacing:-0.01em; color:var(--paper-1); }
+  .st-13 { font:400 17px/1.4 var(--font-body); color:var(--paper-3); }
+  .st-14 { margin:0; font:400 17px/1.5 var(--font-body); color:var(--paper-3); text-wrap:pretty; }
+  .st-15 { display:flex; gap:6px; flex-wrap:wrap; padding-top:4px; }
+  .st-16 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:24px; padding-right:4px; }
+  .st-17 { display:flex; flex-direction:column; gap:8px; }
+  .st-18 { display:flex; gap:4px; }
+</style>

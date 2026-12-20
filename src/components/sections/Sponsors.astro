@@ -6,36 +6,36 @@ import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
 ---
-<section id="sponsors" class="mm-section" data-reveal data-tone="inverse" style="margin-top:96px;background:var(--graphite);color:var(--paper-1);padding:clamp(56px,7vw,96px) 0;position:relative;overflow:hidden">
-  <div aria-hidden="true" class="mm-desk-block" style="position:absolute;right:-120px;bottom:-240px;width:440px;height:440px;background:linear-gradient(90deg,var(--red-light) 50%,var(--red-dark) 50%);clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.9"></div>
-  <div class="mm-wrap" style="position:relative">
+<section id="sponsors" class="mm-section st-1" data-reveal data-tone="inverse">
+  <div aria-hidden="true" class="mm-desk-block st-2"></div>
+  <div class="mm-wrap st-3">
     <SectionHead eyebrow={t.sponsorsEyebrow} title={t.sponsorsTitle} lead={t.sponsorsLead} maxWidth={760} inverse />
-    <div style="display:flex;flex-direction:column;gap:36px">
+    <div class="st-4">
       {m.sponsorGroups.map((g) => (
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <div style="display:flex;align-items:center;gap:12px"><span class="mm-label" style="color:var(--cyan-light)">{t.sponsorTierLabels[g.tier]}</span><span style="flex:1;height:1px;background:rgba(255,255,255,.1)"></span></div>
-          <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <div class="st-5">
+          <div class="st-6"><span class="mm-label st-7">{t.sponsorTierLabels[g.tier]}</span><span class="st-8"></span></div>
+          <div class="st-9">
             {g.sponsors.map((s) => (
               <a href={s.url} target="_blank" rel="noopener noreferrer" class="mm-sponsor-tile" aria-label={t.sponsorVisit(s.name)}>
-                {s.logo ? <img src={s.logoDark ?? s.logo} alt={s.name} loading="lazy" /> : <span style="font:600 18px/1.3 var(--font-display);color:var(--paper-1)">{s.name}</span>}
+                {s.logo ? <img src={s.logoDark ?? s.logo} alt={s.name} loading="lazy" /> : <span class="st-10">{s.name}</span>}
               </a>
             ))}
           </div>
         </div>
       ))}
       {m.showSponsorTiers && m.tiers.map((tier) => (
-        <div style="display:flex;flex-direction:column;gap:14px">
-          <div style="display:flex;align-items:center;gap:12px"><span class="mm-label" style="color:var(--cyan-light)">{tier.name}</span><span style="flex:1;height:1px;background:rgba(255,255,255,.1)"></span></div>
+        <div class="st-5">
+          <div class="st-6"><span class="mm-label st-7">{tier.name}</span><span class="st-8"></span></div>
           <div style={`display:grid;grid-template-columns:repeat(auto-fit,minmax(min(calc(50% - 6px),${tier.minw}px),1fr));gap:12px`}>
             {tier.tiles.map(() => (
-              <div class="mm-logo-tile" style={`--h:${tier.h}px;--ratio:${tier.ratio}`}><span style="font:600 12px/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);text-align:center">{t.logoHere}</span></div>
+              <div class="mm-logo-tile" style={`--h:${tier.h}px;--ratio:${tier.ratio}`}><span class="st-11">{t.logoHere}</span></div>
             ))}
           </div>
         </div>
       ))}
-      <div style="display:flex;flex-direction:column;gap:14px">
-        <div style="display:flex;align-items:center;gap:12px"><span class="mm-label" style="color:var(--cyan-light)">{t.partnersLabel}</span><span style="flex:1;height:1px;background:rgba(255,255,255,.1)"></span></div>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <div class="st-5">
+        <div class="st-6"><span class="mm-label st-7">{t.partnersLabel}</span><span class="st-8"></span></div>
+        <div class="st-9">
           {m.partners.map((p) => (
             <a href={p.url} target="_blank" rel="noopener noreferrer" class="mm-sponsor-tile" aria-label={t.sponsorVisit(p.name)}>
               <img src={p.logo} alt={p.name} loading="lazy" />
@@ -44,15 +44,15 @@ const { t } = m;
         </div>
       </div>
     </div>
-    <div style="margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;align-items:stretch">
+    <div class="st-12">
       {m.whySponsor.map((w) => (
-        <div style="background:linear-gradient(to bottom,rgba(0,0,0,.6) 0 1px,rgba(255,255,255,.14) 1px) top / 100% 2px no-repeat;padding-top:20px;display:flex;flex-direction:column;gap:8px">
-          <h3 style="margin:0;font:600 22px/1.2 var(--font-display);color:var(--paper-1)">{w.title}</h3>
-          <p style="margin:0;font:400 16px/1.5 var(--font-body);color:var(--paper-3);text-wrap:pretty">{w.body}</p>
+        <div class="st-13">
+          <h3 class="st-14">{w.title}</h3>
+          <p class="st-15">{w.body}</p>
         </div>
       ))}
     </div>
-    <div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+    <div class="st-16">
       <Button href={m.L.sponsorUrl} target="_blank" size="lg" iconRight="external-link">{t.ctaSponsor}</Button>
       <a href={CONTACT} class="mm-mail">{CONTACT_EMAIL}</a>
     </div>
@@ -67,4 +67,20 @@ const { t } = m;
   .mm-sponsor-tile { width: 240px; max-width: 100%; height: 96px; padding: 18px 28px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); display: flex; align-items: center; justify-content: center; box-sizing: border-box; transition: transform var(--dur-spatial-fast) var(--ease-spring), box-shadow var(--dur-effect) var(--ease-emphasized), background var(--dur-effect) var(--ease-emphasized); }
   .mm-sponsor-tile img { max-height: 48px; max-width: 100%; width: auto; height: auto; }
   .mm-sponsor-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-fold-lg); background: rgba(255, 255, 255, .1); }
+  .st-1 { margin-top:96px; background:var(--graphite); color:var(--paper-1); padding:clamp(56px,7vw,96px) 0; position:relative; overflow:hidden; }
+  .st-2 { position:absolute; right:-120px; bottom:-240px; width:440px; height:440px; background:linear-gradient(90deg,var(--red-light) 50%,var(--red-dark) 50%); clip-path:polygon(50% 0,100% 100%,0 100%); opacity:.9; }
+  .st-3 { position:relative; }
+  .st-4 { display:flex; flex-direction:column; gap:36px; }
+  .st-5 { display:flex; flex-direction:column; gap:14px; }
+  .st-6 { display:flex; align-items:center; gap:12px; }
+  .st-7 { color:var(--cyan-light); }
+  .st-8 { flex:1; height:1px; background:rgba(255,255,255,.1); }
+  .st-9 { display:flex; flex-wrap:wrap; gap:12px; }
+  .st-10 { font:600 18px/1.3 var(--font-display); color:var(--paper-1); }
+  .st-11 { font:600 12px/1.3 var(--font-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3); text-align:center; }
+  .st-12 { margin-top:56px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:24px; align-items:stretch; }
+  .st-13 { background:linear-gradient(to bottom,rgba(0,0,0,.6) 0 1px,rgba(255,255,255,.14) 1px) top / 100% 2px no-repeat; padding-top:20px; display:flex; flex-direction:column; gap:8px; }
+  .st-14 { margin:0; font:600 22px/1.2 var(--font-display); color:var(--paper-1); }
+  .st-15 { margin:0; font:400 16px/1.5 var(--font-body); color:var(--paper-3); text-wrap:pretty; }
+  .st-16 { margin-top:40px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
 </style>

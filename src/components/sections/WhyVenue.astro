@@ -7,27 +7,46 @@ import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
 ---
-<div id="venue" data-reveal style="max-width:1200px;margin:clamp(64px,7vw,96px) auto 0;padding:0 24px">
-  <div style="background:var(--paper-2);padding:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:start">
-    <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+<div id="venue" data-reveal class="st-1">
+  <div class="st-2">
+    <div class="st-3">
       <div class="mm-eyebrow">{t.venueEyebrow}</div>
-      <ScrollTitle><span style="display:block;font-family:var(--font-display);font-size:clamp(34px,5vw,64px);line-height:1;letter-spacing:-0.01em;color:var(--ink-1);text-wrap:balance">{t.venueTitle}</span></ScrollTitle>
-      <p style="margin:0;font:400 19px/1.5 var(--font-body);color:var(--ink-2);text-wrap:pretty;white-space:pre-line">{t.venueLead}</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:20px 24px;padding:8px 0">
-        {m.venueStats.map((s) => <div style="display:flex;flex-direction:column;gap:4px"><span data-count style="font:700 56px/1 var(--font-display-condensed);color:var(--red)">{s.n}</span><span style="font:400 15px/1.3 var(--font-body);color:var(--ink-2)">{s.l}</span></div>)}
+      <ScrollTitle><span class="st-4">{t.venueTitle}</span></ScrollTitle>
+      <p class="st-5">{t.venueLead}</p>
+      <div class="st-6">
+        {m.venueStats.map((s) => <div class="st-7"><span data-count class="st-8">{s.n}</span><span class="st-9">{s.l}</span></div>)}
       </div>
-      <div style="display:flex;flex-direction:column;gap:14px;font:400 16px/1.5 var(--font-body);color:var(--ink-1)">
-        {m.venueRows.map((r) => <div style="display:flex;gap:12px;align-items:flex-start"><span style="display:flex;align-items:center;height:1lh;margin-top:-0.15em"><Icon name={r.icon} size={20} color="var(--cyan-dark)" /></span><span>{r.text}</span></div>)}
+      <div class="st-10">
+        {m.venueRows.map((r) => <div class="st-11"><span class="st-12"><Icon name={r.icon} size={20} color="var(--cyan-dark)" /></span><span>{r.text}</span></div>)}
       </div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div class="st-13">
         <Button href={m.L.mapsUrl} target="_blank" variant="inverse" icon="map-pin">{t.venueBtn}</Button>
       </div>
     </div>
-    <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0">
+    <div class="st-14">
       <VenueCarousel m={m} />
-      <div style="position:relative;aspect-ratio:16/7;background:var(--surface-container);overflow:hidden">
-        <iframe title={t.venueMap} src="https://www.openstreetmap.org/export/embed.html?bbox=2.3760%2C48.8290%2C2.3960%2C48.8380&layer=mapnik&marker=48.8335%2C2.3862" loading="lazy" referrerpolicy="no-referrer" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+      <div class="st-15">
+        <iframe title={t.venueMap} src="https://www.openstreetmap.org/export/embed.html?bbox=2.3760%2C48.8290%2C2.3960%2C48.8380&layer=mapnik&marker=48.8335%2C2.3862" loading="lazy" referrerpolicy="no-referrer" class="st-16"></iframe>
       </div>
     </div>
   </div>
 </div>
+
+<style>
+  .st-1 { max-width:1200px; margin:clamp(64px,7vw,96px) auto 0; padding:0 24px; }
+  .st-2 { background:var(--paper-2); padding:clamp(32px,4vw,56px); display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:40px; align-items:start; }
+  .st-3 { display:flex; flex-direction:column; gap:20px; min-width:0; }
+  .st-4 { display:block; font-family:var(--font-display); font-size:clamp(34px,5vw,64px); line-height:1; letter-spacing:-0.01em; color:var(--ink-1); text-wrap:balance; }
+  .st-5 { margin:0; font:400 19px/1.5 var(--font-body); color:var(--ink-2); text-wrap:pretty; white-space:pre-line; }
+  .st-6 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr)); gap:20px 24px; padding:8px 0; }
+  .st-7 { display:flex; flex-direction:column; gap:4px; }
+  .st-8 { font:700 56px/1 var(--font-display-condensed); color:var(--red); }
+  .st-9 { font:400 15px/1.3 var(--font-body); color:var(--ink-2); }
+  .st-10 { display:flex; flex-direction:column; gap:14px; font:400 16px/1.5 var(--font-body); color:var(--ink-1); }
+  .st-11 { display:flex; gap:12px; align-items:flex-start; }
+  .st-12 { display:flex; align-items:center; height:1lh; margin-top:-0.15em; }
+  .st-13 { display:flex; gap:12px; flex-wrap:wrap; }
+  .st-14 { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; min-width:0; }
+  .st-15 { position:relative; aspect-ratio:16/7; background:var(--surface-container); overflow:hidden; }
+  .st-16 { position:absolute; inset:0; width:100%; height:100%; border:0; }
+</style>

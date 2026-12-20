@@ -10,46 +10,71 @@ const { t } = m;
 const box = 'background:var(--paper-0);padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow-fold-sm)';
 const row = 'display:flex;justify-content:space-between;gap:12px';
 ---
-<section id="cfp" class="mm-section" data-reveal style="margin-top:96px;padding:0 24px">
-  <div style="max-width:1200px;margin:0 auto;background:var(--surface-container-low);padding:clamp(32px,5vw,64px);position:relative;overflow:hidden">
-    <div aria-hidden="true" style="position:absolute;right:-40px;top:-40px;width:160px;height:160px;background:linear-gradient(90deg,var(--cyan-light) 50%,var(--cyan) 50%);clip-path:polygon(100% 0,100% 100%,0 0);opacity:.9"></div>
+<section id="cfp" class="mm-section st-1" data-reveal>
+  <div class="st-2">
+    <div aria-hidden="true" class="st-3"></div>
     {m.cfpOpen ? (
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px;position:relative">
-        <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
-          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="mm-eyebrow">{t.cfpEyebrow}</span><Badge tone="success">{t.cfpOpenBadge}</Badge></div>
-          <ScrollTitle><span class="mm-h2" style="color:var(--ink-1)">{t.cfpTitle}</span></ScrollTitle>
-          <p style="margin:0;font:400 19px/1.5 var(--font-body);color:var(--ink-2);text-wrap:pretty">{t.cfpPitch}</p>
-          <div style="display:flex;flex-direction:column;gap:10px">
-            <div class="mm-label" style="color:var(--ink-3)">{t.cfpTopicsLabel}</div>
-            <div style="display:flex;flex-wrap:wrap;gap:8px">{t.cfpTopics.map((tp) => <Tag>{tp}</Tag>)}</div>
+      <div class="st-4">
+        <div class="st-5">
+          <div class="st-6"><span class="mm-eyebrow">{t.cfpEyebrow}</span><Badge tone="success">{t.cfpOpenBadge}</Badge></div>
+          <ScrollTitle><span class="mm-h2 st-7">{t.cfpTitle}</span></ScrollTitle>
+          <p class="st-8">{t.cfpPitch}</p>
+          <div class="st-9">
+            <div class="mm-label st-10">{t.cfpTopicsLabel}</div>
+            <div class="st-11">{t.cfpTopics.map((tp) => <Tag>{tp}</Tag>)}</div>
           </div>
-          <div style="display:flex;gap:10px;align-items:center;font:400 16px/1.4 var(--font-body);color:var(--ink-1)"><Icon name="mic" size={20} color="var(--cyan-dark)" /><span>{t.cfpLang}</span></div>
-          <div style="display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;padding-top:4px"><Button href={m.L.cfpUrl} target="_blank" size="lg" iconRight="external-link">{t.ctaTalk}</Button><span style="font:500 16px/1.4 var(--font-body);color:var(--ink-2)"><Icon name="calendar" size={18} color="var(--red)" style="vertical-align:-2px;margin-right:8px" />{t.cfpDeadline}</span></div>
+          <div class="st-12"><Icon name="mic" size={20} color="var(--cyan-dark)" /><span>{t.cfpLang}</span></div>
+          <div class="st-13"><Button href={m.L.cfpUrl} target="_blank" size="lg" iconRight="external-link">{t.ctaTalk}</Button><span class="st-14"><Icon name="calendar" size={18} color="var(--red)" style="vertical-align:-2px;margin-right:8px" />{t.cfpDeadline}</span></div>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;align-content:start;min-width:0">
+        <div class="st-15">
           <div style={box}>
-            <div class="mm-label" style="color:var(--cyan-ink)">{t.cfpFormatsLabel}</div>
-            {m.cfpFormats.map((f) => <div class="mm-cfp-row" style={row}><span style="font:500 16px/1.3 var(--font-display);color:var(--ink-1)">{f.name}</span><span style="font:500 14px/1.3 var(--font-mono);color:var(--ink-3);text-align:right">{f.dur}</span></div>)}
+            <div class="mm-label st-16">{t.cfpFormatsLabel}</div>
+            {m.cfpFormats.map((f) => <div class="mm-cfp-row" style={row}><span class="st-17">{f.name}</span><span class="st-18">{f.dur}</span></div>)}
           </div>
           <div style={box}>
-            <div class="mm-label" style="color:var(--cyan-ink)">{t.cfpDatesLabel}</div>
-            {m.cfpDates.map((d) => <div class="mm-cfp-row" style={row}><span style="font:500 16px/1.3 var(--font-display);color:var(--ink-1)">{d.name}</span><span style="font:500 14px/1.3 var(--font-mono);color:var(--ink-3);text-align:right">{d.date}</span></div>)}
+            <div class="mm-label st-16">{t.cfpDatesLabel}</div>
+            {m.cfpDates.map((d) => <div class="mm-cfp-row" style={row}><span class="st-17">{d.name}</span><span class="st-18">{d.date}</span></div>)}
           </div>
           <div style={box + ';grid-column:1 / -1'}>
-            <div class="mm-label" style="color:var(--cyan-ink)">{t.cfpPerksLabel}</div>
-            <ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px;font:400 16px/1.45 var(--font-body);color:var(--ink-1)">
-              {t.cfpPerks.map((p) => <li style="display:flex;gap:10px;align-items:flex-start"><Icon name="check" size={16} color="var(--red)" style="margin-top:4px" /><span>{p}</span></li>)}
+            <div class="mm-label st-16">{t.cfpPerksLabel}</div>
+            <ul class="st-19">
+              {t.cfpPerks.map((p) => <li class="st-20"><Icon name="check" size={16} color="var(--red)" style="margin-top:4px" /><span>{p}</span></li>)}
             </ul>
           </div>
         </div>
       </div>
     ) : (
-      <div style="display:flex;flex-direction:column;gap:20px;max-width:720px;position:relative">
-        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="mm-eyebrow">{t.cfpEyebrow}</span><Badge tone="brand">{t.cfpClosedBadge}</Badge></div>
-        <ScrollTitle><span class="mm-h2" style="color:var(--ink-1)">{t.cfpClosedTitle}</span></ScrollTitle>
-        <p style="margin:0;font:400 19px/1.5 var(--font-body);color:var(--ink-2);text-wrap:pretty">{t.cfpClosedBody}</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap"><Button href={m.cfpClosedHref} variant="inverse" iconRight="arrow-right">{m.cfpClosedCta}</Button></div>
+      <div class="st-21">
+        <div class="st-6"><span class="mm-eyebrow">{t.cfpEyebrow}</span><Badge tone="brand">{t.cfpClosedBadge}</Badge></div>
+        <ScrollTitle><span class="mm-h2 st-7">{t.cfpClosedTitle}</span></ScrollTitle>
+        <p class="st-8">{t.cfpClosedBody}</p>
+        <div class="st-22"><Button href={m.cfpClosedHref} variant="inverse" iconRight="arrow-right">{m.cfpClosedCta}</Button></div>
       </div>
     )}
   </div>
 </section>
+
+<style>
+  .st-1 { margin-top:96px; padding:0 24px; }
+  .st-2 { max-width:1200px; margin:0 auto; background:var(--surface-container-low); padding:clamp(32px,5vw,64px); position:relative; overflow:hidden; }
+  .st-3 { position:absolute; right:-40px; top:-40px; width:160px; height:160px; background:linear-gradient(90deg,var(--cyan-light) 50%,var(--cyan) 50%); clip-path:polygon(100% 0,100% 100%,0 0); opacity:.9; }
+  .st-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:48px; position:relative; }
+  .st-5 { display:flex; flex-direction:column; gap:20px; min-width:0; }
+  .st-6 { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .st-7 { color:var(--ink-1); }
+  .st-8 { margin:0; font:400 19px/1.5 var(--font-body); color:var(--ink-2); text-wrap:pretty; }
+  .st-9 { display:flex; flex-direction:column; gap:10px; }
+  .st-10 { color:var(--ink-3); }
+  .st-11 { display:flex; flex-wrap:wrap; gap:8px; }
+  .st-12 { display:flex; gap:10px; align-items:center; font:400 16px/1.4 var(--font-body); color:var(--ink-1); }
+  .st-13 { display:flex; gap:12px 20px; flex-wrap:wrap; align-items:center; padding-top:4px; }
+  .st-14 { font:500 16px/1.4 var(--font-body); color:var(--ink-2); }
+  .st-15 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:16px; align-content:start; min-width:0; }
+  .st-16 { color:var(--cyan-ink); }
+  .st-17 { font:500 16px/1.3 var(--font-display); color:var(--ink-1); }
+  .st-18 { font:500 14px/1.3 var(--font-mono); color:var(--ink-3); text-align:right; }
+  .st-19 { list-style:none; margin:0; padding:0; display:grid; gap:8px; font:400 16px/1.45 var(--font-body); color:var(--ink-1); }
+  .st-20 { display:flex; gap:10px; align-items:flex-start; }
+  .st-21 { display:flex; flex-direction:column; gap:20px; max-width:720px; position:relative; }
+  .st-22 { display:flex; gap:12px; flex-wrap:wrap; }
+</style>

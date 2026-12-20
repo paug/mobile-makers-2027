@@ -6,32 +6,32 @@ import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
 ---
-<header data-header data-tone="inverse" style="position:sticky;top:0;z-index:50;background:var(--graphite);border-bottom:1px solid rgba(255,255,255,.1);color:var(--paper-1)">
-  <div class="mm-header-bar" style="max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
-    <a href={m.home} aria-label="Mobile Makers" style="display:flex;align-items:center;text-decoration:none;flex:none">
-      <img src="/assets/logo/logo.svg" alt="Mobile Makers" height="40" width="161" style="height:40px;width:auto;display:block" />
+<header data-header data-tone="inverse" class="st-1">
+  <div class="mm-header-bar st-2">
+    <a href={m.home} aria-label="Mobile Makers" class="st-3">
+      <img src="/assets/logo/logo.svg" alt="Mobile Makers" height="40" width="161" class="st-4" />
     </a>
-    <nav aria-label="Sections" class="mm-desk-flex" style="gap:2px;flex-wrap:wrap;justify-content:center">
+    <nav aria-label="Sections" class="mm-desk-flex st-5">
       {m.navItems.map((n) => <a href={n.href} class="mm-navlink">{n.label}</a>)}
       <a href={m.legal.faq} class="mm-navlink">FAQ</a>
       <a href={m.home + 'blog/'} class="mm-navlink">Blog</a>
     </nav>
-    <div class="mm-desk-flex" style="gap:12px;align-items:center;flex:none">
+    <div class="mm-desk-flex st-6">
       <LangSwitch lang={m.lang} hrefs={m.langHrefs} />
       <Button href={m.L.billetwebUrl} target="_blank" size="sm" iconRight="external-link">{t.navCta}</Button>
     </div>
-    <div class="mm-mobile-flex" style="gap:8px;align-items:center">
+    <div class="mm-mobile-flex st-7">
       <LangSwitch lang={m.lang} hrefs={m.langHrefs} />
       <button type="button" class="mm-iconbtn" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label={t.menu} title={t.menu}>
         <span data-icon-open><Icon name="menu" /></span><span data-icon-close hidden><Icon name="x" /></span>
       </button>
     </div>
   </div>
-  <nav id="mobile-menu" aria-label={t.menuNav} hidden class="mm-mobile-only" style="border-top:1px solid rgba(255,255,255,.1);background:var(--graphite);padding:12px 24px 20px;flex-direction:column;gap:4px">
+  <nav id="mobile-menu" aria-label={t.menuNav} hidden class="mm-mobile-only st-8">
     {m.navItems.map((n) => <a href={n.href} data-menu-close class="mm-navlink-mobile">{n.label}</a>)}
     <a href={m.legal.faq} data-menu-close class="mm-navlink-mobile">FAQ</a>
     <a href={m.home + 'blog/'} data-menu-close class="mm-navlink-mobile">Blog</a>
-    <div style="margin-top:12px"><Button href={m.L.billetwebUrl} target="_blank" fullWidth iconRight="external-link" data-menu-close>{t.navCta}</Button></div>
+    <div class="st-9"><Button href={m.L.billetwebUrl} target="_blank" fullWidth iconRight="external-link" data-menu-close>{t.navCta}</Button></div>
   </nav>
 </header>
 
@@ -46,6 +46,15 @@ const { t } = m;
   /* Open menu fills the viewport below the bar so the page cannot scroll away underneath */
   @media (max-width: 1179.98px) { #mobile-menu:not([hidden]) { position: fixed; inset: 60px 0 0; overflow-y: auto; z-index: 49; } }
   body.mm-menu-open { overflow: hidden; }
+  .st-1 { position:sticky; top:0; z-index:50; background:var(--graphite); border-bottom:1px solid rgba(255,255,255,.1); color:var(--paper-1); }
+  .st-2 { max-width:1200px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .st-3 { display:flex; align-items:center; text-decoration:none; flex:none; }
+  .st-4 { height:40px; width:auto; display:block; }
+  .st-5 { gap:2px; flex-wrap:wrap; justify-content:center; }
+  .st-6 { gap:12px; align-items:center; flex:none; }
+  .st-7 { gap:8px; align-items:center; }
+  .st-8 { border-top:1px solid rgba(255,255,255,.1); background:var(--graphite); padding:12px 24px 20px; flex-direction:column; gap:4px; }
+  .st-9 { margin-top:12px; }
 </style>
 
 <script>
