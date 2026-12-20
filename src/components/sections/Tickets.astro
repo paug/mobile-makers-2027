@@ -26,7 +26,7 @@ const { t } = m;
               <span style={`font:600 13px/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:${tk.nameColor};min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis`}>{tk.name}</span>
               {tk.badge && <span style="flex:none;white-space:nowrap"><Badge tone={tk.badgeTone}>{tk.badge}</Badge></span>}
             </div>
-            <div style="display:flex;flex-direction:column;gap:6px"><span style={`font:500 clamp(36px,3.4vw,48px)/1 var(--font-mono);letter-spacing:-0.02em;color:${tk.priceColor};overflow-wrap:anywhere`}>{tk.price}</span><span style="font:400 15px/1.4 var(--font-body);color:var(--ink-2)">{tk.window}</span></div>
+            <div style="display:flex;flex-direction:column;gap:6px"><div class="mm-price" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px"><span class="mm-price-amount" style={`font:500 clamp(36px,3.4vw,48px)/1 var(--font-mono);letter-spacing:-0.02em;color:${tk.priceColor};white-space:nowrap`}>{tk.price.amount}</span><span class="mm-price-tax" style={`font:600 13px/1.2 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:${tk.nameColor};white-space:nowrap`}>{tk.price.tax}</span></div><span style="font:400 15px/1.4 var(--font-body);color:var(--ink-2)">{tk.window}</span></div>
           </div>
         </FoldedCard>
         </div>
