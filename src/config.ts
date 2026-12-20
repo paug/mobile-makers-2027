@@ -1,5 +1,8 @@
 // Site-wide switches and links. Replaces the design prototype's editable props.
-export const CONTACT = 'mailto:contact@mobilemakers.fr';
+// Canonical site origin. Components read Astro.site (set from this in astro.config.mjs).
+export const SITE_URL = 'https://mobilemakers.fr';
+export const CONTACT_EMAIL = 'contact@mobilemakers.fr';
+export const CONTACT = 'mailto:' + CONTACT_EMAIL;
 
 export const STATES = {
   showAgenda: false,
@@ -14,9 +17,9 @@ export const STATES = {
 
 export const LINKS = {
   // Short links on the site domain, redirected by Firebase Hosting to the ticketing, CFP and sponsor deck
-  ticketUrl: 'https://mobilemakers.fr/tickets',
-  cfpUrl: 'https://mobilemakers.fr/cfp',
-  sponsorUrl: 'https://mobilemakers.fr/sponsor-deck',
+  ticketUrl: SITE_URL + '/tickets',
+  cfpUrl: SITE_URL + '/cfp',
+  sponsorUrl: SITE_URL + '/sponsor-deck',
   // Direct links, for buttons that should skip the redirect
   billetwebUrl: 'https://www.billetweb.fr/mobile-makers-2027',
   conferenceHallUrl: 'https://conference-hall.io/mobile-makers-2027',

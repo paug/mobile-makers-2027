@@ -13,7 +13,7 @@ interface Props {
   ogType?: 'website' | 'article'; publishedTime?: Date; ogImage?: string; ogImageAlt?: string; noindex?: boolean;
 }
 const { m, title, description, ogType = 'website', publishedTime, noindex = false } = Astro.props;
-const site = (Astro.site ?? new URL('https://mobilemakers.fr')).origin;
+const site = Astro.site!.origin;
 const abs = (path: string) => site + path;
 const canonical = abs(Astro.url.pathname);
 const ogImage = abs(Astro.props.ogImage ?? '/assets/og/cover.png');

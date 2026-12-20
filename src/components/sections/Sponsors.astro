@@ -1,6 +1,7 @@
 ---
 import Button from '../ds/Button.astro';
 import SectionHead from './SectionHead.astro';
+import { CONTACT, CONTACT_EMAIL } from '../../config';
 import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
@@ -53,7 +54,7 @@ const { t } = m;
     </div>
     <div style="margin-top:40px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
       <Button href={m.L.sponsorUrl} target="_blank" size="lg" iconRight="external-link">{t.ctaSponsor}</Button>
-      <a href="mailto:contact@mobilemakers.fr" class="mm-mail">contact@mobilemakers.fr</a>
+      <a href={CONTACT} class="mm-mail">{CONTACT_EMAIL}</a>
     </div>
   </div>
 </section>

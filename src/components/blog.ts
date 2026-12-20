@@ -17,7 +17,7 @@ export async function getPosts(lang: Lang) {
 // RSS 2.0 feed of one language, served at /rss.xml (fr) and /en/rss.xml (en).
 const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export async function rssResponse(lang: Lang, site: URL | undefined) {
-  const origin = (site ?? new URL('https://mobilemakers.fr')).origin;
+  const origin = site!.origin;
   const posts = await getPosts(lang);
   const meta = lang === 'fr'
     ? { title: 'Blog Mobile Makers', description: "Les actualités de Mobile Makers 2027, la conférence Android et Flutter à Paris." }

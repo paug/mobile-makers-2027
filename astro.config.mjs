@@ -2,8 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { LEGAL_PAGES } from './src/i18n/model.ts';
+import { SITE_URL } from './src/config.ts';
 
-const site = 'https://mobilemakers.fr';
+const site = SITE_URL;
 
 // The legal pages have a different slug per language, so the sitemap integration cannot pair them
 // by prefix the way it pairs / and /en/. This maps each legal URL to its fr/en alternates.

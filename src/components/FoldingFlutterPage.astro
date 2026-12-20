@@ -32,7 +32,7 @@ const C = {
       <p style="margin:0;font:400 19px/1.5 var(--font-body);color:var(--ink-2);text-wrap:pretty;white-space:pre-line">{C.description}</p>
       <div style="display:flex;flex-direction:column;gap:12px;padding-top:4px;align-items:flex-start">
         <Button href="https://www.youtube.com/watch?v=wfPJ4jl9DPw" target="_blank" icon="youtube" iconRight="arrow-right" size="lg">{C.watch}</Button>
-        <Button href="https://www.billetweb.fr/mobile-makers-2027" target="_blank" variant="secondary" icon="ticket">{C.tickets}</Button>
+        <Button href={m.L.billetwebUrl} target="_blank" variant="secondary" icon="ticket">{C.tickets}</Button>
         <Button href="https://conference-hall.io/mobile-makers-2027" target="_blank" variant="secondary" icon="mic">{C.cfp}</Button>
       </div>
     </div>

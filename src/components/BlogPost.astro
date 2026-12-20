@@ -4,6 +4,7 @@ import { getEntry, render } from 'astro:content';
 import { buildModel } from '../i18n/model';
 import type { Lang } from '../i18n/copy';
 import Layout from './Layout.astro';
+import { organizationRefJsonLd } from '../seo';
 import { blogHome, formatDate, postHref, postSlug, type Post } from './blog';
 
 interface Props { lang: Lang; post: Post }
@@ -17,8 +18,8 @@ const { Content } = await render(post);
 const back = lang === 'fr' ? '← Tous les articles' : '← All posts';
 
 // BlogPosting structured data. The organization is repeated inline: Google does not resolve @id across pages.
-const site = 'https://mobilemakers.fr';
-const org = { '@type': 'Organization', '@id': site + '/#organization', name: 'Paris Android User Group (PAUG)', url: site, logo: site + '/icon-512.png' };
+const site = Astro.site!.origin;
+const org = organizationRefJsonLd(site);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',

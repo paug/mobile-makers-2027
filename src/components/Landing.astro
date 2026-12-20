@@ -2,6 +2,7 @@
 import { buildModel } from '../i18n/model';
 import type { Lang } from '../i18n/copy';
 import Layout from './Layout.astro';
+import { EVENT_FACTS, eventLocationJsonLd, organizationId, organizationJsonLd } from '../seo';
 import Hero from './sections/Hero.astro';
 import WhyVenue from './sections/WhyVenue.astro';
 import Agenda from './sections/Agenda.astro';
@@ -23,24 +24,14 @@ const meta = {
 
 // schema.org graph: the Event, its organizer and the website. Kept in sync with the visible content
 // (offers follow ticketPhase, performers appear once the speakers are announced).
-const site = 'https://mobilemakers.fr';
+const site = Astro.site!.origin;
 const availability: Record<string, string> = { available: 'https://schema.org/InStock', soon: 'https://schema.org/PreOrder', ended: 'https://schema.org/SoldOut' };
-const orgId = site + '/#organization';
-const sameAs = [m.L.linkedinUrl, m.L.xUrl, m.L.bskyUrl, m.L.youtubeUrl].filter(Boolean);
+const orgId = organizationId(site);
 const performers = m.speakersAnnounced ? m.speakers.map((s) => ({ '@type': 'Person', name: s.name })) : [];
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': orgId,
-      name: 'Paris Android User Group (PAUG)',
-      alternateName: 'PAUG',
-      url: site,
-      logo: site + '/icon-512.png',
-      email: 'contact@mobilemakers.fr',
-      ...(sameAs.length && { sameAs }),
-    },
+    organizationJsonLd(site),
     {
       '@type': 'WebSite',
       '@id': site + '/#website',
@@ -52,24 +43,18 @@ const jsonLd = {
     {
       '@type': 'Event',
       '@id': site + '/#event',
-      name: 'Mobile Makers 2027',
-      // Formerly Android Makers: the blog post announcing the new format explains the change.
-      alternateName: 'Android Makers 2027',
+      name: EVENT_FACTS.name,
+      alternateName: EVENT_FACTS.alternateName,
       description: meta.description,
-      startDate: '2027-04-30T08:30:00+02:00',
-      endDate: '2027-04-30T20:00:00+02:00',
+      startDate: EVENT_FACTS.startDate,
+      endDate: EVENT_FACTS.endDate,
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       inLanguage: ['fr', 'en'],
       url: site + m.home,
       // Google picks the best fit among several aspect ratios (cover 1.9:1, venue photo 4:3, square logo).
       image: [site + '/assets/og/cover.png', site + '/assets/venue/facade.webp', site + '/icon-512.png'],
-      location: {
-        '@type': 'Place',
-        name: 'UGC Ciné Cité Bercy',
-        address: { '@type': 'PostalAddress', streetAddress: '2 Cour Saint-Émilion', postalCode: '75012', addressLocality: 'Paris', addressCountry: 'FR' },
-        geo: { '@type': 'GeoCoordinates', latitude: 48.8335, longitude: 2.3862 },
-      },
+      location: eventLocationJsonLd(),
       organizer: { '@id': orgId },
       ...(performers.length && { performer: performers }),
       offers: m.tickets.map((tk, i) => ({
