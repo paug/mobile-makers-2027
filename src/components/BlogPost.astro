@@ -7,6 +7,7 @@ import Layout from './Layout.astro';
 import Button from './ds/Button.astro';
 import FoldedCard from './ds/FoldedCard.astro';
 import Icon from './ds/Icon.astro';
+import BlogCover from './BlogCover.astro';
 import { EVENT_FACTS, organizationRefJsonLd } from '../seo';
 import { blogHome, formatDate, postHref, postSlug, readingMinutes, type Post } from './blog';
 
@@ -53,6 +54,12 @@ const jsonLd = {
       {post.data.subtitle && <p class="mm-post__sub">{post.data.subtitle}</p>}
       <p class="mm-post__meta"><time datetime={day}>{formatDate(lang, post.data.date)}</time><span aria-hidden="true">·</span><span>{C.by}</span><span aria-hidden="true">·</span><span>{C.minutes(readingMinutes(post))}</span></p>
     </header>
+    {post.data.cover && (
+      <figure class="mm-post__cover">
+        <BlogCover src={post.data.cover} alt={post.data.coverAlt ?? ''} sizes="(min-width: 768px) 720px, 100vw" eager />
+        {post.data.coverCaption && <figcaption>{post.data.coverCaption}</figcaption>}
+      </figure>
+    )}
     <div class="mm-prose mm-post__body">
       <Content />
     </div>

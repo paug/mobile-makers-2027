@@ -4,6 +4,7 @@ import { buildModel } from '../i18n/model';
 import type { Lang } from '../i18n/copy';
 import Layout from './Layout.astro';
 import FoldedCard from './ds/FoldedCard.astro';
+import BlogCover from './BlogCover.astro';
 import { blogHome, formatDate, getPosts, postHref, postSlug, readingMinutes, type Post } from './blog';
 
 interface Props { lang: Lang }
@@ -26,13 +27,14 @@ const day = (p: Post) => p.data.date.toISOString().slice(0, 10);
       <a class="mm-blog__rss" href={C.rssHref}>{C.rss}</a>
     </header>
     {featured && (
-      <FoldedCard class="mm-postcard mm-postcard--featured" foldSize={48}>
-        <div class="mm-postcard__main">
+      <FoldedCard class:list={['mm-postcard', 'mm-postcard--featured', featured.data.cover && 'mm-postcard--cover']} foldSize={48}>
+        {featured.data.cover && <div class="mm-postcard__media"><BlogCover src={featured.data.cover} alt={featured.data.coverAlt ?? ''} sizes="(min-width: 1024px) 680px, 100vw" eager /></div>}
+        <div class="mm-postcard__text">
           <p class="mm-postcard__meta"><time datetime={day(featured)}>{formatDate(lang, featured.data.date)}</time><span aria-hidden="true">·</span><span>{C.minutes(readingMinutes(featured))}</span></p>
           <h2 class="mm-postcard__title"><a class="mm-postcard__link" href={postHref(lang, postSlug(featured))}>{featured.data.title}</a></h2>
           {featured.data.subtitle && <p class="mm-postcard__sub">{featured.data.subtitle}</p>}
+          <p class="mm-postcard__desc">{featured.data.description}</p>
         </div>
-        <p class="mm-postcard__desc">{featured.data.description}</p>
       </FoldedCard>
     )}
     {older.length > 0 && (
@@ -40,9 +42,12 @@ const day = (p: Post) => p.data.date.toISOString().slice(0, 10);
         {older.map((p) => (
           <li>
             <FoldedCard class="mm-postcard" foldSize={32}>
+              {p.data.cover && <div class="mm-postcard__media"><BlogCover src={p.data.cover} alt={p.data.coverAlt ?? ''} sizes="(min-width: 768px) 380px, 100vw" /></div>}
+              <div class="mm-postcard__text">
               <p class="mm-postcard__meta"><time datetime={day(p)}>{formatDate(lang, p.data.date)}</time><span aria-hidden="true">·</span><span>{C.minutes(readingMinutes(p))}</span></p>
               <h2 class="mm-postcard__title"><a class="mm-postcard__link" href={postHref(lang, postSlug(p))}>{p.data.title}</a></h2>
               <p class="mm-postcard__desc">{p.data.description}</p>
+              </div>
             </FoldedCard>
           </li>
         ))}
