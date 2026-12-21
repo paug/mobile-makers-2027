@@ -1,4 +1,4 @@
-FoldedCard is the "page-ear" card: the top-right corner is cut on the diagonal and a real flap (lit-to-shade gradient) rests over a blurred cast shadow, so the corner reads as paper actually folded back. The ear grows on hover / focus-within (56 → 72px by default) while the sheet lifts 2px. Use it where the fold is the hero of the card (featured content, tickets, hero tiles); FoldedCard keeps the small 28px dog-ear for dense grids.
+FoldedCard is the "page-ear" card: the top-right corner is cut on the diagonal and a real flap (one flat tone, `--paper-2`, no gradient) rests over a blurred cast shadow, so the corner reads as paper actually folded back. The ear grows on hover / focus-within (56 → 72px by default) while the sheet lifts 2px. Use it where the fold is the hero of the card (featured content, tickets, hero tiles); FoldedCard keeps the small 28px dog-ear for dense grids.
 ```jsx
 <FoldedCard foldSize={56} onClick={open}>
   <FoldedCardMedia height={288}>
