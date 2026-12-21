@@ -1,5 +1,5 @@
 ---
-title: Android Makers is back in 2027, with a new twist!
+title: Android Makers is back in 2027, with a new twist
 description: Join us on April 30, 2027 at UGC Bercy in Paris for Mobile Makers, the new Android Makers, now teamed up with the Flutter meetup.
 date: 2026-09-30
 ---
@@ -32,7 +32,7 @@ Most of all, it's a chance to get together in person, meet actual humans, have f
 
 The whole team is made up of volunteers. This is the same team that has been running your mobile communities since 2011\. Every cent of revenue goes back into the event for the many years to come.
 
-## Help us make this anniversary edition one to remember\!
+## Help us make this anniversary edition one to remember
 
 We’re giving it all to make this event a success but we’re missing just one ingredient, that one ingredient is you:
 
@@ -47,4 +47,4 @@ The Mobile Makers team
 
 ---
 
-Follow us on [LinkedIn](https://www.linkedin.com/company/paris-android-user-group/), Bluesky and X. Questions? Email us at [contact@mobilemakers.fr](mailto:contact@mobilemakers.fr).
+Follow us on [LinkedIn](https://www.linkedin.com/company/paris-android-user-group/), [Bluesky](https://bsky.app/profile/androidmakers.bsky.social) and [X](https://x.com/AndroidMakersFR). Questions? Email us at [contact@mobilemakers.fr](mailto:contact@mobilemakers.fr).

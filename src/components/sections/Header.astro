@@ -5,6 +5,8 @@ import LangSwitch from '../LangSwitch.astro';
 import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
+// Blog is the only nav entry that is its own page, so it is the only one that can be the current page.
+const blogCurrent = Astro.url.pathname.startsWith(m.home + 'blog/') ? 'page' : undefined;
 ---
 <header data-header data-tone="inverse" class="st-1">
   <div class="mm-header-bar st-2">
@@ -14,7 +16,7 @@ const { t } = m;
     <nav aria-label="Sections" class="mm-desk-flex st-5">
       {m.navItems.map((n) => <a href={n.href} class="mm-navlink">{n.label}</a>)}
       <a href={m.legal.faq} class="mm-navlink">FAQ</a>
-      <a href={m.home + 'blog/'} class="mm-navlink">Blog</a>
+      <a href={m.home + 'blog/'} class="mm-navlink" aria-current={blogCurrent}>Blog</a>
     </nav>
     <div class="mm-desk-flex st-6">
       <LangSwitch lang={m.lang} hrefs={m.langHrefs} />
@@ -30,7 +32,7 @@ const { t } = m;
   <nav id="mobile-menu" aria-label={t.menuNav} hidden class="mm-mobile-only st-8">
     {m.navItems.map((n) => <a href={n.href} data-menu-close class="mm-navlink-mobile">{n.label}</a>)}
     <a href={m.legal.faq} data-menu-close class="mm-navlink-mobile">FAQ</a>
-    <a href={m.home + 'blog/'} data-menu-close class="mm-navlink-mobile">Blog</a>
+    <a href={m.home + 'blog/'} data-menu-close class="mm-navlink-mobile" aria-current={blogCurrent}>Blog</a>
     <div class="st-9"><Button href={m.L.billetwebUrl} target="_blank" fullWidth iconRight="external-link" data-menu-close>{t.navCta}</Button></div>
   </nav>
 </header>
@@ -38,8 +40,10 @@ const { t } = m;
 <style>
   .mm-navlink { font: 500 15px/1 var(--font-display); color: var(--paper-3); text-decoration: none; padding: 0 12px; height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
   .mm-navlink:hover { color: var(--paper-0); background: var(--graphite-light); }
+  .mm-navlink[aria-current="page"] { color: var(--paper-0); box-shadow: inset 0 -2px 0 var(--red); }
   .mm-navlink-mobile { font: 500 20px/1 var(--font-display); color: var(--paper-1); text-decoration: none; height: 52px; display: flex; align-items: center; padding: 0 8px; border-bottom: 1px solid rgba(255,255,255,.1); }
   .mm-navlink-mobile:hover { color: var(--paper-1); background: var(--graphite-light); }
+  .mm-navlink-mobile[aria-current="page"] { color: var(--paper-0); box-shadow: inset 3px 0 0 var(--red); padding-left: 12px; }
   #mobile-menu:not([hidden]) { display: flex; }
   .mm-header-bar { height: 72px; }
   @media (max-width: 1179.98px) { .mm-header-bar { height: 60px; } }

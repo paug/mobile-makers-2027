@@ -1,43 +1,52 @@
 ---
-// Blog home: list of posts in one language, newest first.
+// Blog home: list of posts in one language, newest first. The newest post is a wide folded card, older ones a grid below it.
 import { buildModel } from '../i18n/model';
 import type { Lang } from '../i18n/copy';
 import Layout from './Layout.astro';
-import { blogHome, formatDate, getPosts, postHref, postSlug } from './blog';
+import FoldedCard from './ds/FoldedCard.astro';
+import { blogHome, formatDate, getPosts, postHref, postSlug, readingMinutes, type Post } from './blog';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const m = await buildModel(lang, { fr: blogHome('fr'), en: blogHome('en') });
 const posts = await getPosts(lang);
+const [featured, ...older] = posts;
 const C = {
-  fr: { title: 'Blog', description: "Les actualités de Mobile Makers 2027 : annonces, programme, coulisses de l'organisation.", eyebrow: 'Actualités', read: "Lire l'article" },
-  en: { title: 'Blog', description: 'Mobile Makers 2027 news: announcements, schedule and behind the scenes.', eyebrow: 'News', read: 'Read the post' },
+  fr: { title: 'Le journal de Mobile Makers', description: "Les actualités de Mobile Makers 2027 : annonces, programme, coulisses de l'organisation.", rss: 'Suivre le flux RSS', rssHref: '/rss.xml', minutes: (n: number) => `${n} min de lecture` },
+  en: { title: 'The Mobile Makers journal', description: 'Mobile Makers 2027 news: announcements, schedule and behind the scenes.', rss: 'Follow the RSS feed', rssHref: '/en/rss.xml', minutes: (n: number) => `${n} min read` },
 }[lang];
+const day = (p: Post) => p.data.date.toISOString().slice(0, 10);
 ---
-<Layout m={m} title={`${C.title} · Mobile Makers 2027`} description={C.description}>
-  <section class="mm-wrap" style="padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(48px,6vw,80px)">
-    <div style="display:flex;flex-direction:column;gap:12px;max-width:720px;margin-bottom:40px">
-      <div class="mm-eyebrow">{C.eyebrow}</div>
-      <h1 class="mm-h2" style="margin:0;color:var(--ink-1);font-size:clamp(36px,5vw,64px);font-weight:600">{C.title}</h1>
-      <p style="margin:0;font:400 19px/1.5 var(--font-body);color:var(--ink-2);text-wrap:pretty">{C.description}</p>
-    </div>
-    <ul style="list-style:none;margin:0;padding:0;display:grid;gap:16px;max-width:720px">
-      {posts.map((p) => (
-        <li>
-          <a class="mm-postlink" href={postHref(lang, postSlug(p))}>
-            <time datetime={p.data.date.toISOString().slice(0, 10)} style="font:500 14px/1.4 var(--font-mono);color:var(--ink-3)">{formatDate(lang, p.data.date)}</time>
-            <h2 style="margin:0;font:600 26px/1.15 var(--font-display);letter-spacing:-0.01em;color:var(--ink-1);text-wrap:balance">{p.data.title}</h2>
-            <p style="margin:0;font:400 17px/1.5 var(--font-body);color:var(--ink-2);text-wrap:pretty">{p.data.description}</p>
-            <span class="mm-postlink__more">{C.read} →</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+<Layout m={m} title={`Blog · Mobile Makers 2027`} description={C.description}>
+  <section class="mm-wrap mm-blog">
+    <header class="mm-blog__head">
+      <p class="mm-eyebrow">Blog</p>
+      <h1 class="mm-h2 mm-blog__title">{C.title}</h1>
+      <p class="mm-blog__intro">{C.description}</p>
+      <a class="mm-blog__rss" href={C.rssHref}>{C.rss}</a>
+    </header>
+    {featured && (
+      <FoldedCard class="mm-postcard mm-postcard--featured" foldSize={48}>
+        <div class="mm-postcard__main">
+          <p class="mm-postcard__meta"><time datetime={day(featured)}>{formatDate(lang, featured.data.date)}</time><span aria-hidden="true">·</span><span>{C.minutes(readingMinutes(featured))}</span></p>
+          <h2 class="mm-postcard__title"><a class="mm-postcard__link" href={postHref(lang, postSlug(featured))}>{featured.data.title}</a></h2>
+          {featured.data.subtitle && <p class="mm-postcard__sub">{featured.data.subtitle}</p>}
+        </div>
+        <p class="mm-postcard__desc">{featured.data.description}</p>
+      </FoldedCard>
+    )}
+    {older.length > 0 && (
+      <ul class="mm-blog__list">
+        {older.map((p) => (
+          <li>
+            <FoldedCard class="mm-postcard" foldSize={32}>
+              <p class="mm-postcard__meta"><time datetime={day(p)}>{formatDate(lang, p.data.date)}</time><span aria-hidden="true">·</span><span>{C.minutes(readingMinutes(p))}</span></p>
+              <h2 class="mm-postcard__title"><a class="mm-postcard__link" href={postHref(lang, postSlug(p))}>{p.data.title}</a></h2>
+              <p class="mm-postcard__desc">{p.data.description}</p>
+            </FoldedCard>
+          </li>
+        ))}
+      </ul>
+    )}
   </section>
 </Layout>
-
-<style>
-  .mm-postlink { display: flex; flex-direction: column; gap: 10px; padding: 24px; background: var(--surface-container-low); text-decoration: none; box-shadow: inset 0 0 0 1px var(--border-subtle); }
-  .mm-postlink:hover { background: var(--paper-2); }
-  .mm-postlink__more { font: 600 15px/1.4 var(--font-display); color: var(--cyan-ink); }
-</style>
