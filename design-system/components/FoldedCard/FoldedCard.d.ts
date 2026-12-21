@@ -14,7 +14,7 @@ export interface FoldedCardProps extends React.HTMLAttributes<HTMLElement> {
   interactive?: boolean;
   children?: React.ReactNode;
 }
-/** Card with a real page-ear on the top-right corner: diagonal cut, blurred cast shadow under the flap, lit-to-shade flap that grows on hover. Compose with FoldedCardMedia / Image / Overlay / InsetLabel / Pin / Content / Footer / Action. */
+/** Card with a real page-ear on the top-right corner: diagonal cut, blurred cast shadow under the flap, flat flap (no gradient) that grows on hover. Compose with FoldedCardMedia / Image / Overlay / InsetLabel / Pin / Content / Footer / Action. */
 export declare function FoldedCard(props: FoldedCardProps): JSX.Element;
 export interface FoldedCardMediaProps { ratio?: string; height?: number | string; children?: React.ReactNode; style?: React.CSSProperties; }
 /** Media slot: aspect ratio (default 4 / 3) or fixed height; zooms 4% on hover. */

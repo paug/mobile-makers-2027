@@ -65,7 +65,7 @@
 @media (pointer: coarse) { .mm-tab { height: 44px; } }
 .mm-tab[aria-selected="true"], .mm-tab[aria-current="page"] { background: var(--paper-0); color: var(--ink-1); box-shadow: var(--shadow-fold-sm); }
 
-/* FoldedCard: sheet cut on the diagonal, a blurred cast shadow under a lit-to-shade flap, fold grows on hover */
+/* FoldedCard: sheet cut on the diagonal, a blurred cast shadow under a flat flap (no gradient), fold grows on hover */
 @property --mm-fold-now { syntax: '<length>'; inherits: true; initial-value: 56px; }
 .mm-folded {
   --mm-fold-now: var(--mm-fold); --mm-folded-bg: var(--paper-0);
@@ -91,9 +91,9 @@
 .mm-folded__cast { z-index: 1; background: rgba(40,40,40,.3); filter: blur(5px); transform: translate(-3px, 4px) scale(1.04); transform-origin: 0 0; opacity: .9; }
 .mm-folded__flap {
   z-index: 2; border-bottom-left-radius: 2px; box-shadow: inset 1px -1px 0 rgba(255,255,255,.35);
-  background: linear-gradient(135deg, #fff 0%, var(--paper-0) 55%, #C4C4BE 100%);
+  background: var(--paper-2);
 }
-.mm-folded--inverse .mm-folded__flap { background: linear-gradient(135deg, rgba(255,255,255,.34) 0%, var(--graphite) 55%, #0C0C0C 100%); }
+.mm-folded--inverse .mm-folded__flap { background: var(--graphite-light); }
 .mm-folded__media { position: relative; overflow: hidden; flex: none; background: var(--paper-2); }
 .mm-folded__media-inner { position: absolute; inset: 0; transition: transform var(--dur-spatial) var(--ease-spring-soft); }
 .mm-folded:hover .mm-folded__media-inner, .mm-folded:focus-within .mm-folded__media-inner { transform: scale(1.04); }

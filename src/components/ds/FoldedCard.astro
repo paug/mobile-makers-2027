@@ -1,6 +1,6 @@
 ---
 // FoldedCard: the card whose top-right corner is a real page-ear. The sheet is cut on the diagonal, the shadow rides on a
-// drop-shadow of the wrapper, a blurred cast shadow sits under the flap and the flap itself is a lit-to-shade gradient.
+// drop-shadow of the wrapper, a blurred cast shadow sits under the flap and the flap itself is one flat tone (paper-2, graphite-light on inverse), no gradient.
 // The fold grows on hover / focus-within and the sheet lifts 2px.
 interface Props { tone?: 'paper' | 'inverse'; foldSize?: number; hoverFoldSize?: number; class?: string; style?: string; label?: string }
 const { tone = 'paper', foldSize = 56, hoverFoldSize, class: cls, style = '', label } = Astro.props;

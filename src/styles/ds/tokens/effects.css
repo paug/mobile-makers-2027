@@ -1,12 +1,12 @@
 :root{
 /* Modern origami: soft paper, sharp rectangles, layered soft shadows; folds are drawn with light/shade facets, not hard outlines. Cards carry a dog-ear: the top-right corner folded back. Buttons are plain sharp rectangles. */
 --radius-none:0;--radius-xs:4px;--radius-sm:8px;--radius-md:12px;--radius-lg:20px;--radius-xl:28px;--radius-2xl:36px;--radius-pill:999px;
-/* Dog-ear (cards): the corner is cut away and the flap below the crease shows the back of the sheet. */
+/* Dog-ear (cards): the corner is cut away and the flap below the crease shows the back of the sheet as one flat tone (no gradient). */
 --fold-corner:14px;
 --fold-corner-clip:polygon(0 0,100% 100%,0 100%);/* @kind other */
---fold-corner-face:linear-gradient(225deg,transparent 0 50%,rgba(40,40,40,.55) 50% calc(50% + 2px),rgba(255,255,255,.98) calc(50% + 2px),rgba(255,255,255,.7) 75%,rgba(255,255,255,.5));/* @kind other */
---fold-corner-face-paper:linear-gradient(225deg,transparent 0 50%,rgba(40,40,40,.45) 50% calc(50% + 2px),var(--paper-2) calc(50% + 2px),var(--paper-3) 72%,#C4C4BE);/* @kind other */
---fold-corner-face-dark:linear-gradient(225deg,transparent 0 50%,rgba(0,0,0,.7) 50% calc(50% + 2px),rgba(255,255,255,.38) calc(50% + 2px),rgba(255,255,255,.14));/* @kind other */
+--fold-corner-face:linear-gradient(225deg,transparent 0 50%,rgba(40,40,40,.55) 50% calc(50% + 2px),rgba(255,255,255,.9) calc(50% + 2px));/* @kind other */
+--fold-corner-face-paper:linear-gradient(225deg,transparent 0 50%,rgba(40,40,40,.45) 50% calc(50% + 2px),var(--paper-2) calc(50% + 2px));/* @kind other */
+--fold-corner-face-dark:linear-gradient(225deg,transparent 0 50%,rgba(0,0,0,.7) 50% calc(50% + 2px),rgba(255,255,255,.24) calc(50% + 2px));/* @kind other */
 /* Crease: a 2px fold seam (shadow face over lit face) that replaces hairlines between rows and sections. */
 --crease-line:linear-gradient(to bottom,rgba(40,40,40,.16) 0 1px,rgba(255,255,255,.9) 1px);/* @kind other */
 --border-w:1px;--border-w-strong:1.5px;
