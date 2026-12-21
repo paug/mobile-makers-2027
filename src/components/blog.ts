@@ -33,5 +33,8 @@ export async function rssResponse(lang: Lang, site: URL | undefined) {
   return new Response(body, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } });
 }
 
+// Reading time in minutes at 220 words a minute, at least 1.
+export const readingMinutes = (post: Post) => Math.max(1, Math.round((post.body ?? '').split(/\s+/).filter(Boolean).length / 220));
+
 export const formatDate = (lang: Lang, date: Date) =>
   new Intl.DateTimeFormat(lang === 'fr' ? 'fr-FR' : 'en-US', { dateStyle: 'long', timeZone: 'Europe/Paris' }).format(date);

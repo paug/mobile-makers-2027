@@ -206,6 +206,68 @@
 .mm-prose hr { margin: 32px 0; height: 2px; border: 0; background: var(--crease-line); }
 .mm-prose .mm-callout { background: var(--surface-container-low); padding: 20px 24px; margin: 0 0 24px; }
 
+/* Blog: list (folded post cards) and post page (text column, ticket stub aside) */
+.mm-blog { padding-top: clamp(48px,6vw,80px); padding-bottom: clamp(64px,8vw,96px); }
+.mm-blog__head { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 720px; margin-bottom: 48px; }
+.mm-blog__head .mm-eyebrow { margin: 0; }
+.mm-blog__title, .mm-post__title { margin: 0; color: var(--ink-1); font-size: clamp(36px,5vw,64px); font-weight: 600; }
+.mm-blog__intro { margin: 0; font: 400 19px/1.5 var(--font-body); color: var(--ink-2); text-wrap: pretty; }
+.mm-blog__rss { font: 500 15px/1.4 var(--font-ui); color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.mm-blog__rss:hover { color: var(--ink-1); }
+.mm-blog__list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.mm-blog__list .mm-folded { height: 100%; }
+
+.mm-postcard .mm-folded__sheet { gap: 12px; padding: 24px; }
+.mm-postcard__meta, .mm-post__meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; font: 500 14px/1.4 var(--font-mono); color: var(--ink-3); }
+.mm-postcard__title { margin: 0; padding-right: 24px; font: 600 26px/1.15 var(--font-display); letter-spacing: -0.01em; color: var(--ink-1); text-wrap: balance; }
+.mm-postcard__link { color: inherit; text-decoration: none; }
+/* The whole card is the link: the title's link stretches over the sheet */
+.mm-postcard__link::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+.mm-postcard__link:hover, .mm-postcard__link:focus-visible { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--red); }
+.mm-postcard__link:focus-visible { outline: none; }
+.mm-postcard:has(.mm-postcard__link:focus-visible) { outline: 2px solid var(--cyan-ink); outline-offset: 4px; }
+.mm-postcard__sub { margin: 0; font: 400 21px/1.3 var(--font-display); color: var(--ink-2); }
+.mm-postcard__desc { margin: 0; font: 400 17px/1.5 var(--font-body); color: var(--ink-2); text-wrap: pretty; }
+.mm-postcard--featured .mm-folded__sheet { gap: 24px; padding: clamp(24px,4vw,48px); }
+.mm-postcard--featured .mm-postcard__main { display: flex; flex-direction: column; gap: 12px; }
+.mm-postcard--featured .mm-postcard__title { padding-right: 32px; font-size: clamp(30px,3.6vw,48px); line-height: 1.05; }
+.mm-postcard--featured .mm-postcard__desc { font-size: 19px; max-width: 52ch; }
+@media (min-width: 1024px) {
+  .mm-postcard--featured .mm-folded__sheet { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 64px; align-items: end; min-height: 320px; }
+  .mm-postcard--featured .mm-postcard__main { align-self: stretch; justify-content: flex-end; }
+  .mm-postcard--featured .mm-postcard__meta { margin-bottom: auto; padding-bottom: 24px; }
+}
+
+.mm-post { display: grid; grid-template-columns: minmax(0,1fr); padding-top: clamp(48px,6vw,80px); padding-bottom: clamp(64px,8vw,96px); }
+.mm-post__head { display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin-bottom: 40px; }
+.mm-post__back { align-self: flex-start; text-decoration: none; }
+.mm-post__back:hover { color: var(--ink-1); }
+.mm-post__sub { margin: 0; font: 400 clamp(21px,2.2vw,26px)/1.3 var(--font-display); color: var(--ink-2); text-wrap: balance; }
+.mm-post__meta { margin-top: 8px; }
+.mm-post__aside { margin-top: 32px; }
+.mm-post__end { max-width: 720px; margin-top: 40px; }
+.mm-post__endlink { display: inline-flex; align-items: center; gap: 8px; font: 600 16px/1.4 var(--font-ui); color: var(--ink-1); text-decoration: none; }
+.mm-post__endlink:hover { color: var(--link); }
+@media (min-width: 1024px) {
+  .mm-post { grid-template-columns: minmax(0,720px) minmax(280px,360px); grid-template-rows: auto auto 1fr; column-gap: 64px; justify-content: space-between; }
+  .mm-post__head, .mm-post__body, .mm-post__end { grid-column: 1; }
+  .mm-post__aside { grid-column: 2; grid-row: 1 / 4; align-self: start; position: sticky; top: 104px; margin-top: 8px; }
+}
+
+/* Ticket stub: the event facts above a perforated tear line, the ticket button below it */
+.mm-ticket .mm-folded__sheet { padding: 0; }
+.mm-ticket__info { display: flex; flex-direction: column; gap: 8px; padding: 24px 48px 24px 24px; }
+.mm-ticket__name { margin: 0; font: 500 14px/1.4 var(--font-mono); color: var(--ink-3); }
+.mm-ticket__date { margin: 0; font: 600 32px/1.05 var(--font-display); letter-spacing: -0.01em; color: var(--ink-1); }
+.mm-ticket__venue { margin: 0; display: flex; align-items: center; gap: 8px; font: 400 17px/1.4 var(--font-body); color: var(--ink-2); }
+.mm-ticket__venue .mm-icon { color: var(--ink-3); }
+.mm-ticket__stub { position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px; border-top: 1px dashed rgba(40,40,40,.24); }
+.mm-ticket__stub::before, .mm-ticket__stub::after { content: ""; position: absolute; top: -9px; width: 16px; height: 16px; border-radius: 50%; background: var(--surface-page); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.mm-ticket__stub::before { left: -8px; }
+.mm-ticket__stub::after { right: -8px; }
+.mm-ticket__link { font: 500 15px/1.4 var(--font-ui); color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.mm-ticket__link:hover { color: var(--ink-1); }
+
 /* Reveal on scroll (class added by src/scripts/reveal.ts, so content stays visible without JS) */
 .rv { opacity:0; transform:translateY(34px); transition:opacity .55s var(--ease-emphasized), transform .75s var(--ease-spring-soft); }
 .rv.is-in { opacity:1; transform:none; }
