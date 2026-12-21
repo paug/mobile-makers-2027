@@ -3,6 +3,9 @@ title: Android Makers revient en 2027
 subtitle: Avec une nouvelle formule
 description: Rendez-vous le 30 avril 2027 à l'UGC Bercy à Paris pour Mobile Makers, la nouvelle formule d'Android Makers avec le meetup Flutter.
 date: 2026-09-30
+cover: /assets/venue/salle.webp
+coverAlt: Une grande salle de l'UGC Ciné Cité Bercy, rangées de fauteuils orange face à l'écran
+coverCaption: L'une des grandes salles de l'UGC Ciné Cité Bercy, où aura lieu Mobile Makers 2027
 ---
 Ça nous a demandé énormément de boulot, mais ça y est, on peut enfin vous l’annoncer \! Android Makers revient le **30 avril 2027 à l’UGC Bercy, à Paris,** avec une nouvelle formule \!
 

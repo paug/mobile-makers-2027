@@ -217,7 +217,13 @@
 .mm-blog__list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 .mm-blog__list .mm-folded { height: 100%; }
 
-.mm-postcard .mm-folded__sheet { gap: 12px; padding: 24px; }
+.mm-postcard .mm-folded__sheet { padding: 0; }
+.mm-postcard__text { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+.mm-postcard__media { position: relative; overflow: hidden; aspect-ratio: 16 / 9; background: var(--paper-2); }
+.mm-cover { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mm-postcard__media .mm-cover { position: absolute; inset: 0; transition: transform var(--dur-spatial) var(--ease-spring-soft); }
+.mm-folded:hover .mm-postcard__media .mm-cover, .mm-folded:focus-within .mm-postcard__media .mm-cover { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .mm-postcard__media .mm-cover { transition: none; transform: none !important; } }
 .mm-postcard__meta, .mm-post__meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; font: 500 14px/1.4 var(--font-mono); color: var(--ink-3); }
 .mm-postcard__title { margin: 0; padding-right: 24px; font: 600 26px/1.15 var(--font-display); letter-spacing: -0.01em; color: var(--ink-1); text-wrap: balance; }
 .mm-postcard__link { color: inherit; text-decoration: none; }
@@ -228,14 +234,15 @@
 .mm-postcard:has(.mm-postcard__link:focus-visible) { outline: 2px solid var(--cyan-ink); outline-offset: 4px; }
 .mm-postcard__sub { margin: 0; font: 400 21px/1.3 var(--font-display); color: var(--ink-2); }
 .mm-postcard__desc { margin: 0; font: 400 17px/1.5 var(--font-body); color: var(--ink-2); text-wrap: pretty; }
-.mm-postcard--featured .mm-folded__sheet { gap: 24px; padding: clamp(24px,4vw,48px); }
-.mm-postcard--featured .mm-postcard__main { display: flex; flex-direction: column; gap: 12px; }
+.mm-postcard--featured .mm-postcard__text { padding: clamp(24px,4vw,48px); }
 .mm-postcard--featured .mm-postcard__title { padding-right: 32px; font-size: clamp(30px,3.6vw,48px); line-height: 1.05; }
-.mm-postcard--featured .mm-postcard__desc { font-size: 19px; max-width: 52ch; }
+.mm-postcard--featured .mm-postcard__desc { margin-top: 12px; font-size: 19px; max-width: 52ch; }
 @media (min-width: 1024px) {
-  .mm-postcard--featured .mm-folded__sheet { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: 64px; align-items: end; min-height: 320px; }
-  .mm-postcard--featured .mm-postcard__main { align-self: stretch; justify-content: flex-end; }
-  .mm-postcard--featured .mm-postcard__meta { margin-bottom: auto; padding-bottom: 24px; }
+  .mm-postcard--featured .mm-folded__sheet { min-height: 440px; }
+  .mm-postcard--cover .mm-folded__sheet { display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); }
+  .mm-postcard--cover .mm-postcard__media { aspect-ratio: auto; }
+  .mm-postcard--featured .mm-postcard__text { justify-content: flex-end; }
+  .mm-postcard--featured .mm-postcard__meta { margin-bottom: auto; padding-bottom: 24px; padding-right: 48px; }
 }
 
 .mm-post { display: grid; grid-template-columns: minmax(0,1fr); padding-top: clamp(48px,6vw,80px); padding-bottom: clamp(64px,8vw,96px); }
@@ -244,14 +251,17 @@
 .mm-post__back:hover { color: var(--ink-1); }
 .mm-post__sub { margin: 0; font: 400 clamp(21px,2.2vw,26px)/1.3 var(--font-display); color: var(--ink-2); text-wrap: balance; }
 .mm-post__meta { margin-top: 8px; }
+.mm-post__cover { max-width: 720px; margin: 0 0 40px; }
+.mm-post__cover .mm-cover { aspect-ratio: 16 / 9; height: auto; background: var(--paper-2); }
+.mm-post__cover figcaption { margin-top: 12px; font: 500 13px/1.4 var(--font-mono); color: var(--ink-3); }
 .mm-post__aside { margin-top: 32px; }
 .mm-post__end { max-width: 720px; margin-top: 40px; }
 .mm-post__endlink { display: inline-flex; align-items: center; gap: 8px; font: 600 16px/1.4 var(--font-ui); color: var(--ink-1); text-decoration: none; }
 .mm-post__endlink:hover { color: var(--link); }
 @media (min-width: 1024px) {
-  .mm-post { grid-template-columns: minmax(0,720px) minmax(280px,360px); grid-template-rows: auto auto 1fr; column-gap: 64px; justify-content: space-between; }
-  .mm-post__head, .mm-post__body, .mm-post__end { grid-column: 1; }
-  .mm-post__aside { grid-column: 2; grid-row: 1 / 4; align-self: start; position: sticky; top: 104px; margin-top: 8px; }
+  .mm-post { grid-template-columns: minmax(0,720px) minmax(280px,360px); grid-template-rows: auto auto auto 1fr; column-gap: 64px; justify-content: space-between; }
+  .mm-post__head, .mm-post__cover, .mm-post__body, .mm-post__end { grid-column: 1; }
+  .mm-post__aside { grid-column: 2; grid-row: 1 / 5; align-self: start; position: sticky; top: 104px; margin-top: 8px; }
 }
 
 /* Ticket stub: the event facts above a perforated tear line, the ticket button below it */
