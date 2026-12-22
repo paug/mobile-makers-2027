@@ -1,4 +1,4 @@
-Badge is a small mono-caps status pill (SOLD OUT, EARLY BIRD, NEW, LIVE), the only rounded element in the system.
+Badge is a small mono-caps status label (SOLD OUT, EARLY BIRD, NEW, LIVE), a sharp rectangle with no fold.
 ```jsx
 <Badge tone="accent">Early bird</Badge>
 <Badge tone="brand">Sold out</Badge>

@@ -3,4 +3,4 @@ IconButton is a square, icon-only action (close, menu, share, next/prev), same s
 <IconButton icon="x" label="Close" variant="ghost" />
 <IconButton icon="arrow-right" label="Next speaker" />
 ```
-Variants: secondary (default, paper), primary, inverse, ghost. Sizes sm 36 / md 44 / lg 56.
+Variants: secondary (default, paper), primary (brand red, like Button), inverse, ghost. Sizes sm 36 / md 44 / lg 56.

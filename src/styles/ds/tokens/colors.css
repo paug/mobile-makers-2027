@@ -2,7 +2,7 @@
 /* Paper (surfaces) */
 --paper-0:#FFFFFF;--paper-1:#F7F7F5;--paper-2:#ECECE9;--paper-3:#D9D9D4;
 /* Ink (text), the logo's near-black */
---ink-1:#282828;--ink-2:#454545;--ink-3:#737373;--ink-4:#A6A6A6;
+--ink-1:#282828;--ink-2:#454545;--ink-3:#6B6B6B;--ink-4:#A6A6A6;
 /* Brand hues, sampled from the Mobile Makers logo; each has a lit face (light), a base and a shadow face (dark) */
 --red:#E8402C;--red-light:#E85038;--red-dark:#B83020;--red-strong:#D83823;/* UI red, fills that carry white text (4.7:1) */          /* MOBILE, left wing of the M */
 --cyan:#20B8E8;--cyan-light:#6FD3F2;--cyan-dark:#1890B8;--cyan-ink:#0E6F91; /* cyan as text: links, eyebrows, focus ring (5.3:1 on paper-1); cyan-dark stays for marks */        /* MAKERS, right wing of the M */
@@ -17,7 +17,7 @@
 --surface-container-lowest:#FFFFFF;--surface-container-low:#EEF8FC;--surface-container:#E0F3FA;--surface-container-high:#CFECF7;--surface-container-highest:#BCE4F4;--surface-tint:rgba(32,184,232,.1);
 --on-hue:#282828;/* text on cyan and green fills */
 --text-body:var(--ink-1);--text-secondary:var(--ink-2);--text-muted:var(--ink-3);--text-inverse:var(--paper-1);--text-on-brand:#FFFFFF;--text-on-accent:var(--on-hue);
---border-default:var(--paper-3);--border-subtle:rgba(40,40,40,.1);--border-strong:var(--ink-1);
+--border-default:var(--paper-3);--border-control:#87877F;--border-subtle:rgba(40,40,40,.1);--border-strong:var(--ink-1);
 --focus-ring:var(--cyan-ink);
 --success:var(--green);--success-dark:var(--green-dark);--warning:var(--red-light);--warning-dark:var(--red);--danger:var(--red-strong);--danger-dark:var(--red-dark);--info:var(--cyan);--info-dark:var(--cyan-dark);
 --link:var(--cyan-ink);--link-hover:var(--ink-1);
