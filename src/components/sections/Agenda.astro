@@ -45,7 +45,7 @@ const tracks = [
                   <div class="mm-track st-16" data-unfold data-track-panel={tr.key} role="region" aria-labelledby={`tab-${tr.key}`}>
                     <div class="mm-label" style={`color:${tr.color}`}>{tr.label}</div>
                     {s[tr.key].map((tk) => (
-                      <FoldedCard foldSize={40}>
+                      <FoldedCard foldSize="sm">
                         <div class="st-17">
                           <div class="st-18"><span style={`font:600 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;background:${tr.tagBg};color:var(--ink-1)`}>{tk.track}</span><Badge>{tk.lang}</Badge><span class="st-19">{tk.dur}</span></div>
                           <h4 class="st-20">{tk.title}</h4>

@@ -1,12 +1,8 @@
 :root{
 /* Modern origami: soft paper, sharp rectangles, layered soft shadows; folds are drawn with light/shade facets, not hard outlines. Cards carry a dog-ear: the top-right corner folded back. Buttons are plain sharp rectangles. */
---radius-none:0;--radius-xs:4px;--radius-sm:8px;--radius-md:12px;--radius-lg:20px;--radius-xl:28px;--radius-2xl:36px;--radius-pill:999px;
-/* Dog-ear (cards): the corner is cut away and the flap below the crease shows the back of the sheet as one flat tone (no gradient). */
---fold-corner:14px;
---fold-corner-clip:polygon(0 0,100% 100%,0 100%);/* @kind other */
---fold-corner-face:linear-gradient(225deg,transparent 0 50%,rgba(40,40,40,.55) 50% calc(50% + 2px),rgba(255,255,255,.9) calc(50% + 2px));/* @kind other */
---fold-corner-face-paper:linear-gradient(225deg,transparent 0 50%,rgba(40,40,40,.45) 50% calc(50% + 2px),var(--paper-2) calc(50% + 2px));/* @kind other */
---fold-corner-face-dark:linear-gradient(225deg,transparent 0 50%,rgba(0,0,0,.7) 50% calc(50% + 2px),rgba(255,255,255,.24) calc(50% + 2px));/* @kind other */
+--radius-none:0;
+/* Fold scale: size of the folded corner of a card. The larger the fold, the more the content matters. */
+--fold-sm:28px;--fold-md:40px;--fold-lg:56px;--fold-xl:72px;
 /* Crease: a 2px fold seam (shadow face over lit face) that replaces hairlines between rows and sections. */
 --crease-line:linear-gradient(to bottom,rgba(40,40,40,.16) 0 1px,rgba(255,255,255,.9) 1px);/* @kind other */
 --border-w:1px;--border-w-strong:1.5px;
@@ -17,7 +13,7 @@
 --shadow-paper:0 1px 0 rgba(40,40,40,.04),0 8px 24px -12px rgba(40,40,40,.12);
 /* Facet clip-paths (fold shapes) */
 --clip-crane:polygon(0 100%,50% 0,100% 100%);/* @kind other */
---clip-fold-corner:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);/* @kind other */
+--clip-fold-corner:polygon(0 0,calc(100% - var(--fold-sm)) 0,100% var(--fold-sm),100% 100%,0 100%);/* @kind other */
 --clip-kite:polygon(50% 0,100% 40%,50% 100%,0 40%);/* @kind other */
 --clip-shard:polygon(0 0,100% 0,72% 100%,0 100%);/* @kind other */
 --clip-hexafold:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);/* @kind other */

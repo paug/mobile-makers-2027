@@ -10,7 +10,7 @@ const { name, role, company, topics = [], photo, hue = 'cyan' } = Astro.props;
 const H = ['cyan', 'red', 'green'].includes(hue) ? hue : 'cyan';
 const initials = name.split(' ').map((w) => w[0]).join('').slice(0, 2);
 ---
-<FoldedCard foldSize={40} label={name}>
+<FoldedCard foldSize="md" label={name}>
   <FoldedCardMedia ratio="1 / 1">
     <div aria-hidden="true" style={`position:absolute;inset:0;background:var(--${H})${photo ? '' : ';background-image:var(--fold-light)'}`}></div>
     {photo

@@ -1,12 +1,12 @@
 ---
 // FoldedCard: the card whose top-right corner is a real page-ear. The sheet is cut on the diagonal, the shadow rides on a
 // drop-shadow of the wrapper, a blurred cast shadow sits under the flap and the flap itself is one flat tone (paper-2, graphite-light on inverse), no gradient.
-// The fold grows on hover / focus-within and the sheet lifts 2px.
-interface Props { tone?: 'paper' | 'inverse'; foldSize?: number; hoverFoldSize?: number; class?: string; style?: string; label?: string }
-const { tone = 'paper', foldSize = 56, hoverFoldSize, class: cls, style = '', label } = Astro.props;
-const vars = `--mm-fold:${foldSize}px;--mm-fold-hover:${hoverFoldSize ?? foldSize + 16}px;${style}`;
+// foldSize is a step of the fold scale: sm lists and schedule, md cards, lg highlighted cards and tickets, xl the lead card of a page.
+// The fold grows one step on hover / focus-within (xl stays as it is) and the sheet lifts 2px.
+interface Props { tone?: 'paper' | 'inverse'; foldSize?: 'sm' | 'md' | 'lg' | 'xl'; class?: string; style?: string; label?: string }
+const { tone = 'paper', foldSize = 'lg', class: cls, style, label } = Astro.props;
 ---
-<div class:list={['mm-folded', tone === 'inverse' && 'mm-folded--inverse', cls]} style={vars}>
+<div class:list={['mm-folded', foldSize !== 'lg' && `mm-folded--${foldSize}`, tone === 'inverse' && 'mm-folded--inverse', cls]} style={style}>
   <article class="mm-folded__sheet" data-tone={tone} aria-label={label}><slot /></article>
   <span class="mm-folded__cast" aria-hidden="true"></span>
   <span class="mm-folded__flap" aria-hidden="true"></span>
