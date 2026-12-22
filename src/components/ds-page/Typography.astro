@@ -14,11 +14,10 @@ const by = (g: string) => s.tokenChecks.filter((c) => c.group === g);
 const fallback = (st: Record<string, string | number>, family: string) =>
   `${st.fontWeight} ${st.fontSize}/${st.lineHeight} var(--font-${st.family ?? family})`;
 const sources: Record<string, string> = {
-  Newsreader: 'https://fonts.google.com/specimen/Newsreader',
   'Geist Mono': 'https://vercel.com/font',
 };
 ---
-<Section id="typography" title="Typography" intro="Three families: Gill Sans for headlines and UI, Newsreader for running text, Geist Mono for eyebrows, times and prices.">
+<Section id="typography" title="Typography" intro="Two families: Gill Sans for headlines, UI and running text, Geist Mono for eyebrows, times and prices.">
   <Leads body={s.sections['VISUAL FOUNDATIONS']} keys={LEADS.typography} />
 
   <h3 class="ds-h3">Families</h3>

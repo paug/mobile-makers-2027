@@ -2,10 +2,10 @@ import * as React from 'react';
 export interface FoldedCardProps extends React.HTMLAttributes<HTMLElement> {
   /** paper (default) or inverse graphite sheet */
   tone?: 'paper' | 'inverse' | 'graphite';
-  /** Resting size of the page-ear, px. Default 56 */
-  foldSize?: number;
-  /** Ear size on hover / focus-within. Default foldSize + 16 */
-  hoverFoldSize?: number;
+  /** Step of the fold scale: sm 28, md 40, lg 56, xl 72. Default lg. A px number still works on older pages. */
+  foldSize?: 'sm' | 'md' | 'lg' | 'xl' | number;
+  /** Fold on hover / focus-within. Default: the next step up; xl stays as it is */
+  hoverFoldSize?: 'sm' | 'md' | 'lg' | 'xl' | number;
   /** Corner radius. Default 0 (brand rule: sharp paper); allowed for off-brand collateral */
   radius?: number;
   /** Passed to FoldedCardInsetLabel: 0 = sharp notch, px = smooth inverted corner */
