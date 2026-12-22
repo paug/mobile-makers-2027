@@ -20,7 +20,7 @@ const { t } = m;
     <div data-unfold style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px;padding-right:4px;padding-bottom:8px;align-items:stretch">
       {m.tickets.map((tk) => (
         <div class="tk-cell">
-        <FoldedCard foldSize={56} style="height:100%">
+        <FoldedCard foldSize="lg" style="height:100%">
           <div class="tk-body" style={`--tk-name:${tk.nameColor};--tk-price:${tk.priceColor}`}>
             <div class="tk-head">
               <span class="tk-caps tk-name">{tk.name}</span>

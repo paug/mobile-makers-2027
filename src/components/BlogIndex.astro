@@ -27,7 +27,7 @@ const day = (p: Post) => p.data.date.toISOString().slice(0, 10);
       <a class="mm-blog__rss" href={C.rssHref}>{C.rss}</a>
     </header>
     {featured && (
-      <FoldedCard class:list={['mm-postcard', 'mm-postcard--featured', featured.data.cover && 'mm-postcard--cover']} foldSize={48}>
+      <FoldedCard class:list={['mm-postcard', 'mm-postcard--featured', featured.data.cover && 'mm-postcard--cover']} foldSize="lg">
         {featured.data.cover && <div class="mm-postcard__media"><BlogCover src={featured.data.cover} alt={featured.data.coverAlt ?? ''} sizes="(min-width: 1024px) 680px, 100vw" eager /></div>}
         <div class="mm-postcard__text">
           <p class="mm-postcard__meta"><time datetime={day(featured)}>{formatDate(lang, featured.data.date)}</time><span aria-hidden="true">·</span><span>{C.minutes(readingMinutes(featured))}</span></p>
@@ -41,7 +41,7 @@ const day = (p: Post) => p.data.date.toISOString().slice(0, 10);
       <ul class="mm-blog__list">
         {older.map((p) => (
           <li>
-            <FoldedCard class="mm-postcard" foldSize={32}>
+            <FoldedCard class="mm-postcard" foldSize="md">
               {p.data.cover && <div class="mm-postcard__media"><BlogCover src={p.data.cover} alt={p.data.coverAlt ?? ''} sizes="(min-width: 768px) 380px, 100vw" /></div>}
               <div class="mm-postcard__text">
               <p class="mm-postcard__meta"><time datetime={day(p)}>{formatDate(lang, p.data.date)}</time><span aria-hidden="true">·</span><span>{C.minutes(readingMinutes(p))}</span></p>
