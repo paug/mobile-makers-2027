@@ -1,10 +1,10 @@
 ---
 import FoldedCard from '../../ds/FoldedCard.astro';
 import DemoFrame from '../DemoFrame.astro';
-const code = "<FoldedCard>\n  <div style=\"padding:24px\">Paper card</div>\n</FoldedCard>\n<FoldedCard tone=\"inverse\" foldSize={40}>\n  <div style=\"padding:24px\">Inverse card</div>\n</FoldedCard>";
+const code = "<FoldedCard>\n  <div style=\"padding:24px\">Paper card</div>\n</FoldedCard>\n<FoldedCard tone=\"inverse\" foldSize=\"md\">\n  <div style=\"padding:24px\">Inverse card</div>\n</FoldedCard>";
 ---
 <DemoFrame code={code}>
   <div class="ds-fc"><FoldedCard><div style="padding:24px;font:var(--type-h4);color:var(--ink-1)">Paper card</div></FoldedCard></div>
-  <div class="ds-fc"><FoldedCard tone="inverse" foldSize={40}><div style="padding:24px;font:var(--type-h4);color:var(--paper-1)">Inverse card</div></FoldedCard></div>
+  <div class="ds-fc"><FoldedCard tone="inverse" foldSize="md"><div style="padding:24px;font:var(--type-h4);color:var(--paper-1)">Inverse card</div></FoldedCard></div>
   <style>.ds-fc { width: 240px; }</style>
 </DemoFrame>

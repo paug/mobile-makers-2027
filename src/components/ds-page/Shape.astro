@@ -2,6 +2,7 @@
 import type { Snapshot } from '../../lib/ds/snapshot';
 import { leadBullets, noEmDash } from '../../lib/ds/readme';
 import Fold from '../ds/Fold.astro';
+import FoldedCard from '../ds/FoldedCard.astro';
 import Section from './Section.astro';
 import Leads from './Leads.astro';
 import TokenTable from './TokenTable.astro';
@@ -11,11 +12,14 @@ interface Props { s: Snapshot }
 const { s } = Astro.props;
 const body = s.sections['VISUAL FOUNDATIONS'];
 const by = (g: string) => s.tokenChecks.filter((c) => c.group === g);
+const folds = [['sm', 'Lists, schedule'], ['md', 'Cards'], ['lg', 'Highlighted cards'], ['xl', 'Lead card']] as const;
 const more = Object.keys(leadBullets(body)).filter((k) => !PLACED.includes(k));
 ---
-<Section id="shape" title="Shape and motion" intro="Folded paper: sharp corners, a dog-eared card, facets lit on one side and shaded on the other.">
+<Section id="shape" title="Shape and motion" intro="Folded paper: sharp corners, a folded card corner, facets lit on one side and shaded on the other.">
   <div class="ds-live">
-    <div class="ds-card"><strong>Workshop</strong><span>Paper card with its dog-ear, drawn with the site's tokens.</span></div>
+    <div class="ds-scale">
+      {folds.map(([size, use]) => <FoldedCard foldSize={size}><div class="ds-card"><strong>fold-{size}</strong><span>{use}</span></div></FoldedCard>)}
+    </div>
     <div class="ds-folds">
       <Fold shape="crane" hue="red" size={64} />
       <Fold shape="kite" hue="cyan" size={64} />
@@ -24,6 +28,9 @@ const more = Object.keys(leadBullets(body)).filter((k) => !PLACED.includes(k));
     </div>
   </div>
   <Leads body={body} keys={LEADS.shape} />
+  <h3 class="ds-h3">Fold scale</h3>
+  {s.tokens.fold.note && <p class="ds-note">{noEmDash(s.tokens.fold.note)}</p>}
+  <TokenTable checks={by('fold')} sample="bar" />
   <h3 class="ds-h3">Radius</h3>
   {s.tokens.radius.note && <p class="ds-note">{noEmDash(s.tokens.radius.note)}</p>}
   <TokenTable checks={by('radius')} sample="radius" />
@@ -38,8 +45,8 @@ const more = Object.keys(leadBullets(body)).filter((k) => !PLACED.includes(k));
 
 <style>
   .ds-live { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; margin: 0 0 32px; }
-  .ds-card { position: relative; width: 260px; padding: 20px; background: var(--paper-0); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-fold); clip-path: var(--clip-fold-corner); display: grid; gap: 6px; }
-  .ds-card::after { content: ""; position: absolute; top: 0; right: 0; width: var(--fold-corner); height: var(--fold-corner); background: var(--fold-corner-face-paper); clip-path: var(--fold-corner-clip); }
+  .ds-scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; width: 100%; }
+  .ds-card { min-height: 150px; box-sizing: border-box; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
   .ds-card strong { font: var(--type-h4); color: var(--ink-1); }
   .ds-card span { font: var(--type-body-sm); color: var(--ink-2); }
   .ds-folds { display: flex; gap: 20px; align-items: center; }

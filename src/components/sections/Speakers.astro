@@ -34,7 +34,7 @@ const roleLine = (s: { role: string; company: string }) => `${s.role}, ${s.compa
     )}
     {m.speakersAnnounced && (
       <>
-        <FoldedCard tone="inverse" foldSize={72} style="margin-bottom:24px">
+        <FoldedCard tone="inverse" foldSize="xl" style="margin-bottom:24px">
           <div class="st-8">
           <FoldedCardMedia ratio="1 / 1" style="background:var(--red);width:100%;min-height:220px;max-height:420px;min-width:0">
             <Slot placeholder={t.portrait} src={keynote?.photo} alt={keynote?.name} />

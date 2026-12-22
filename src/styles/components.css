@@ -1,10 +1,10 @@
 /* Mobile Makers DS components, ported from the React bundle to static CSS. */
 .mm-eyebrow { font: 600 13px/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan-ink); }
 .mm-label { font: 600 12px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
-.mm-h2 { display: block; font-family: var(--font-display); font-size: clamp(38px, 6.2vw, 86px); line-height: .95; letter-spacing: -0.01em; text-wrap: balance; }
+.mm-h2 { display: block; font-family: var(--font-display); font-size: var(--text-section); line-height: var(--leading-display); letter-spacing: -0.01em; text-wrap: balance; }
 .mm-section { scroll-margin-top: 88px; }
-/* On a page with its own h1 (tickets, call for papers), section titles stay below it: the design system h2 size, 48px. */
-.mm-page-head ~ .mm-section .mm-h2 { font-size: clamp(28px, 4vw, 48px); line-height: 1.1; }
+/* On a page with its own h1 (tickets, call for papers), section titles stay below it: the design system h2 size. */
+.mm-page-head ~ .mm-section .mm-h2 { font-size: var(--text-h2); line-height: var(--leading-tight); }
 /* Shared by every Icon so the stroke boilerplate is not repeated in each inline SVG. */
 .mm-icon { display: inline-block; flex: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .mm-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
@@ -67,14 +67,18 @@
 @media (pointer: coarse) { .mm-tab { height: 44px; } }
 .mm-tab[aria-selected="true"], .mm-tab[aria-current="page"] { background: var(--paper-0); color: var(--ink-1); box-shadow: var(--shadow-fold-sm); }
 
-/* FoldedCard: sheet cut on the diagonal, a blurred cast shadow under a flat flap (no gradient), fold grows on hover */
+/* FoldedCard: sheet cut on the diagonal, a blurred cast shadow under a flat flap (no gradient), fold grows one step of the fold scale on hover (xl stays) */
 @property --mm-fold-now { syntax: '<length>'; inherits: true; initial-value: 56px; }
 .mm-folded {
+  --mm-fold: var(--fold-lg); --mm-fold-hover: var(--fold-xl);
   --mm-fold-now: var(--mm-fold); --mm-folded-bg: var(--paper-0);
   position: relative; isolation: isolate; display: block; color: var(--ink-1);
   filter: drop-shadow(0 18px 32px rgba(40,40,40,.14)) drop-shadow(0 2px 4px rgba(40,40,40,.06));
   transition: --mm-fold-now var(--dur-spatial-fast) var(--ease-spring-soft), transform var(--dur-spatial-fast) var(--ease-spring-soft), filter var(--dur-effect) var(--ease-emphasized);
 }
+.mm-folded--sm { --mm-fold: var(--fold-sm); --mm-fold-hover: var(--fold-md); }
+.mm-folded--md { --mm-fold: var(--fold-md); --mm-fold-hover: var(--fold-lg); }
+.mm-folded--xl { --mm-fold: var(--fold-xl); }
 .mm-folded--inverse { --mm-folded-bg: var(--graphite); color: var(--text-inverse); }
 .mm-folded:hover, .mm-folded:focus-within {
   --mm-fold-now: var(--mm-fold-hover); transform: translateY(-2px);
@@ -227,6 +231,7 @@
 .mm-folded:hover .mm-postcard__media .mm-cover, .mm-folded:focus-within .mm-postcard__media .mm-cover { transform: scale(1.03); }
 @media (prefers-reduced-motion: reduce) { .mm-postcard__media .mm-cover { transition: none; transform: none !important; } }
 .mm-postcard__meta, .mm-post__meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; font: 500 14px/1.4 var(--font-mono); color: var(--ink-2); }
+.mm-postcard__meta { padding-right: 24px; }
 .mm-postcard__title { margin: 0; padding-right: 24px; font: 600 26px/1.15 var(--font-display); letter-spacing: -0.01em; color: var(--ink-1); text-wrap: balance; }
 .mm-postcard__link { color: inherit; text-decoration: none; }
 /* The whole card is the link: the title's link stretches over the sheet */
@@ -268,7 +273,7 @@
 
 /* Ticket stub: the event facts above a perforated tear line, the ticket button below it */
 .mm-ticket .mm-folded__sheet { padding: 0; }
-.mm-ticket__info { display: flex; flex-direction: column; gap: 8px; padding: 24px 48px 24px 24px; }
+.mm-ticket__info { display: flex; flex-direction: column; gap: 8px; padding: 24px 64px 24px 24px; }
 .mm-ticket__name { margin: 0; font: 500 14px/1.4 var(--font-mono); color: var(--ink-3); }
 .mm-ticket__date { margin: 0; font: 600 32px/1.05 var(--font-display); letter-spacing: -0.01em; color: var(--ink-1); }
 .mm-ticket__venue { margin: 0; display: flex; align-items: center; gap: 8px; font: 400 17px/1.4 var(--font-body); color: var(--ink-2); }
