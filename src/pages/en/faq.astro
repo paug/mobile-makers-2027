@@ -5,7 +5,7 @@ import { faqJsonLd, type Faq } from '../../components/faqJsonLd';
 // Answers are HTML paragraphs; the JSON-LD gets them as plain text.
 const faqs: Faq[] = [
   { q: 'Are the talks going to be in French or in English?', a: [
-    'The vast majority of the conference will be in English. We are aiming for about 75% English talks across the whole event. For the Flutter track specifically, since the community is very international, it is highly likely to be 100% in English. Furthermore, there will always be an English talk happening at any given time.',
+    'Most talks will be in English: we are aiming for about 75% across the whole event. One track will have talks in French throughout the day. For the Flutter track specifically, since the community is very international, it is highly likely to be 100% in English. So you will always have a choice between a talk in French and a talk in English.',
   ] },
   { q: 'Why is the event on a single day?', a: [
     'We are running the event as volunteers this year, with limited resources. One day keeps the risk lower for our finances. Furthermore, we believe the dense format is easier for freelancers and teams to attend.',
@@ -16,7 +16,7 @@ const faqs: Faq[] = [
   ] },
 ];
 ---
-<LegalPage lang="en" page="faq" eyebrow="Practical info" title="FAQ" metaTitle="Mobile Makers 2027 FAQ: talk language, format, party" description="Frequently asked questions about Mobile Makers 2027, the Android and Flutter conference in Paris: talk language, one-day format, the April 29 party." updated="October 21, 2026">
+<LegalPage lang="en" page="faq" eyebrow="Practical info" title="FAQ" metaTitle="Mobile Makers 2027 FAQ: talk language, format, party" description="Frequently asked questions about Mobile Makers 2027, the Android and Flutter conference in Paris: talk language, one-day format, the April 29 party." updated="December 22, 2026">
   <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqs))} />
   {faqs.map(({ q, a }) => (
     <>
