@@ -11,9 +11,9 @@ const m = await buildModel(lang, { fr: LEGAL_PAGES.fr.cfp, en: LEGAL_PAGES.en.cf
 
 const C = {
   fr: {
-    title: 'Call for Papers Android et Flutter 2027 · Mobile Makers',
+    title: 'Appel à talks Android et Flutter 2027 (CFP) · Mobile Makers',
     description: "Proposez un talk Android ou Flutter à Mobile Makers, le 30 avril 2027 à Paris. Talks de 40 min ou lightning de 20 min, CFP ouvert jusqu'au 18 janvier 2027.",
-    h1: 'Call for Papers Mobile Makers 2027 : proposez un talk Android ou Flutter',
+    h1: 'Appel à talks (Call for Papers) Mobile Makers 2027 : proposez un talk Android ou Flutter',
     intro: "Mobile Makers est la conférence dédiée au développement mobile Android et Flutter, organisée par la communauté PAUG le 30 avril 2027 à l'UGC Ciné Cité Bercy, à Paris. L'appel à talks (CFP) est ouvert : racontez ce que vous avez livré, appris ou cassé devant plus de 400 makers.",
     moreTitle: 'Bon à savoir avant de proposer',
     more: [
@@ -45,7 +45,7 @@ const C = {
 <Layout m={m} title={C.title} description={C.description}>
   <header class="mm-wrap mm-page-head" style="padding-top:clamp(48px,6vw,80px)">
     <div style="display:flex;flex-direction:column;gap:20px;max-width:820px">
-      <div class="mm-eyebrow">Call for Papers</div>
+      <div class="mm-eyebrow">{m.t.cfpEyebrow}</div>
       <h1 class="mm-h2" style="margin:0;color:var(--ink-1);font-size:clamp(32px,4.6vw,56px);font-weight:600">{C.h1}</h1>
       <p style="margin:0;font:400 19px/1.5 var(--font-body);color:var(--ink-2);text-wrap:pretty">{C.intro}</p>
     </div>
