@@ -1,7 +1,7 @@
 // UI copy, ported from the Claude Design prototype.
 export const T = {
   fr: {
-    skip: 'Aller au contenu', menuNav: 'Menu mobile', website: 'Site web', profile: 'Profil', langSwitch: 'Langue', highlightsTitle: 'Mobile Makers 2027 en chiffres',
+    skip: 'Aller au contenu', mainNav: 'Menu principal', menuNav: 'Menu mobile', website: 'Site web', profile: 'Profil', langSwitch: 'Langue', highlightsTitle: 'Mobile Makers 2027 en chiffres',
     menu: 'Menu', navCta: 'Prendre mon billet', ctaTicket: 'Prendre mon billet', ctaTalk: 'Proposer un talk', ctaSponsor: 'Devenir sponsor', ctaVolunteer: 'Rejoindre les bénévoles', ctaAgenda: "Voir l'agenda",
     nav: ['Le lieu', 'Agenda', 'Speakers', 'Billetterie', 'Sponsors', 'Call for Papers', "L'équipe"],
     heroLogoAlt: 'Mobile Makers, 30 avril, Paris', heroH1: 'Mobile Makers 2027, la conférence Android et Flutter, le 30 avril 2027 à Paris',
@@ -44,7 +44,7 @@ export const T = {
     copyright: '© ' + new Date().getFullYear() + ' Mobile Makers · Paris Android User Group (PAUG)'
   },
   en: {
-    skip: 'Skip to content', menuNav: 'Mobile menu', website: 'Website', profile: 'Profile', langSwitch: 'Language', highlightsTitle: 'Mobile Makers 2027 in numbers',
+    skip: 'Skip to content', mainNav: 'Main menu', menuNav: 'Mobile menu', website: 'Website', profile: 'Profile', langSwitch: 'Language', highlightsTitle: 'Mobile Makers 2027 in numbers',
     menu: 'Menu', navCta: 'Get my ticket', ctaTicket: 'Get my ticket', ctaTalk: 'Submit a talk', ctaSponsor: 'Read the sponsor deck', ctaVolunteer: 'Join the volunteers', ctaAgenda: 'See the schedule',
     nav: ['Venue', 'Schedule', 'Speakers', 'Tickets', 'Sponsors', 'Call for Papers', 'Team'],
     heroLogoAlt: 'Mobile Makers, April 30, Paris', heroH1: 'Mobile Makers 2027, the Android and Flutter conference, April 30, 2027 in Paris',

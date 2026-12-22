@@ -2,7 +2,8 @@
 import type { Lang } from '../i18n/copy';
 interface Props { lang: Lang; long?: boolean; hrefs?: Record<Lang, string> }
 const { lang, long, hrefs = { fr: '/', en: '/en/' } } = Astro.props;
-const label = lang === 'fr' ? 'Langue' : 'Language';
+// The header and the footer each have a switch: the long one (footer) gets its own name so screen readers can tell them apart.
+const label = lang === 'fr' ? (long ? 'Langue du site' : 'Langue') : long ? 'Site language' : 'Language';
 const items = [
   { value: 'fr', href: hrefs.fr, label: long ? 'Français' : 'FR' },
   { value: 'en', href: hrefs.en, label: long ? 'English' : 'EN' },

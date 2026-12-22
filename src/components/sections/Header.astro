@@ -13,7 +13,7 @@ const blogCurrent = Astro.url.pathname.startsWith(m.home + 'blog/') ? 'page' : u
     <a href={m.home} aria-label="Mobile Makers" class="st-3">
       <img src="/assets/logo/logo.svg" alt="Mobile Makers" height="40" width="161" class="st-4" />
     </a>
-    <nav aria-label="Sections" class="mm-desk-flex st-5">
+    <nav aria-label={t.mainNav} class="mm-desk-flex st-5">
       {m.navItems.map((n) => <a href={n.href} class="mm-navlink">{n.label}</a>)}
       <a href={m.legal.faq} class="mm-navlink">FAQ</a>
       <a href={m.home + 'blog/'} class="mm-navlink" aria-current={blogCurrent}>Blog</a>
