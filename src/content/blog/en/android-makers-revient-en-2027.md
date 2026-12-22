@@ -2,6 +2,8 @@
 title: Android Makers is back in 2027, with a new twist
 description: Join us on April 30, 2027 at UGC Bercy in Paris for Mobile Makers, the new Android Makers, now teamed up with the Flutter meetup.
 date: 2026-09-30
+image: /assets/og/blog-salle.jpg
+imageAlt: A large room at UGC Ciné Cité Bercy, rows of orange seats facing the screen
 cover: /assets/venue/salle.webp
 coverAlt: A large room at UGC Ciné Cité Bercy, rows of orange seats facing the screen
 coverCaption: One of the large rooms at UGC Ciné Cité Bercy, where Mobile Makers 2027 takes place

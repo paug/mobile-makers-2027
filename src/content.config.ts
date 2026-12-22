@@ -14,7 +14,7 @@ const blog = defineCollection({
     subtitle: z.string().optional(),
     description: z.string(),
     date: z.coerce.date(),
-    // Optional social preview image (path under public/, 1200x630) and its description; defaults to the site cover.
+    // Optional social preview image (path under public/, 1200x630) and its description; defaults to the cover photo, then to the site cover.
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     // Optional cover photo shown on the blog list and above the post (path under public/, a webp with a -600 variant beside it),
