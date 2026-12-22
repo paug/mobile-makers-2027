@@ -24,6 +24,11 @@ test('resolves var chains and normalises', () => {
   expect(checks.map((c) => c.status)).toEqual(['same', 'same']);
 });
 
+test('compares the fold scale', () => {
+  const fold = { fold: { tokens: [{ name: 'fold-md', value: '40px' }] } } as unknown as DsTokenFile;
+  expect(compareTokens(fold, parseCssVars(':root{--fold-sm:28px;--fold-md:40px;}')).map((c) => [c.group, c.status])).toEqual([['fold', 'same']]);
+});
+
 test('flags different and missing', () => {
   const site = parseCssVars(':root{--fold-corner:14px;}');
   const [corner, absent] = compareTokens(file([

@@ -4,10 +4,10 @@ export interface DsToken { name: string; value: string; usage?: string }
 
 export type TokenGroup =
   | 'color' | 'spacing' | 'radius' | 'shadow' | 'fontSize' | 'lineHeight'
-  | 'letterSpacing' | 'fontWeight' | 'borderWidth' | 'size';
+  | 'letterSpacing' | 'fontWeight' | 'borderWidth' | 'size' | 'fold';
 
 export const TOKEN_GROUPS: TokenGroup[] = [
-  'color', 'spacing', 'radius', 'shadow', 'fontSize', 'lineHeight', 'letterSpacing', 'fontWeight', 'borderWidth', 'size',
+  'color', 'spacing', 'radius', 'shadow', 'fontSize', 'lineHeight', 'letterSpacing', 'fontWeight', 'borderWidth', 'size', 'fold',
 ];
 
 export interface DsTypeStyle { name: string; [k: string]: string }
