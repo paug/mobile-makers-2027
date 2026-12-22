@@ -6,6 +6,7 @@ import VenueCarousel from './VenueCarousel.astro';
 import type { Model } from '../../i18n/model';
 const { m } = Astro.props as { m: Model };
 const { t } = m;
+// The map is a static render of the OpenStreetMap tiles: the embed needs WebGL and showed an error without it.
 ---
 <div id="venue" data-reveal class="st-1">
   <div class="st-2">
@@ -26,7 +27,8 @@ const { t } = m;
     <div class="st-14">
       <VenueCarousel m={m} />
       <div class="st-15">
-        <iframe title={t.venueMap} src="https://www.openstreetmap.org/export/embed.html?bbox=2.3760%2C48.8290%2C2.3960%2C48.8380&layer=mapnik&marker=48.8335%2C2.3862" loading="lazy" referrerpolicy="no-referrer" class="st-16"></iframe>
+        <img src="/assets/venue/map.webp" srcset="/assets/venue/map-600.webp 600w, /assets/venue/map.webp 1280w" sizes="(min-width: 768px) 520px, 100vw" width="1280" height="560" alt={t.venueMap} loading="lazy" decoding="async" class="st-16" />
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="st-17">{t.venueMapCredit}</a>
       </div>
     </div>
   </div>
@@ -48,5 +50,6 @@ const { t } = m;
   .st-13 { display:flex; gap:12px; flex-wrap:wrap; }
   .st-14 { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; min-width:0; }
   .st-15 { position:relative; aspect-ratio:16/7; background:var(--surface-container); overflow:hidden; }
-  .st-16 { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .st-16 { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+  .st-17 { position:absolute; right:0; bottom:0; padding:2px 6px; background:rgba(255,255,255,.85); font:400 11px/1.4 var(--font-body); color:var(--ink-1); }
 </style>

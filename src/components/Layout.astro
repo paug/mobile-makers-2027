@@ -8,7 +8,7 @@ import langRedirect from '../scripts/lang-redirect.js?raw';
 
 // ogType: 'article' for blog posts (with publishedTime), 'website' everywhere else.
 // ogImage / ogImageAlt: path under public/ and its description; default to the site cover.
-// noindex: pages that must stay out of search results (404); they get no canonical and no hreflang.
+// noindex: pages that must stay out of search results (404, /brand/); they get no canonical and no hreflang.
 interface Props {
   m: Model; title: string; description: string;
   ogType?: 'website' | 'article'; publishedTime?: Date; ogImage?: string; ogImageAlt?: string; noindex?: boolean;

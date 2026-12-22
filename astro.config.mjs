@@ -40,7 +40,6 @@ export default defineConfig({
       directives: [
         "default-src 'self'",
         "img-src 'self' data:",
-        'frame-src https://www.openstreetmap.org',
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
@@ -58,6 +57,8 @@ export default defineConfig({
     sitemap({
       // Same language codes as the hreflang tags in Layout.astro.
       i18n: { defaultLocale: 'fr', locales: { fr: 'fr', en: 'en' } },
+      // The design system page is English-only reference material: kept out of search results.
+      filter: (page) => !page.endsWith('/brand/'),
       serialize: (item) => ({ ...item, links: item.links ?? legalAlternates[item.url] }),
     }),
   ],
