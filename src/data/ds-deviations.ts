@@ -24,8 +24,8 @@ export const DEVIATIONS: Deviation[] = [
     id: 'graphite-bands',
     section: 'shape',
     topic: 'Graphite surfaces',
-    ds: 'Graphite is reserved for stage slides and the ticket pass, not page bands.',
-    site: 'The header, hero, sponsors and footer bands are graphite. The header is solid graphite, without the paper translucency and blur the design system gives it.',
+    ds: 'Graphite is for inverse sections, the page footer, stage slides and the ticket pass, not the page hero. The header is translucent paper.',
+    site: 'The header and hero are graphite too. The header is solid, without the translucency and blur the design system gives it.',
   },
   {
     id: 'scroll-title',
