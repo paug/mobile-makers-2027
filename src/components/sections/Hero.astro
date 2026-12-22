@@ -22,6 +22,7 @@ const figureSize = (n: string) => (n.length <= 1 ? 80 : Math.min(48, Math.round(
           <Button href="#tickets" size="lg" iconRight="arrow-down">{t.ctaTicket}</Button>
           {m.cfpOpen && <Button href="#cfp" size="lg" variant="accent" iconRight="arrow-down">{t.ctaTalk}</Button>}
         </div>
+        {m.cfpOpen && <p class="mm-hero-cfp">{t.heroCfp}</p>}
       </div>
     </div>
     <div role="region" aria-labelledby="highlights-title" class="mm-stats">

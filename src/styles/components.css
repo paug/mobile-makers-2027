@@ -139,6 +139,7 @@
 /* Hero CTAs: equal-width buttons (the widest label sets both), side by side, stacked on narrow screens */
 .mm-hero-ctas { display: inline-grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 16px; }
 @media (max-width: 519px) { .mm-hero-ctas { grid-auto-flow: row; } }
+.mm-hero-cfp { margin: -12px 0 0; font: 500 17px/1.4 var(--font-body); color: var(--paper-1); }
 
 /* Hero "Wrapped" cards: solid colour, origami crease, oversized figure at the top, label and detail below it.
    The tilt uses the rotate/translate properties so it composes with the mm-rise entrance (which animates transform). */
