@@ -7,17 +7,10 @@ export interface Deviation { id: string; section: SectionId; topic: string; ds: 
 
 export const DEVIATIONS: Deviation[] = [
   {
-    id: 'body-font',
-    section: 'typography',
-    topic: 'Running text',
-    ds: 'Newsreader (variable serif) for body copy.',
-    site: 'Gill Sans for body copy, like headings and UI.',
-  },
-  {
     id: 'self-hosted-fonts',
     section: 'typography',
     topic: 'Font loading',
-    ds: 'Newsreader and Geist Mono load from Google Fonts.',
+    ds: 'Geist Mono loads from Google Fonts.',
     site: 'Every font is self-hosted as WOFF2 under public/fonts/.',
   },
   {

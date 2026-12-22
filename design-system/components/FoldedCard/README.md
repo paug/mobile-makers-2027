@@ -1,6 +1,6 @@
-FoldedCard is the "page-ear" card: the top-right corner is cut on the diagonal and a real flap (one flat tone, `--paper-2`, no gradient) rests over a blurred cast shadow, so the corner reads as paper actually folded back. The ear grows on hover / focus-within (56 → 72px by default) while the sheet lifts 2px. Use it where the fold is the hero of the card (featured content, tickets, hero tiles); FoldedCard keeps the small 28px dog-ear for dense grids.
+FoldedCard is the "page-ear" card: the top-right corner is cut on the diagonal and a real flap (one flat tone, `--paper-2`, no gradient) rests over a blurred cast shadow, so the corner reads as paper actually folded back. The fold grows one step on hover / focus-within (lg to xl by default) while the sheet lifts 2px. `foldSize` says how much the content matters: `sm` for dense lists and the schedule, `md` for standard cards, `lg` for highlighted content and tickets, `xl` for the lead card of a page (one per page).
 ```jsx
-<FoldedCard foldSize={56} onClick={open}>
+<FoldedCard foldSize="lg" onClick={open}>
   <FoldedCardMedia height={288}>
     <FoldedCardImage src={photo} alt="" hue="cyan" />
     <FoldedCardOverlay />
@@ -15,4 +15,4 @@ FoldedCard is the "page-ear" card: the top-right corner is cut on the diagonal a
   <FoldedCardAction always><Button size="sm">Read more</Button></FoldedCardAction>
 </FoldedCard>
 ```
-Rules: pins and inset labels never go top-right (the ear lives there). Keep `radius` at 0 on brand surfaces; `tone="inverse"` gives the graphite sheet with a dark flap. `foldSize` between 40 and 96; the ear must never overlap a pin. Children are the FoldedCard parts, they read the same hover context (media zoom, action unfold).
+Rules: pins and inset labels never go top-right (the ear lives there). Keep `radius` at 0 on brand surfaces; `tone="inverse"` gives the graphite sheet with a dark flap. The fold must never overlap a pin or text: without a media, keep the first line clear of it. Children are the FoldedCard parts, they read the same hover context (media zoom, action unfold).
